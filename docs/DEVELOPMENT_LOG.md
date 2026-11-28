@@ -49,3 +49,6 @@ Feature status vocabulary: Implemented · Partially implemented · Planned · Si
 4. Plan for real provider data collection in Week 1.
 
 **Next:** Milestone 1 — Phase 1 foundation + Phase 2 reference data (IMPLEMENTATION_ROADMAP §3), after your review.
+
+## Phase 1 — foundation package
+Six-service Compose, API health and error contract, initial taxonomy migration, graph constraints, worker ping, UI shell and test scripts prepared. Runtime gate pending; see PHASE_1_VERIFICATION.md.
