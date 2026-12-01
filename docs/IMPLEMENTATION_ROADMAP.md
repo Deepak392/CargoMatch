@@ -170,3 +170,9 @@ Phase 1 runtime checks passed on Windows (user logs). Phase 2 adds migration 000
 
 ## Phase 3 implementation update
 Shipment preview, validation and JSON snapshot persistence added via migration 0003; rules-only extraction and reference guidance implemented. See PHASE_3_VERIFICATION.md and WINDOWS_PHASE_3.md for scope, limitations and acceptance commands. Live verification pending.
+
+## Phase 4 implementation update
+Eligibility, factors and ranking implemented as specified in §7, with documented deviations: no distance (null coordinates; a base-zone proxy is used instead), graph factor unavailable until Phase 5 (HYBRID == B1, run marked degraded), and ranking config versioned in code (`rank-v1`). See PHASE_4_VERIFICATION.md.
+
+## Phase 5 implementation update
+Graph projection, graph signal, chunking/embeddings/pgvector search and the evidence API implemented (PHASE_5_VERIFICATION.md). Neo4j label names follow the Phase 1 bootstrap (CargoClass, Capability, ServiceArea) rather than §6's draft names; Chunk and EvidenceSource were added. Shipments stay out of the graph (D-06).

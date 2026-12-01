@@ -1,0 +1,208 @@
+{
+  "provider_id": "PRV-S-0066",
+  "name": "Synthetic Carrier 66",
+  "description": "Fictional development scenario; not a commercial provider.",
+  "record_status": "active",
+  "data_status": "synthetic",
+  "source_ids": [
+    "SRC-SYN-001"
+  ],
+  "base_locality": "vandalur",
+  "last_updated_at": "2026-11-28T12:00:00Z",
+  "service_areas": [
+    {
+      "type": "zone",
+      "id": "gst",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "type": "zone",
+      "id": "south",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "cargo_support": [
+    {
+      "code": "LAPTOP_DESKTOP",
+      "supported": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "SERVER",
+      "supported": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "MONITOR",
+      "supported": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "NETWORKING",
+      "supported": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "capabilities": [
+    {
+      "code": "ANTISTATIC_PACKING",
+      "available": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2025-03-01"
+    },
+    {
+      "code": "ENCLOSED_TRANSPORT",
+      "available": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "LOADING_ASSISTANCE",
+      "available": "no",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "PROTECTIVE_PACKING",
+      "available": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "RACK_EQUIPMENT_HANDLING",
+      "available": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "SECURE_CUSTODY",
+      "available": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "SHOCK_PROTECTION",
+      "available": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "TRAINED_HANDLERS",
+      "available": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "vehicles": [
+    {
+      "vehicle_id": "VEH-S-0066-01",
+      "category": "AIR_SUSPENSION_VAN",
+      "enclosed": "yes",
+      "air_suspension": "yes",
+      "payload_kg": 800,
+      "cargo_dims_cm": [
+        300,
+        170,
+        170
+      ],
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "vehicle_id": "VEH-S-0066-02",
+      "category": "LCV_CLOSED",
+      "enclosed": "yes",
+      "air_suspension": "unknown",
+      "payload_kg": 1500,
+      "cargo_dims_cm": [
+        320,
+        180,
+        180
+      ],
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "documents": [
+    {
+      "document_id": "DOC-S-0066-01",
+      "title": "Synthetic Carrier 66 service overview",
+      "document_type": "service_description",
+      "text": "Synthetic Carrier 66 is a fictional logistics provider created for CargoMatch testing; none of these statements describe a real company.\n\nSynthetic Carrier 66 seals circuit boards, drives and network devices in anti-static bags.\n\nSynthetic Carrier 66 moves consignments only in closed-body vehicles that keep out rain and dust.\n\nItems handled by Synthetic Carrier 66 are cushioned with foam sheets and boxed before they leave the premises.\n\nSynthetic Carrier 66 can de-rack servers at the origin and re-rack them at the destination.\n\nSynthetic Carrier 66 seals each consignment at pickup and records a signed handover at every stage.\n\nSynthetic Carrier 66 secures sensitive equipment on cushioned mounts to absorb shocks and vibration.\n\nThe Synthetic Carrier 66 loading team is trained to handle computers and other fragile IT hardware.\n\nSynthetic Carrier 66 regularly moves laptops and desktop computers, servers and storage units, monitors and displays, switches, routers and other network gear.",
+      "chunk_tags": [
+        {
+          "passage": 0,
+          "capabilities": [],
+          "cargo": []
+        },
+        {
+          "passage": 1,
+          "capabilities": [
+            "ANTISTATIC_PACKING"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 2,
+          "capabilities": [
+            "ENCLOSED_TRANSPORT"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 3,
+          "capabilities": [
+            "PROTECTIVE_PACKING"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 4,
+          "capabilities": [
+            "RACK_EQUIPMENT_HANDLING"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 5,
+          "capabilities": [
+            "SECURE_CUSTODY"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 6,
+          "capabilities": [
+            "SHOCK_PROTECTION"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 7,
+          "capabilities": [
+            "TRAINED_HANDLERS"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 8,
+          "capabilities": [],
+          "cargo": [
+            "LAPTOP_DESKTOP",
+            "SERVER",
+            "MONITOR",
+            "NETWORKING"
+          ]
+        }
+      ],
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ]
+}

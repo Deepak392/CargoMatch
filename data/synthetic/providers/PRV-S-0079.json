@@ -1,0 +1,153 @@
+{
+  "provider_id": "PRV-S-0079",
+  "name": "Synthetic Carrier 79",
+  "description": "Fictional development scenario; not a commercial provider.",
+  "record_status": "active",
+  "data_status": "synthetic",
+  "source_ids": [
+    "SRC-SYN-001"
+  ],
+  "base_locality": "perungudi",
+  "last_updated_at": "2026-11-28T12:00:00Z",
+  "service_areas": [
+    {
+      "type": "zone",
+      "id": "omr",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "type": "zone",
+      "id": "gst",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "type": "zone",
+      "id": "south",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "cargo_support": [
+    {
+      "code": "SERVER",
+      "supported": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "MONITOR",
+      "supported": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "PRECISION_ELECTRONICS",
+      "supported": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "capabilities": [
+    {
+      "code": "ANTISTATIC_PACKING",
+      "available": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "CRATING",
+      "available": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "ENCLOSED_TRANSPORT",
+      "available": "unknown",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "PROTECTIVE_PACKING",
+      "available": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "SHOCK_PROTECTION",
+      "available": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "TRAINED_HANDLERS",
+      "available": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "vehicles": [
+    {
+      "vehicle_id": "VEH-S-0079-01",
+      "category": "TRUCK_14_17FT",
+      "enclosed": "yes",
+      "air_suspension": "no",
+      "payload_kg": 4000,
+      "cargo_dims_cm": [
+        500,
+        200,
+        200
+      ],
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "documents": [
+    {
+      "document_id": "DOC-S-0079-01",
+      "title": "Synthetic Carrier 79 service overview",
+      "document_type": "service_description",
+      "text": "Synthetic Carrier 79 is a fictional logistics provider created for CargoMatch testing; none of these statements describe a real company.\n\nElectrostatic-sensitive electronics are placed in ESD-safe pouches by the Synthetic Carrier 79 crew.\n\nFor precision equipment, Synthetic Carrier 79 fabricates made-to-measure timber cases.\n\nSynthetic Carrier 79 secures sensitive equipment on cushioned mounts to absorb shocks and vibration.\n\nSynthetic Carrier 79 regularly moves servers and storage units, monitors and displays, test instruments and other precision electronics.",
+      "chunk_tags": [
+        {
+          "passage": 0,
+          "capabilities": [],
+          "cargo": []
+        },
+        {
+          "passage": 1,
+          "capabilities": [
+            "ANTISTATIC_PACKING"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 2,
+          "capabilities": [
+            "CRATING"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 3,
+          "capabilities": [
+            "SHOCK_PROTECTION"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 4,
+          "capabilities": [],
+          "cargo": [
+            "SERVER",
+            "MONITOR",
+            "PRECISION_ELECTRONICS"
+          ]
+        }
+      ],
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ]
+}

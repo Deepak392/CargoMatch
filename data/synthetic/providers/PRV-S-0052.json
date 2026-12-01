@@ -1,0 +1,188 @@
+{
+  "provider_id": "PRV-S-0052",
+  "name": "Synthetic Carrier 52",
+  "description": "Fictional development scenario; not a commercial provider.",
+  "record_status": "inactive",
+  "data_status": "synthetic",
+  "source_ids": [
+    "SRC-SYN-001",
+    "SRC-SYN-002"
+  ],
+  "base_locality": "guindy",
+  "last_updated_at": "2026-11-28T12:00:00Z",
+  "service_areas": [
+    {
+      "type": "locality",
+      "id": "adyar",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "type": "locality",
+      "id": "taramani",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "type": "locality",
+      "id": "thiruvanmiyur",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "type": "locality",
+      "id": "velachery",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "cargo_support": [
+    {
+      "code": "LAPTOP_DESKTOP",
+      "supported": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "SERVER",
+      "supported": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "MONITOR",
+      "supported": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "capabilities": [
+    {
+      "code": "ENCLOSED_TRANSPORT",
+      "available": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "LOADING_ASSISTANCE",
+      "available": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "PROTECTIVE_PACKING",
+      "available": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "SHOCK_PROTECTION",
+      "available": "no",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "TRAINED_HANDLERS",
+      "available": "unknown",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "PROTECTIVE_PACKING",
+      "available": "no",
+      "source_id": "SRC-SYN-002",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "vehicles": [
+    {
+      "vehicle_id": "VEH-S-0052-01",
+      "category": "MINI_TRUCK",
+      "enclosed": "no",
+      "air_suspension": "no",
+      "payload_kg": 750,
+      "cargo_dims_cm": [
+        220,
+        140,
+        130
+      ],
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "vehicle_id": "VEH-S-0052-02",
+      "category": "LCV_CLOSED",
+      "enclosed": "yes",
+      "air_suspension": "unknown",
+      "payload_kg": 1500,
+      "cargo_dims_cm": [
+        320,
+        180,
+        180
+      ],
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "vehicle_id": "VEH-S-0052-03",
+      "category": "PICKUP",
+      "enclosed": "no",
+      "air_suspension": "no",
+      "payload_kg": 1200,
+      "cargo_dims_cm": [
+        250,
+        160,
+        60
+      ],
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "documents": [
+    {
+      "document_id": "DOC-S-0052-01",
+      "title": "Synthetic Carrier 52 service overview",
+      "document_type": "service_description",
+      "text": "Synthetic Carrier 52 is a fictional logistics provider created for CargoMatch testing; none of these statements describe a real company.\n\nSynthetic Carrier 52 moves consignments only in closed-body vehicles that keep out rain and dust.\n\nSynthetic Carrier 52 provides loading and unloading staff, trolleys and help with stairs.\n\nItems handled by Synthetic Carrier 52 are cushioned with foam sheets and boxed before they leave the premises.\n\nSynthetic Carrier 52 regularly moves laptops and desktop computers, servers and storage units, monitors and displays.",
+      "chunk_tags": [
+        {
+          "passage": 0,
+          "capabilities": [],
+          "cargo": []
+        },
+        {
+          "passage": 1,
+          "capabilities": [
+            "ENCLOSED_TRANSPORT"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 2,
+          "capabilities": [
+            "LOADING_ASSISTANCE"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 3,
+          "capabilities": [
+            "PROTECTIVE_PACKING"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 4,
+          "capabilities": [],
+          "cargo": [
+            "LAPTOP_DESKTOP",
+            "SERVER",
+            "MONITOR"
+          ]
+        }
+      ],
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ]
+}

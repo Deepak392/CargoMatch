@@ -11,7 +11,11 @@ migrate:
 smoke:
 	docker compose exec -T api python -c "from app.workers.tasks import ping; assert ping.delay().get(timeout=20)=='pong'"
 eval:
-	@echo "Not implemented until evaluation phase"; exit 1
+	docker compose exec -T api python -m app.shipment.evaluate
+	docker compose exec -T api python -m app.recommendation.evaluate run
+	docker compose exec -T api python -m app.retrieval.evaluate
+reindex:
+	docker compose exec -T api python -m app.retrieval.index all
 .PHONY: validate-data check-data
 validate-data:
 	docker compose exec -T api python -m app.ingestion.load validate

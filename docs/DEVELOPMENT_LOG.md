@@ -5,6 +5,35 @@ Feature status vocabulary: Implemented · Partially implemented · Planned · Si
 
 ---
 
+## 2026-12-01 — Dataset v2, Phase 4 evaluation, Phase 5 graph + retrieval (Claude)
+- Student decisions: richer synthetic set; Claude labels relevance; Windows verification deferred (time).
+- Dataset v2: PRV-S-0031..0090 (deterministic generator), v1 unchanged; 90 providers, 320 passages.
+- Ranking evaluation with rubric labels (developer-applied, independent code; 0 disagreements with the engine; 8/8 spot-check): NDCG@3 B0 0.918, B1 0.951, HYBRID 0.992; P@3 0.900 for all. Caveats in PHASE_5_VERIFICATION.md §B.
+- Phase 5: migration 0005 document_chunk (pgvector, HNSW); chunking; MiniLM embedder (model baked into the image); filtered semantic search; Neo4j full-rebuild projection with parity check; graph corroboration signal in HYBRID; `POST /api/v1/evidence/retrieve`; retrieval evaluation; index CLI and Celery task.
+- Measured here: 191 passed / 7 skipped (opt-in); live 5 passed. Not run here: Neo4j writes, the real embedding model, the Docker build (blocked hosts). All are listed in PHASE_5_VERIFICATION.md §E.
+
+---
+
+## 2026-12-01 — Phase 4: recommendation engine (Claude)
+- Eligibility with ELIGIBLE / UNCONFIRMED / EXCLUDED and reason codes; stale, unknown and conflicting evidence never establish eligibility; vehicle-level enclosure enforced (PRV-S-0001 excluded for enclosed requests).
+- Weighted deterministic ranking `rank-v1` with B0 / B1 / HYBRID; graph factor reported unavailable until Phase 5 (HYBRID == B1 for now); no distances (coordinates null).
+- Migration 0004 `recommendation_run`; `POST /api/v1/providers/recommendations`, `GET /api/v1/recommendations/{run_id}`.
+- Ranking metrics and a blind labelling workflow; **no ranking-quality numbers yet** (need human judgments).
+- Measured here: 175 passed / 3 skipped; live 3 passed; oracle agreement and 0 violations over 2,000 random shipments; determinism over 100 shuffles; p95 19 ms in-process (indicative).
+- Found: the Phase 2 synthetic data gives ≤2 eligible providers per query, too thin for meaningful ranking evaluation. Decision needed (real data and/or richer synthetic set).
+- Windows Docker acceptance of 3.1 and 4 pending.
+
+---
+
+## 2026-12-01 — Phase 3 verification and Phase 3.1 parser patch (Claude)
+- Took over from the ChatGPT-built repository (handover + CargoMatch_Phase_3.zip). Verified Phase 3 on Linux with PostgreSQL 16/pgvector and Redis (no Docker/Neo4j): migrations, seed counts, 97 tests, live test, evaluate, audit and the live shipment API all behaved as documented.
+- Found 7 parser defects, including the PRD headline query failing and a silently dropped handling requirement (see PHASE_3_VERIFICATION.md).
+- Phase 3.1 (`rules-1.1`, app 0.3.1): compound nouns, number words, route and alias resolution, time phrases, sub-clause modality, no silent drops, structured 422/404. No schema change.
+- Measured here: 137 passed / 2 skipped; live 2 passed; 50/50 templated and 26/26 hand-written fixtures (developer-written, not independent).
+- Windows Docker acceptance pending (WINDOWS_PHASE_3_1.md). Next: Phase 4 (eligibility incl. vehicle-level enclosure, ranking), after acceptance.
+
+---
+
 ## 2026-11-29 — Phase 0 repository package
 
 - Confirmed greenfield development on Windows with VS Code; GitHub managed by student.

@@ -1,6 +1,6 @@
 from app.graph.client import driver
 
-CONSTRAINTS = {"Provider":"provider_id", "Vehicle":"vehicle_id", "CargoClass":"code", "Capability":"code", "ServiceArea":"area_id", "ServiceDocument":"document_id"}
+CONSTRAINTS = {"Provider":"provider_id", "Vehicle":"vehicle_id", "CargoClass":"code", "Capability":"code", "ServiceArea":"area_id", "ServiceDocument":"document_id", "Chunk":"chunk_id", "EvidenceSource":"source_id"}
 
 def bootstrap():
     with driver() as d, d.session() as s:

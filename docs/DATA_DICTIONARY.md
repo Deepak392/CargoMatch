@@ -174,3 +174,42 @@ Generated from SQLAlchemy Core metadata. Nullable values are unknown, never infe
 
 ## Phase 3 implementation update
 Shipment preview, validation and JSON snapshot persistence added via migration 0003; rules-only extraction and reference guidance implemented. See PHASE_3_VERIFICATION.md and WINDOWS_PHASE_3.md for scope, limitations and acceptance commands. Live verification pending.
+
+## shipment_request (Phase 3, migration 0003)
+| Field | Type | Nullable | Key / reference |
+|---|---|---|---|
+| shipment_id | TEXT (UUID) | False | PK |
+| created_at | DATETIME | False | |
+| result | JSON | False | parser output snapshot (status, shipment fields, clarifications, parser_version) |
+
+## recommendation_run (Phase 4, migration 0004)
+| Field | Type | Nullable | Key / reference |
+|---|---|---|---|
+| run_id | TEXT (UUID) | False | PK |
+| shipment_id | TEXT | False | shipment_request.shipment_id |
+| created_at | DATETIME | False | |
+| strategy | TEXT | False | B0 / B1 / HYBRID |
+| config_version | TEXT | False | e.g. rank-v1 |
+| mode | TEXT | False | real / synthetic |
+| as_of | DATE | False | staleness evaluation date |
+| result | JSON | False | eligible (ranked, factors, checks), unconfirmed, excluded, counts, degraded |
+| latency_ms | JSON | False | load / graph / rank timings |
+
+## document_chunk (Phase 5, migration 0005)
+| Field | Type | Nullable | Key / reference |
+|---|---|---|---|
+| chunk_id | TEXT | False | PK, `{document_id}#c{n}` (the citation id) |
+| document_id | TEXT | False | service_document.document_id (cascade) |
+| provider_id | TEXT | False | provider.provider_id (cascade) |
+| chunk_index | INTEGER | False | |
+| text | TEXT | False | paragraph (≤180 words; longer ones windowed with 30-word overlap) |
+| capabilities | JSON | False | curator tags from chunk_tags |
+| cargo | JSON | False | curator tags from chunk_tags |
+| document_type | TEXT | False | |
+| source_id | TEXT | False | data_source.source_id |
+| data_status | TEXT | False | |
+| observed_at | DATETIME | False | |
+| content_hash | TEXT | False | SHA-256 of text; a change clears the embedding |
+| embedding | vector(384) | True | HNSW cosine index; NULL until embedded |
+| embedding_model | TEXT | True | search only compares vectors from the same model |
+| embedded_at | DATETIME | True | |

@@ -1,0 +1,199 @@
+{
+  "provider_id": "PRV-S-0032",
+  "name": "Synthetic Carrier 32",
+  "description": "Fictional development scenario; not a commercial provider.",
+  "record_status": "active",
+  "data_status": "synthetic",
+  "source_ids": [
+    "SRC-SYN-001"
+  ],
+  "base_locality": "mylapore",
+  "last_updated_at": "2026-11-28T12:00:00Z",
+  "service_areas": [
+    {
+      "type": "locality",
+      "id": "chintadripet",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "type": "locality",
+      "id": "kilpauk",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "type": "locality",
+      "id": "mylapore",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "type": "locality",
+      "id": "nungambakkam",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "type": "locality",
+      "id": "triplicane",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "cargo_support": [
+    {
+      "code": "LAPTOP_DESKTOP",
+      "supported": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "SERVER",
+      "supported": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "MONITOR",
+      "supported": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "NETWORKING",
+      "supported": "unknown",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "PRECISION_ELECTRONICS",
+      "supported": "no",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "capabilities": [
+    {
+      "code": "ENCLOSED_TRANSPORT",
+      "available": "no",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "LOADING_ASSISTANCE",
+      "available": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "PROTECTIVE_PACKING",
+      "available": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "SHOCK_PROTECTION",
+      "available": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "TRAINED_HANDLERS",
+      "available": "no",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "vehicles": [
+    {
+      "vehicle_id": "VEH-S-0032-01",
+      "category": "MINI_TRUCK",
+      "enclosed": "no",
+      "air_suspension": "no",
+      "payload_kg": 750,
+      "cargo_dims_cm": [
+        220,
+        140,
+        130
+      ],
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "vehicle_id": "VEH-S-0032-02",
+      "category": "LCV_CLOSED",
+      "enclosed": "yes",
+      "air_suspension": "unknown",
+      "payload_kg": 1500,
+      "cargo_dims_cm": [
+        320,
+        180,
+        180
+      ],
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "vehicle_id": "VEH-S-0032-03",
+      "category": "PICKUP",
+      "enclosed": "no",
+      "air_suspension": "no",
+      "payload_kg": 1200,
+      "cargo_dims_cm": [
+        250,
+        160,
+        60
+      ],
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "documents": [
+    {
+      "document_id": "DOC-S-0032-01",
+      "title": "Synthetic Carrier 32 service overview",
+      "document_type": "service_description",
+      "text": "Synthetic Carrier 32 is a fictional logistics provider created for CargoMatch testing; none of these statements describe a real company.\n\nPorters from Synthetic Carrier 32 carry items to and from upper floors.\n\nItems handled by Synthetic Carrier 32 are cushioned with foam sheets and boxed before they leave the premises.\n\nLoads carried by Synthetic Carrier 32 ride on air-cushioned suspension that dampens bumps on rough roads.\n\nSynthetic Carrier 32 regularly moves laptops and desktop computers, servers and storage units, monitors and displays.",
+      "chunk_tags": [
+        {
+          "passage": 0,
+          "capabilities": [],
+          "cargo": []
+        },
+        {
+          "passage": 1,
+          "capabilities": [
+            "LOADING_ASSISTANCE"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 2,
+          "capabilities": [
+            "PROTECTIVE_PACKING"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 3,
+          "capabilities": [
+            "SHOCK_PROTECTION"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 4,
+          "capabilities": [],
+          "cargo": [
+            "LAPTOP_DESKTOP",
+            "SERVER",
+            "MONITOR"
+          ]
+        }
+      ],
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ]
+}

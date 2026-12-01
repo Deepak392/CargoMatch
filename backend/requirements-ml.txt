@@ -1,0 +1,2 @@
+# Phase 5 embedding model. torch is installed first from the CPU-only index in the Dockerfile.
+sentence-transformers==6.3.0

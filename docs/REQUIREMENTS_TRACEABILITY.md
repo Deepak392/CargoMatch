@@ -212,3 +212,11 @@ Phase 1 runtime checks passed on Windows (user logs). Phase 2 adds migration 000
 
 ## Phase 3 implementation update
 Shipment preview, validation and JSON snapshot persistence added via migration 0003; rules-only extraction and reference guidance implemented. See PHASE_3_VERIFICATION.md and WINDOWS_PHASE_3.md for scope, limitations and acceptance commands. Live verification pending.
+
+## Phase 4 implementation update
+Eligibility, factors and ranking implemented as specified in §7, with documented deviations: no distance (null coordinates; a base-zone proxy is used instead), graph factor unavailable until Phase 5 (HYBRID == B1, run marked degraded), and ranking config versioned in code (`rank-v1`). See PHASE_4_VERIFICATION.md.
+Status after Phase 4 (measured in Claude's environment; Windows acceptance pending): FR-REC-01/02/03/04/08/09/10/11 implemented and tested; FR-REC-05/06 not scored (no data); FR-REC-07 hook only (Phase 5); FR-REC-12 baselines implemented, metrics pending human judgments; NFR-AI-07 tested (oracle, 0 violations); NFR-PERF-04 stage latency stored per run; T-ARCH-01 test added.
+
+## Phase 5 implementation update
+Graph projection, graph signal, chunking/embeddings/pgvector search and the evidence API implemented (PHASE_5_VERIFICATION.md). Neo4j label names follow the Phase 1 bootstrap (CargoClass, Capability, ServiceArea) rather than §6's draft names; Chunk and EvidenceSource were added. Shipments stay out of the graph (D-06).
+Status after Phase 5 (Claude's environment; Neo4j and real-model runs pending on Windows): FR-KG-01..04 implemented (parity and signal tests written, run pending); FR-KG-05 parity check automated, labelled-sample assessment pending; FR-VEC-01..05 implemented and tested on pgvector; FR-VEC-06 evaluation implemented (real-model numbers pending); FR-REC-07 implemented (HYBRID graph factor); FR-REC-12 / FR-EVAL-01 measured with developer-applied labels (caveated); NFR-SCL-03 idempotent chunk sync and graph rebuild.

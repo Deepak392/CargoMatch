@@ -28,3 +28,12 @@ See [Windows upgrade](docs/WINDOWS_PHASE_2.md), [verification](docs/PHASE_2_VERI
 
 ## Phase 3
 See [Windows upgrade](docs/WINDOWS_PHASE_3.md) and [verification and limitations](docs/PHASE_3_VERIFICATION.md). Shipment preview and creation are available in Swagger UI. Existing Phase 2 data must be seeded. Phase 3 is a local prototype, not a production service.
+
+## Phase 3.1
+Parser fixes (PRD example, number words, routes, no silently dropped handling needs) and structured create errors. No migration. See [Windows upgrade](docs/WINDOWS_PHASE_3_1.md) and the Phase 3.1 section of [verification](docs/PHASE_3_VERIFICATION.md).
+
+## Phase 4
+Deterministic recommendation engine: hard eligibility with reasons, weighted ranking (B0/B1/HYBRID), persisted runs (migration 0004). Try `POST /api/v1/providers/recommendations` in Swagger with a saved `shipment_id` and `"mode": "synthetic"`. See [Windows upgrade](docs/WINDOWS_PHASE_4.md) and [verification](docs/PHASE_4_VERIFICATION.md). No ranking-quality metrics are claimed until human relevance judgments exist.
+
+## Phase 5
+Knowledge graph (Neo4j projection with parity check), pgvector passage retrieval with all-MiniLM-L6-v2, graph-corroboration ranking signal, and `POST /api/v1/evidence/retrieve`. Includes synthetic dataset v2 (90 providers) and the first ranking evaluation (developer-applied rubric labels; see caveats). Upgrade from Phase 3: [docs/WINDOWS_PHASE_5.md](docs/WINDOWS_PHASE_5.md). Verification: [docs/PHASE_5_VERIFICATION.md](docs/PHASE_5_VERIFICATION.md). `scripts/dev.ps1 reindex` rebuilds chunks, embeddings and the graph.

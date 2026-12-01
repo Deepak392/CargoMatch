@@ -1,0 +1,104 @@
+{
+  "provider_id": "PRV-S-0035",
+  "name": "Synthetic Carrier 35",
+  "description": "Fictional development scenario; not a commercial provider.",
+  "record_status": "active",
+  "data_status": "synthetic",
+  "source_ids": [
+    "SRC-SYN-001"
+  ],
+  "base_locality": "egmore",
+  "last_updated_at": "2026-11-28T12:00:00Z",
+  "service_areas": [
+    {
+      "type": "zone",
+      "id": "central",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "cargo_support": [
+    {
+      "code": "LAPTOP_DESKTOP",
+      "supported": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "MONITOR",
+      "supported": "no",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "NETWORKING",
+      "supported": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "capabilities": [
+    {
+      "code": "ENCLOSED_TRANSPORT",
+      "available": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "LOADING_ASSISTANCE",
+      "available": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "PROTECTIVE_PACKING",
+      "available": "no",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "vehicles": [
+    {
+      "vehicle_id": "VEH-S-0035-01",
+      "category": "PICKUP",
+      "enclosed": "unknown",
+      "air_suspension": "no",
+      "payload_kg": null,
+      "cargo_dims_cm": null,
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "documents": [
+    {
+      "document_id": "DOC-S-0035-01",
+      "title": "Synthetic Carrier 35 service overview",
+      "document_type": "service_description",
+      "text": "Synthetic Carrier 35 is a fictional logistics provider created for CargoMatch testing; none of these statements describe a real company.\n\nPorters from Synthetic Carrier 35 carry items to and from upper floors.\n\nSynthetic Carrier 35 regularly moves laptops and desktop computers, switches, routers and other network gear.",
+      "chunk_tags": [
+        {
+          "passage": 0,
+          "capabilities": [],
+          "cargo": []
+        },
+        {
+          "passage": 1,
+          "capabilities": [
+            "LOADING_ASSISTANCE"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 2,
+          "capabilities": [],
+          "cargo": [
+            "LAPTOP_DESKTOP",
+            "NETWORKING"
+          ]
+        }
+      ],
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ]
+}

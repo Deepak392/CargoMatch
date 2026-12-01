@@ -1,0 +1,169 @@
+{
+  "provider_id": "PRV-S-0059",
+  "name": "Synthetic Carrier 59",
+  "description": "Fictional development scenario; not a commercial provider.",
+  "record_status": "active",
+  "data_status": "synthetic",
+  "source_ids": [
+    "SRC-SYN-001"
+  ],
+  "base_locality": "avadi",
+  "last_updated_at": "2026-11-28T12:00:00Z",
+  "service_areas": [
+    {
+      "type": "zone",
+      "id": "west",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "cargo_support": [
+    {
+      "code": "SERVER",
+      "supported": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "MONITOR",
+      "supported": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "PRECISION_ELECTRONICS",
+      "supported": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "capabilities": [
+    {
+      "code": "ANTISTATIC_PACKING",
+      "available": "no",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "CRATING",
+      "available": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "ENCLOSED_TRANSPORT",
+      "available": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "PROTECTIVE_PACKING",
+      "available": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "SHOCK_PROTECTION",
+      "available": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "TRAINED_HANDLERS",
+      "available": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "vehicles": [
+    {
+      "vehicle_id": "VEH-S-0059-01",
+      "category": "TRUCK_14_17FT",
+      "enclosed": "yes",
+      "air_suspension": "no",
+      "payload_kg": 4000,
+      "cargo_dims_cm": [
+        500,
+        200,
+        200
+      ],
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "vehicle_id": "VEH-S-0059-02",
+      "category": "AIR_SUSPENSION_VAN",
+      "enclosed": "yes",
+      "air_suspension": "yes",
+      "payload_kg": 800,
+      "cargo_dims_cm": [
+        300,
+        170,
+        170
+      ],
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "documents": [
+    {
+      "document_id": "DOC-S-0059-01",
+      "title": "Synthetic Carrier 59 service overview",
+      "document_type": "service_description",
+      "text": "Synthetic Carrier 59 is a fictional logistics provider created for CargoMatch testing; none of these statements describe a real company.\n\nFor precision equipment, Synthetic Carrier 59 fabricates made-to-measure timber cases.\n\nSynthetic Carrier 59 moves consignments only in closed-body vehicles that keep out rain and dust.\n\nSynthetic Carrier 59 wraps every item in bubble wrap and foam and packs it in double-walled cartons.\n\nSynthetic Carrier 59 secures sensitive equipment on cushioned mounts to absorb shocks and vibration.\n\nSynthetic Carrier 59 staff complete an in-house course on lifting and carrying delicate electronics.\n\nSynthetic Carrier 59 regularly moves servers and storage units, monitors and displays, test instruments and other precision electronics.",
+      "chunk_tags": [
+        {
+          "passage": 0,
+          "capabilities": [],
+          "cargo": []
+        },
+        {
+          "passage": 1,
+          "capabilities": [
+            "CRATING"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 2,
+          "capabilities": [
+            "ENCLOSED_TRANSPORT"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 3,
+          "capabilities": [
+            "PROTECTIVE_PACKING"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 4,
+          "capabilities": [
+            "SHOCK_PROTECTION"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 5,
+          "capabilities": [
+            "TRAINED_HANDLERS"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 6,
+          "capabilities": [],
+          "cargo": [
+            "SERVER",
+            "MONITOR",
+            "PRECISION_ELECTRONICS"
+          ]
+        }
+      ],
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ]
+}

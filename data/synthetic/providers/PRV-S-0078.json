@@ -1,0 +1,127 @@
+{
+  "provider_id": "PRV-S-0078",
+  "name": "Synthetic Carrier 78",
+  "description": "Fictional development scenario; not a commercial provider.",
+  "record_status": "pending_review",
+  "data_status": "synthetic",
+  "source_ids": [
+    "SRC-SYN-001",
+    "SRC-SYN-002"
+  ],
+  "base_locality": "thoraipakkam",
+  "last_updated_at": "2026-11-28T12:00:00Z",
+  "service_areas": [
+    {
+      "type": "zone",
+      "id": "omr",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "type": "zone",
+      "id": "gst",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "type": "zone",
+      "id": "south",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "cargo_support": [
+    {
+      "code": "LAPTOP_DESKTOP",
+      "supported": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "MONITOR",
+      "supported": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "PRECISION_ELECTRONICS",
+      "supported": "no",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "capabilities": [
+    {
+      "code": "ANTISTATIC_PACKING",
+      "available": "unknown",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "PROTECTIVE_PACKING",
+      "available": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "SECURE_CUSTODY",
+      "available": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "PROTECTIVE_PACKING",
+      "available": "no",
+      "source_id": "SRC-SYN-002",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "vehicles": [
+    {
+      "vehicle_id": "VEH-S-0078-01",
+      "category": "TWO_WHEELER",
+      "enclosed": "no",
+      "air_suspension": "no",
+      "payload_kg": 20,
+      "cargo_dims_cm": [
+        50,
+        40,
+        40
+      ],
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "documents": [
+    {
+      "document_id": "DOC-S-0078-01",
+      "title": "Synthetic Carrier 78 service overview",
+      "document_type": "service_description",
+      "text": "Synthetic Carrier 78 is a fictional logistics provider created for CargoMatch testing; none of these statements describe a real company.\n\nSynthetic Carrier 78 wraps every item in bubble wrap and foam and packs it in double-walled cartons.\n\nSynthetic Carrier 78 regularly moves laptops and desktop computers, monitors and displays.",
+      "chunk_tags": [
+        {
+          "passage": 0,
+          "capabilities": [],
+          "cargo": []
+        },
+        {
+          "passage": 1,
+          "capabilities": [
+            "PROTECTIVE_PACKING"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 2,
+          "capabilities": [],
+          "cargo": [
+            "LAPTOP_DESKTOP",
+            "MONITOR"
+          ]
+        }
+      ],
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ]
+}

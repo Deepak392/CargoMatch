@@ -1,0 +1,264 @@
+[
+ {
+  "id": "R01",
+  "text": "I need to transport two computer servers from Taramani to Guindy tomorrow morning. Both require careful handling and protection from physical shocks.",
+  "expected_status": "clarification_required",
+  "expected": {
+   "cargo_category": "SERVER",
+   "quantity": 2,
+   "pickup_locality_id": "taramani",
+   "destination_locality_id": "guindy",
+   "time_window_text": "tomorrow morning",
+   "required_capabilities": [
+    "SHOCK_PROTECTION"
+   ],
+   "total_weight_kg": null,
+   "dimensions_cm": null
+  }
+ },
+ {
+  "id": "R02",
+  "text": "Move 2 servers from Guindy to Adyar. Each weighs 25 kg. 30 x 40 x 50 cm. Shock protection required and anti-static packing preferred.",
+  "expected_status": "validated",
+  "expected": {
+   "required_capabilities": [
+    "SHOCK_PROTECTION"
+   ],
+   "preferred_capabilities": [
+    "ANTISTATIC_PACKING"
+   ],
+   "total_weight_kg": 50
+  }
+ },
+ {
+  "id": "R03",
+  "text": "Please move three monitors from Velachery to Anna Nagar on Friday. Each weighs 6 kg, packed size 70 x 15 x 50 cm. Protective packaging needed.",
+  "expected_status": "validated",
+  "expected": {
+   "cargo_category": "MONITOR",
+   "quantity": 3,
+   "pickup_locality_id": "velachery",
+   "destination_locality_id": "anna_nagar",
+   "total_weight_kg": 18,
+   "time_window_text": "friday",
+   "required_capabilities": [
+    "PROTECTIVE_PACKING"
+   ]
+  }
+ },
+ {
+  "id": "R04",
+  "text": "Ship 5 network switches from Perungudi to T Nagar, 10 kg total, 50 x 40 x 30 cm.",
+  "expected_status": "validated",
+  "expected": {
+   "cargo_category": "NETWORKING",
+   "quantity": 5,
+   "pickup_locality_id": "perungudi",
+   "destination_locality_id": "t_nagar",
+   "total_weight_kg": 10
+  }
+ },
+ {
+  "id": "R05",
+  "text": "Move 2 servers from Guindy to Tharamani. Each weighs 25 kg. 30 x 40 x 50 cm.",
+  "expected_status": "clarification_required",
+  "expected": {
+   "destination_locality_id": null
+  }
+ },
+ {
+  "id": "R06",
+  "text": "Move hazardous chemicals from Guindy to Adyar",
+  "expected_status": "out_of_scope",
+  "expected": {}
+ },
+ {
+  "id": "R07",
+  "text": "Move 4 desktop computers from Egmore to Porur. Each weighs 8 kg. 50 x 30 x 45 cm. Must use an enclosed vehicle.",
+  "expected_status": "validated",
+  "expected": {
+   "cargo_category": "LAPTOP_DESKTOP",
+   "quantity": 4,
+   "total_weight_kg": 32,
+   "required_capabilities": [
+    "ENCLOSED_TRANSPORT"
+   ]
+  }
+ },
+ {
+  "id": "R08",
+  "text": "Transport 10 servers from Guindy to Sholinganallur, 25 kg each. Anti-static packing and enclosed transport are mandatory.",
+  "expected_status": "clarification_required",
+  "expected": {
+   "cargo_category": "SERVER",
+   "quantity": 10,
+   "total_weight_kg": 250,
+   "destination_locality_id": "sholinganallur",
+   "required_capabilities": [
+    "ANTISTATIC_PACKING",
+    "ENCLOSED_TRANSPORT"
+   ],
+   "dimensions_cm": null
+  }
+ },
+ {
+  "id": "R09",
+  "text": "Move 2 servers from Guindy to Adyar, 25 kg each, 30 x 40 x 50 cm. Shock protection is not needed.",
+  "expected_status": "clarification_required",
+  "expected": {
+   "required_capabilities": []
+  }
+ },
+ {
+  "id": "R10",
+  "text": "Move 2 monitors from Guindy to Adyar. Each weighs 500 grams. 60 x 10 x 40 cm.",
+  "expected_status": "validated",
+  "expected": {
+   "total_weight_kg": 1
+  }
+ },
+ {
+  "id": "R11",
+  "text": "Move one server from Adyar to Guindy. Total weight 30 kg. 60 x 45 x 20 cm. Rack equipment handling required.",
+  "expected_status": "validated",
+  "expected": {
+   "cargo_category": "SERVER",
+   "quantity": 1,
+   "pickup_locality_id": "adyar",
+   "destination_locality_id": "guindy",
+   "total_weight_kg": 30,
+   "required_capabilities": [
+    "RACK_EQUIPMENT_HANDLING"
+   ]
+  }
+ },
+ {
+  "id": "R12",
+  "text": "Move 2 servers from Guindy to Guindy. Each weighs 25 kg. 30 x 40 x 50 cm.",
+  "expected_status": "clarification_required",
+  "expected": {}
+ },
+ {
+  "id": "R13",
+  "text": "Move 2 servers and 3 monitors from Guindy to Adyar",
+  "expected_status": "clarification_required",
+  "expected": {
+   "cargo_category": null
+  }
+ },
+ {
+  "id": "R14",
+  "text": "Send 6 laptops to Velachery from Anna Nagar. Each weighs 2 kg. 40 x 30 x 10 cm.",
+  "expected_status": "validated",
+  "expected": {
+   "cargo_category": "LAPTOP_DESKTOP",
+   "quantity": 6,
+   "pickup_locality_id": "anna_nagar",
+   "destination_locality_id": "velachery",
+   "total_weight_kg": 12
+  }
+ },
+ {
+  "id": "R15",
+  "text": "Move 2 servers from Guindy to Adyar. Each weighs 25 kg. 30 x 40 x 50 cm. Insurance required.",
+  "expected_status": "clarification_required",
+  "expected": {}
+ },
+ {
+  "id": "R16",
+  "text": "Compare providers for moving servers",
+  "expected_status": "clarification_required",
+  "expected": {}
+ },
+ {
+  "id": "R17",
+  "text": "Move 2 servers from Guindy to Adyar. They weigh 50 kg. 30 x 40 x 50 cm.",
+  "expected_status": "clarification_required",
+  "expected": {
+   "total_weight_kg": null
+  }
+ },
+ {
+  "id": "R18",
+  "text": "Move 2 fragile monitors from Adyar to Guindy, 5 kg each, 60 x 10 x 40 cm",
+  "expected_status": "validated",
+  "expected": {
+   "fragility": "fragile",
+   "total_weight_kg": 10
+  }
+ },
+ {
+  "id": "R19",
+  "text": "Move twenty laptops from Tambaram to Guindy. Each weighs 2 kg. 40 x 30 x 10 cm.",
+  "expected_status": "validated",
+  "expected": {
+   "quantity": 20,
+   "total_weight_kg": 40,
+   "pickup_locality_id": "tambaram"
+  }
+ },
+ {
+  "id": "R20",
+  "text": "Move 2 servers from Guindy to Adyar tomorrow evening. Each weighs 25 kg. 30 x 40 x 50 cm.",
+  "expected_status": "validated",
+  "expected": {
+   "destination_locality_id": "adyar",
+   "time_window_text": "tomorrow evening"
+  }
+ },
+ {
+  "id": "R21",
+  "text": "Move 2 routers from Tiruvanmiyur to Kilpauk. Each weighs 3 kg. 30 x 20 x 10 cm.",
+  "expected_status": "validated",
+  "expected": {
+   "cargo_category": "NETWORKING",
+   "pickup_locality_id": "thiruvanmiyur",
+   "destination_locality_id": "kilpauk",
+   "total_weight_kg": 6
+  }
+ },
+ {
+  "id": "R22",
+  "text": "Move 2 servers from Guindy to Adyar. Each weighs 25 kg. 30 x 40 x 50 cm. Shock-absorbing transport required.",
+  "expected_status": "validated",
+  "expected": {
+   "required_capabilities": [
+    "SHOCK_PROTECTION"
+   ]
+  }
+ },
+ {
+  "id": "R23",
+  "text": "Move 2 servers from Guindy to Adyar. Each weighs 25 kg. 30 x 40 x 50 cm. Shock protection would be nice to have.",
+  "expected_status": "validated",
+  "expected": {
+   "preferred_capabilities": [
+    "SHOCK_PROTECTION"
+   ],
+   "required_capabilities": []
+  }
+ },
+ {
+  "id": "R24",
+  "text": "Move 2 servers from Guindy to Adyar. Each weighs 25 kg. 30 x 40 x 50 cm. Shock protection.",
+  "expected_status": "clarification_required",
+  "expected": {
+   "required_capabilities": [],
+   "preferred_capabilities": []
+  }
+ },
+ {
+  "id": "R25",
+  "text": "Move 2 servers from Annanagar to Adyar. Each weighs 25 kg. 30 x 40 x 50 cm.",
+  "expected_status": "validated",
+  "expected": {
+   "pickup_locality_id": "anna_nagar"
+  }
+ },
+ {
+  "id": "R26",
+  "text": "Move 2 boxes of refrigerated vaccines from Guindy to Adyar",
+  "expected_status": "out_of_scope",
+  "expected": {}
+ }
+]

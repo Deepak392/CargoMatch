@@ -163,3 +163,6 @@ Phase 1 runtime checks passed on Windows (user logs). Phase 2 adds migration 000
 
 ## Phase 3 implementation update
 Shipment preview, validation and JSON snapshot persistence added via migration 0003; rules-only extraction and reference guidance implemented. See PHASE_3_VERIFICATION.md and WINDOWS_PHASE_3.md for scope, limitations and acceptance commands. Live verification pending.
+
+## Synthetic dataset v2 and relevance labels (1 Dec 2026)
+60 additional fictional providers (PRV-S-0031..0090) from `scripts/generate_data_v2.py`; scenarios in `data/synthetic/SCENARIOS_V2.md`. Documents now have per-paragraph `chunk_tags` (capabilities, cargo) used for passages, graph DESCRIBES edges and retrieval labels. Relevance judgments `data/evaluation/relevance_judgments_v1.json` were produced by applying §7 with `app/evaluation/rubric_labeller.py` (developer-applied; see PHASE_5_VERIFICATION.md §B).

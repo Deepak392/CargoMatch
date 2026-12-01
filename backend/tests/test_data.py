@@ -9,7 +9,7 @@ if not ROOT.exists(): ROOT=Path('/app/data')
 @pytest.fixture
 def raw(): return json.loads((ROOT/'synthetic/providers/PRV-S-0001.json').read_text())
 def test_dataset():
-    ref,ps=validate(ROOT); assert len(ps)==30; assert sum(len(p.vehicles) for p in ps)==90; assert len(ref['locality'])==40
+    ref,ps=validate(ROOT); v1=[p for p in ps if int(p.provider_id[-4:])<=30]; assert len(v1)==30 and sum(len(p.vehicles) for p in v1)==90; assert len(ps)==90 and sum(len(p.vehicles) for p in ps)==186; assert len(ref['locality'])==40
 @pytest.mark.parametrize('field,value',[('provider_id','PRV-R-0001'),('name','Real Company'),('data_status','verified'),('record_status','bad'),('source_ids',[]),('base_locality',123),('last_updated_at','2026-11-28'),('description',None)])
 def test_invalid_fields(raw,field,value):
     raw[field]=value

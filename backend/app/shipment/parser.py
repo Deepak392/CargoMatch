@@ -5,7 +5,18 @@ from pydantic import BaseModel, ConfigDict, Field, FiniteFloat
 from typing import Literal
 
 CARGO={'LAPTOP_DESKTOP':r'laptops?|desktops?|computers?|pcs?', 'SERVER':r'servers?', 'MONITOR':r'monitors?|displays?', 'NETWORKING':r'routers?|switches|networking equipment', 'PRECISION_ELECTRONICS':r'precision electronics|precision instruments', 'HAZARDOUS':r'hazardous|chemicals?|explosives?', 'BIOMEDICAL':r'biomedical|medical equipment', 'HOUSEHOLD_MOVE':r'household|furniture', 'COLD_CHAIN':r'cold chain|refrigerated', 'INTERNATIONAL':r'international|overseas'}
-CAP={'PROTECTIVE_PACKING':r'protective packing|bubble wrap', 'ANTISTATIC_PACKING':r'anti[- ]?static packing|esd packing', 'CRATING':r'crating|wooden crates?', 'SHOCK_PROTECTION':r'shock protection', 'ENCLOSED_TRANSPORT':r'enclosed (?:vehicle|transport|truck)', 'TRAINED_HANDLERS':r'trained handlers', 'RACK_EQUIPMENT_HANDLING':r'rack equipment handling', 'LOADING_ASSISTANCE':r'loading assistance', 'SECURE_CUSTODY':r'secure custody'}
+CAP={'PROTECTIVE_PACKING':r'protective (?:packing|packaging|wrapping)|bubble[- ]?wrap(?:ped|ping)?', 'ANTISTATIC_PACKING':r'anti[- ]?static (?:packing|packaging|bags?)|esd (?:packing|packaging|bags?)', 'CRATING':r'crating|wooden crates?|custom crates?', 'SHOCK_PROTECTION':r'shock[- ]protection|shock[- ](?:absorbing|absorption|proof)|protect(?:ion|ed)? (?:from|against) (?:physical )?shocks?|vibration protection', 'ENCLOSED_TRANSPORT':r'enclosed (?:vehicle|transport|truck|van)|closed[- ]body (?:vehicle|truck|van)', 'TRAINED_HANDLERS':r'trained (?:handlers|staff|crew|movers)', 'RACK_EQUIPMENT_HANDLING':r'rack equipment handling|de-?racking|re-?racking', 'LOADING_ASSISTANCE':r'loading (?:assistance|help|support)|help with loading', 'SECURE_CUSTODY':r'secure custody|chain[- ]of[- ]custody|sealed (?:consignment|shipment)'}
+# Phase 3.1: rewrite compound nouns so "computer servers" is one cargo, not two.
+COMPOUND=[(r'\bcomputer (servers?|monitors?)\b',r'\1'),(r'\bnetwork(?:ing)? switch(?:es)?\b','switches'),(r'\bnetwork(?:ing)? routers?\b','routers'),(r'\b(laptop|desktop) computers?\b',r'\1s')]
+NUMBER={w:i for i,w in enumerate('one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(),1)}
+HARD=r'must|mandatory|required|requires?|requirement|need(?:s|ed)?|essential|necessary'
+SOFT=r'preferred|prefer|ideally|nice to have|if possible|would like'
+NEG=r"not|no|without|optional|don't|do not"
+# Words that signal a handling requirement; if a clause has one but no recognised capability, ask rather than drop it.
+CUE=r'shock\w*|vibration|static|esd|crat\w*|enclos\w*|custody|sealed|packing|packaging|wrap\w*|handlers?|loading|rack\w*'
+WEEKDAY=r'monday|tuesday|wednesday|thursday|friday|saturday|sunday'
+TIME=r'\b(?:on\s+)?((?:day after tomorrow|today|tomorrow|tonight|next week|this week|'+WEEKDAY+r'|\d{4}-\d{2}-\d{2})(?:\s+(?:morning|afternoon|evening|night))?|morning|afternoon|evening)\b'
+
 class Fields(BaseModel):
     model_config=ConfigDict(extra='forbid',allow_inf_nan=False)
     cargo_category:str|None=None
@@ -28,8 +39,21 @@ class ParseRequest(BaseModel):
 
 def norm(s): return re.sub(r'[^a-z0-9]+',' ',s.lower()).strip()
 def match(p,s): return re.search(r'\b(?:'+p+r')\b',s,re.I)
+def modality(text):
+    return {k for k,p in (('neg',NEG),('hard',HARD),('soft',SOFT)) if match(p,text)}
+def resolve(phrase,aliases):
+    """Exact alias match on the longest leading word sequence (max 4 words); no guessing."""
+    words=norm(phrase).split()
+    for n in range(min(4,len(words)),0,-1):
+        ids=aliases.get(' '.join(words[:n]),set())
+        if len(ids)==1: return next(iter(ids)),None
+    head=' '.join(words[:3])
+    near=get_close_matches(head,list(aliases),n=3,cutoff=.75) or [a for n in (2,1) for a in get_close_matches(' '.join(words[:n]),list(aliases),n=3,cutoff=.75)][:3]
+    return None,'Confirm locality '+head+(' (possible: '+', '.join(near)+')' if near else '')
 def parse(req,ref):
     s=req.text.lower(); f={}; issues={}; warnings=[]; intent='recommendation'
+    for pat,rep in COMPOUND: s=re.sub(pat,rep,s)
+    s=re.sub(r'\b([a-z]|st|mt)\.(?=\s*[a-z])',r'\1 ',s)  # initials: 't. nagar', 'k.k. nagar' are not sentence ends
     if match(r'compare|comparison',s): intent='comparison'
     elif match(r'request status|booking status|track my request',s): intent='status_lookup'
     elif match(r'what handling|what packing|how to pack',s): intent='clarification'
@@ -37,19 +61,25 @@ def parse(req,ref):
     unsupported=[k for k in hits if k in {r['code'] for r in ref['cargo_category'] if not r['in_scope']}]
     if len(hits)==1: f['cargo_category']=hits[0]
     elif hits: issues['cargo_category']='Which single cargo category is being shipped?'
-    q=re.search(r'\b(\d+)\s+(?:'+ '|'.join(CARGO.values())+r')\b',s)
-    if q: f['quantity']=int(q[1])
+    q=re.search(r'\b(\d+|'+'|'.join(NUMBER)+r')\s+(?:[a-z-]+\s+){0,2}?(?:'+ '|'.join(CARGO.values())+r')\b',s)
+    if q: f['quantity']=int(q[1]) if q[1].isdigit() else NUMBER[q[1]]
     aliases={}
     for r in ref['locality']:
         for a in [r['name'],r['locality_id'],*r['aliases']]: aliases.setdefault(norm(a),set()).add(r['locality_id'])
-    for key,pat in [('pickup_locality_id',r'\bfrom\s+(.+?)(?=\s+to\b|[;,]|$)'),('destination_locality_id',r'\bto\s+(.+?)(?=[.;,]|\s+(?:with|on|by|at|each|weighing|requiring|and)\b|$)')]:
-        m=re.search(pat,s)
-        if m:
-            a=norm(m[1]); ids=aliases.get(a,set())
-            if len(ids)==1: f[key]=next(iter(ids))
-            else:
-                near=get_close_matches(a,list(aliases),n=3,cutoff=.75)
-                issues[key]='Confirm locality '+m[1]+(' (possible: '+', '.join(near)+')' if near else '')
+    span=r'([^.;,]+?)'
+    pair=re.search(r'\bfrom\s+'+span+r'\s+to\s+'+span+r'(?=[.;,]|$)',s)
+    rev=None if pair else re.search(r'\bto\s+'+span+r'\s+from\s+'+span+r'(?=[.;,]|$)',s)
+    phrases={}
+    if pair: phrases={'pickup_locality_id':pair[1],'destination_locality_id':pair[2]}
+    elif rev: phrases={'pickup_locality_id':rev[2],'destination_locality_id':rev[1]}
+    else:
+        for key,pat in [('pickup_locality_id',r'\bfrom\s+'+span+r'(?=\s+to\b|[.;,]|$)'),('destination_locality_id',r'\bto\s+'+span+r'(?=\s+from\b|[.;,]|$)')]:
+            m=re.search(pat,s)
+            if m: phrases[key]=m[1]
+    for key,phrase in phrases.items():
+        loc,issue=resolve(phrase,aliases)
+        if loc: f[key]=loc
+        else: issues[key]=issue
     weights=list(re.finditer(r'\b(\d+(?:\.\d+)?)\s*(kg|kilograms?|g|grams?|tonnes?)\b',s))
     for w in weights:
         value=float(w[1])*(.001 if w[2] in ('g','gram','grams') else 1000 if w[2].startswith('tonne') else 1)
@@ -67,17 +97,22 @@ def parse(req,ref):
     if v: f['declared_value_band']=v[1]
     v=re.search(r'(?:declared value|worth)\s*(?:inr|rs\.?|₹)\s*(\d[\d,]*(?:\.\d+)?)',s)
     if v: f['declared_value_inr']=float(v[1].replace(',',''))
-    t=match(r'today|tomorrow|next week|morning|afternoon|evening|\d{4}-\d{2}-\d{2}',s)
-    if t: f['time_window_text']=t[0]
+    t=re.search(TIME,s)
+    if t: f['time_window_text']=t[1]
     hard=[]; soft=[]
     for clause in re.split(r'[.;,]',s):
-        for code,p in CAP.items():
-            if not match(p,clause): continue
-            if match(r'not|no|without|optional',clause): issues['required_capabilities']='Confirm negated or optional handling requirements.'; continue
-            if match(r'preferred|prefer|ideally|nice to have',clause) and match(r'must|required|mandatory|need|require',clause): issues['required_capabilities']='Confirm mixed mandatory and preferred handling requirements.'; continue
-            if match(r'preferred|prefer|ideally|nice to have',clause): soft.append(code)
-            elif match(r'must|required|mandatory|need|require',clause): hard.append(code)
-            else: issues['required_capabilities']='Confirm whether mentioned handling is mandatory or preferred.'
+        found=False
+        for sub in re.split(r'\b(?:and|but|while|whereas)\b',clause):
+            m=modality(sub) or modality(clause)
+            for code,p in CAP.items():
+                if not match(p,sub): continue
+                found=True
+                if 'neg' in m: issues['required_capabilities']='Confirm negated or optional handling requirements.'
+                elif {'hard','soft'}<=m: issues['required_capabilities']='Confirm mixed mandatory and preferred handling requirements.'
+                elif 'soft' in m: soft.append(code)
+                elif 'hard' in m: hard.append(code)
+                else: issues['required_capabilities']='Confirm whether mentioned handling is mandatory or preferred.'
+        if not found and match(CUE,clause): issues['unrecognised_handling']='Some handling needs were not recognised; select them from the supported list.'
     f['required_capabilities']=sorted(set(hard)); f['preferred_capabilities']=sorted(set(soft))
     if match('insurance|insured|guaranteed delivery',s): issues['unsupported_requirement']='Insurance and guaranteed delivery are not supported.'
     for k,v in req.fields.model_dump(exclude_unset=True).items():
@@ -99,4 +134,4 @@ def parse(req,ref):
     if not f['dimensions_cm'] or any(x<=0 for x in f['dimensions_cm']): issues['dimensions_cm']='Provide packed dimensions (length, width, height).'
     if (set(f['required_capabilities'])|set(f['preferred_capabilities']))-caps or set(f['required_capabilities'])&set(f['preferred_capabilities']): issues['required_capabilities']='Confirm valid, non-overlapping handling codes.'
     status='out_of_scope' if unsupported or cats.get(f['cargo_category']) is False else 'clarification_required' if issues or intent!='recommendation' else 'validated'
-    return {'intent':intent,'status':status,'shipment':f,'clarifications':list(issues.values()),'warnings':warnings,'out_of_scope_codes':unsupported,'guidance':[r for r in ref['cargo_handling_guidance'] if r['cargo_code']==f['cargo_category']], 'parser_version':'rules-1'}
+    return {'intent':intent,'status':status,'shipment':f,'clarifications':list(issues.values()),'warnings':warnings,'out_of_scope_codes':unsupported,'guidance':[r for r in ref['cargo_handling_guidance'] if r['cargo_code']==f['cargo_category']], 'parser_version':'rules-1.1'}

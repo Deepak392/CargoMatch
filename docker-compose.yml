@@ -42,6 +42,7 @@ services:
       ADMIN_TOKEN: ${ADMIN_TOKEN}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:3000}
+      CARGOMATCH_EMBEDDER: ${CARGOMATCH_EMBEDDER:-sentence-transformers}
     depends_on: &deps
       postgres: {condition: service_healthy}
       neo4j: {condition: service_healthy}

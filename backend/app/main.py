@@ -10,16 +10,18 @@ from starlette.exceptions import HTTPException
 from app.api.routes.health import router
 from app.api.routes.data import router as data_router
 from app.api.routes.shipments import router as shipment_router
+from app.api.routes.recommendations import router as recommendation_router
+from app.api.routes.evidence import router as evidence_router
 from app.core.config import settings
 
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 log = logging.getLogger("cargomatch")
 
 def create_app():
-    app = FastAPI(title="CargoMatch", version="0.3.0")
+    app = FastAPI(title="CargoMatch", version="0.5.0")
     app.add_middleware(CORSMiddleware, allow_origins=[settings.frontend_origin], allow_methods=["GET", "POST"], allow_headers=["Content-Type", "Authorization"], expose_headers=["X-Correlation-ID"])
-    def error(request, status, code, message):
-        return JSONResponse({"error":{"code":code,"message":message,"details":[],"correlation_id":request.state.correlation_id}}, status_code=status)
+    def error(request, status, code, message, details=None):
+        return JSONResponse({"error":{"code":code,"message":message,"details":details or [],"correlation_id":request.state.correlation_id}}, status_code=status)
     @app.middleware("http")
     async def correlation(request: Request, call_next):
         request.state.correlation_id = str(uuid4())
@@ -33,16 +35,20 @@ def create_app():
         return response
     @app.exception_handler(HTTPException)
     async def http_error(request, exc):
-        return error(request, exc.status_code, "HTTP_ERROR", "Request could not be completed")
+        # Routes may pass a structured detail {code, message, details}; anything else stays generic.
+        d = exc.detail if isinstance(exc.detail, dict) else {}
+        return error(request, exc.status_code, d.get("code", "HTTP_ERROR"), d.get("message", "Request could not be completed"), d.get("details"))
     @app.exception_handler(RequestValidationError)
     async def validation_error(request, exc):
         return error(request, 422, "VALIDATION_ERROR", "Invalid request")
     app.include_router(router)
     app.include_router(data_router)
     app.include_router(shipment_router)
+    app.include_router(recommendation_router)
+    app.include_router(evidence_router)
     @app.get("/api/v1/info")
     def info():
-        return {"name":"CargoMatch", "phase":3, "prototype":True}
+        return {"name":"CargoMatch", "phase":5, "prototype":True}
     return app
 
 app = create_app()

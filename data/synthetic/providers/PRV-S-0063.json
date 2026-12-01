@@ -1,0 +1,125 @@
+{
+  "provider_id": "PRV-S-0063",
+  "name": "Synthetic Carrier 63",
+  "description": "Fictional development scenario; not a commercial provider.",
+  "record_status": "active",
+  "data_status": "synthetic",
+  "source_ids": [
+    "SRC-SYN-001"
+  ],
+  "base_locality": "nungambakkam",
+  "last_updated_at": "2026-11-28T12:00:00Z",
+  "service_areas": [
+    {
+      "type": "zone",
+      "id": "central",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "cargo_support": [
+    {
+      "code": "LAPTOP_DESKTOP",
+      "supported": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "SERVER",
+      "supported": "unknown",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "MONITOR",
+      "supported": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "capabilities": [
+    {
+      "code": "ANTISTATIC_PACKING",
+      "available": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "PROTECTIVE_PACKING",
+      "available": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "SECURE_CUSTODY",
+      "available": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "vehicles": [
+    {
+      "vehicle_id": "VEH-S-0063-01",
+      "category": "TWO_WHEELER",
+      "enclosed": "unknown",
+      "air_suspension": "no",
+      "payload_kg": null,
+      "cargo_dims_cm": null,
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "vehicle_id": "VEH-S-0063-02",
+      "category": "THREE_WHEELER_CARGO",
+      "enclosed": "unknown",
+      "air_suspension": "no",
+      "payload_kg": 300,
+      "cargo_dims_cm": [
+        150,
+        120,
+        110
+      ],
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "documents": [
+    {
+      "document_id": "DOC-S-0063-01",
+      "title": "Synthetic Carrier 63 service overview",
+      "document_type": "service_description",
+      "text": "Synthetic Carrier 63 is a fictional logistics provider created for CargoMatch testing; none of these statements describe a real company.\n\nItems handled by Synthetic Carrier 63 are cushioned with foam sheets and boxed before they leave the premises.\n\nA chain-of-custody log is kept by Synthetic Carrier 63 from collection to delivery.\n\nSynthetic Carrier 63 regularly moves laptops and desktop computers, monitors and displays.",
+      "chunk_tags": [
+        {
+          "passage": 0,
+          "capabilities": [],
+          "cargo": []
+        },
+        {
+          "passage": 1,
+          "capabilities": [
+            "PROTECTIVE_PACKING"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 2,
+          "capabilities": [
+            "SECURE_CUSTODY"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 3,
+          "capabilities": [],
+          "cargo": [
+            "LAPTOP_DESKTOP",
+            "MONITOR"
+          ]
+        }
+      ],
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "provider_id": "PRV-S-0075",
+  "name": "Synthetic Carrier 75",
+  "description": "Fictional development scenario; not a commercial provider.",
+  "record_status": "active",
+  "data_status": "synthetic",
+  "source_ids": [
+    "SRC-SYN-001"
+  ],
+  "base_locality": "ennore",
+  "last_updated_at": "2026-11-28T12:00:00Z",
+  "service_areas": [
+    {
+      "type": "zone",
+      "id": "north",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "cargo_support": [
+    {
+      "code": "LAPTOP_DESKTOP",
+      "supported": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "NETWORKING",
+      "supported": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "capabilities": [
+    {
+      "code": "ENCLOSED_TRANSPORT",
+      "available": "no",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "LOADING_ASSISTANCE",
+      "available": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "PROTECTIVE_PACKING",
+      "available": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "vehicles": [
+    {
+      "vehicle_id": "VEH-S-0075-01",
+      "category": "PICKUP",
+      "enclosed": "no",
+      "air_suspension": "no",
+      "payload_kg": 1200,
+      "cargo_dims_cm": [
+        250,
+        160,
+        60
+      ],
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "documents": [
+    {
+      "document_id": "DOC-S-0075-01",
+      "title": "Synthetic Carrier 75 service overview",
+      "document_type": "service_description",
+      "text": "Synthetic Carrier 75 is a fictional logistics provider created for CargoMatch testing; none of these statements describe a real company.\n\nSynthetic Carrier 75 provides loading and unloading staff, trolleys and help with stairs.\n\nItems handled by Synthetic Carrier 75 are cushioned with foam sheets and boxed before they leave the premises.\n\nSynthetic Carrier 75 regularly moves laptops and desktop computers, switches, routers and other network gear.",
+      "chunk_tags": [
+        {
+          "passage": 0,
+          "capabilities": [],
+          "cargo": []
+        },
+        {
+          "passage": 1,
+          "capabilities": [
+            "LOADING_ASSISTANCE"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 2,
+          "capabilities": [
+            "PROTECTIVE_PACKING"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 3,
+          "capabilities": [],
+          "cargo": [
+            "LAPTOP_DESKTOP",
+            "NETWORKING"
+          ]
+        }
+      ],
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ]
+}

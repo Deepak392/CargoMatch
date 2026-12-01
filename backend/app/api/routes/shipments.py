@@ -16,7 +16,9 @@ def preview(req:ParseRequest):
 def create(req:ParseRequest):
     with engine.begin() as c:
         result=parse(req,reference(c))
-        if result['status']!='validated': raise HTTPException(422)
+        if result['status']!='validated':
+            raise HTTPException(422,detail={'code':'SHIPMENT_NOT_VALIDATED','message':'Shipment needs confirmation before it can be saved.',
+                                            'details':[{'status':result['status'],'clarifications':result['clarifications'],'out_of_scope_codes':result['out_of_scope_codes']}]})
         row={'shipment_id':str(uuid4()),'created_at':datetime.now(timezone.utc),'result':result}
         c.execute(shipment.insert().values(**row))
         return row
@@ -24,5 +26,5 @@ def create(req:ParseRequest):
 def get(shipment_id:str):
     with engine.connect() as c:
         row=c.execute(select(shipment).where(shipment.c.shipment_id==shipment_id)).mappings().first()
-        if row is None: raise HTTPException(404)
+        if row is None: raise HTTPException(404,detail={'code':'SHIPMENT_NOT_FOUND','message':'Shipment not found.'})
         return dict(row)
