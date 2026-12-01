@@ -7,7 +7,7 @@ switch ($Action) {
  "seed" { dc exec -T api python -m app.ingestion.load seed }
  "check-data" { dc exec -T api python -m app.ingestion.load check }
  "reindex" { dc exec -T api python -m app.retrieval.index all }
- "evaluate" { dc exec -T api python -m app.shipment.evaluate; dc exec -T api python -m app.recommendation.evaluate run; dc exec -T api python -m app.retrieval.evaluate }
+ "evaluate" { dc exec -T api python -m app.shipment.evaluate; dc exec -T api python -m app.recommendation.evaluate run; dc exec -T api python -m app.retrieval.evaluate; dc exec -T api python -m app.graphrag.evaluate adversarial; dc exec -T api python -m app.graphrag.evaluate fallback }
  "up" { if (!(Test-Path .env)) { Copy-Item .env.example .env }; dc up --build -d --wait --wait-timeout 600 }
  "down" { dc down }
  "test" { dc exec -T api python -m pytest -q; dc exec -T frontend npm test; dc exec -T frontend npm run typecheck }

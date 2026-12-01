@@ -6,7 +6,7 @@ from app.workers.tasks import ping
 
 def test_info():
     response = TestClient(create_app()).get("/api/v1/info")
-    assert response.json()["phase"] == 5
+    assert response.json()["phase"] == 7
     assert response.headers["X-Correlation-ID"]
 
 def test_health(monkeypatch):

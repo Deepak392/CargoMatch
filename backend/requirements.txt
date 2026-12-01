@@ -9,3 +9,4 @@ redis==5.2.1
 celery==5.5.2
 pytest==8.3.5
 httpx==0.28.1
+google-genai==3.6.1

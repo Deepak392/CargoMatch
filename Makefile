@@ -14,6 +14,8 @@ eval:
 	docker compose exec -T api python -m app.shipment.evaluate
 	docker compose exec -T api python -m app.recommendation.evaluate run
 	docker compose exec -T api python -m app.retrieval.evaluate
+	docker compose exec -T api python -m app.graphrag.evaluate adversarial
+	docker compose exec -T api python -m app.graphrag.evaluate fallback
 reindex:
 	docker compose exec -T api python -m app.retrieval.index all
 .PHONY: validate-data check-data

@@ -87,3 +87,9 @@ Phase 1 runtime checks passed on Windows (user logs). Phase 2 adds migration 000
 
 ## Phase 3 implementation update
 Shipment preview, validation and JSON snapshot persistence added via migration 0003; rules-only extraction and reference guidance implemented. See PHASE_3_VERIFICATION.md and WINDOWS_PHASE_3.md for scope, limitations and acceptance commands. Live verification pending.
+
+## Phase 6 — GraphRAG explanations
+LLM adapter (Gemini via google-genai, fake LLM for tests), versioned prompt `explain_v1`, bounded evidence package with E-ids, a rule-based validator and a deterministic fallback. Migration 0006 `explanation_record`; explain/compare API. Unit 221 passed; live 231 passed. Adversarial evaluation: 256/256 injected claims removed, 37/37 grounded kept. Real Gemini calls unverified here (network blocked); see PHASE_6_VERIFICATION.md. Next: Phase 7 frontend (recommendation + explanation panels), then re-implement optional Google sign-in.
+
+## Phase 7 — Frontend and transport requests
+Requester web app (9 routes) and transport requests (migration 0007, D-03 state machine, admin bearer token, masked contact details, evidence note required for acceptance/confirmation). Backend 225 unit / 238 live passed; frontend 20 vitest; build OK; Playwright journeys A/B/C plus error states: 4 passed against the live API. E2E caught and fixed a size-input bug; fallback explanation wording made readable. Not verified: Windows Docker build of the frontend, real Gemini text, Neo4j-backed ranking. Next: Phase 8 minimal admin, then optional Google sign-in.

@@ -11,6 +11,8 @@ class Settings(BaseSettings):
     frontend_origin: str = "http://localhost:3000"
     admin_token: str = ""
     gemini_api_key: str = ""
+    gemini_model: str = ""
+    llm_timeout_s: float = 20.0
 
     @property
     def database_url(self):

@@ -12,13 +12,13 @@ Abbreviations: BE = `backend/app/`, FE = `frontend/`.
 ### 1.1 UI and shipment request
 | ID | Requirement | Pri | Backend | Frontend | DB entities | Test | Ph | Status |
 |---|---|---|---|---|---|---|---|---|
-| FR-UI-01 | NL input + structured form | Must | `api/routes/shipments` | `features/shipment` (ShipInput, ShipForm) | shipment | T-UI-01, T-QU-02 | 3,7 | Planned |
-| FR-UI-02 | Pickup/delivery, date/window, cargo details | Must | `shipments/normalizer` | ShipForm, LocalityPicker | shipment, locality | T-UI-01, T-QU-03 | 3,7 | Planned |
-| FR-UI-03 | Ranked providers with available fields | Must | `recommendation/service` | `features/recommendations` | recommendation_run | T-UI-03, T-E2E-A | 7 | Planned |
-| FR-UI-04 | Distinguish provider facts / system factors / LLM text | Must | `graphrag/explanation_service` | ExplanationPanel, FactorList | explanation_record | T-UI-04 | 7 | Planned |
-| FR-UI-05 | Comparison and evidence views | Should | `providers/comparison`, `api/routes/evidence` | `features/comparison`, EvidenceDrawer | – | T-E2E-B | 7 | Planned |
-| FR-UI-06 | Loading / empty / validation / dependency / insufficient-evidence states | Must | `api/errors` | StateViews | – | T-UI-06, T-REC-13 | 7 | Planned |
-| FR-UI-07 | Label indicative/stale/unavailable/unverified quote & availability | Must | `providers/service` | DataStatusBadge | quote_availability | T-UI-07, T-REC-05 | 7 | Planned |
+| FR-UI-01 | NL input + structured form | Must | `api/routes/shipments` | `features/shipment` (ShipInput, ShipForm) | shipment | T-UI-01, T-QU-02 | 3,7 | Implemented |
+| FR-UI-02 | Pickup/delivery, date/window, cargo details | Must | `shipments/normalizer` | ShipForm, LocalityPicker | shipment, locality | T-UI-01, T-QU-03 | 3,7 | Implemented |
+| FR-UI-03 | Ranked providers with available fields | Must | `recommendation/service` | `features/recommendations` | recommendation_run | T-UI-03, T-E2E-A | 7 | Implemented |
+| FR-UI-04 | Distinguish provider facts / system factors / LLM text | Must | `graphrag/service` | ExplanationPanel, FactorList | explanation_record | T-UI-04 | 7 | Implemented |
+| FR-UI-05 | Comparison and evidence views | Should | `providers/comparison`, `api/routes/evidence` | `features/comparison`, EvidenceDrawer | – | T-E2E-B | 7 | Implemented |
+| FR-UI-06 | Loading / empty / validation / dependency / insufficient-evidence states | Must | `api/errors` | StateViews | – | T-UI-06, T-REC-13 | 7 | Implemented |
+| FR-UI-07 | Label indicative/stale/unavailable/unverified quote & availability | Must | `providers/service` | DataStatusBadge | quote_availability | T-UI-07, T-REC-05 | 7 | Partial (data-status + staleness badges; no quote/availability data recorded yet) |
 
 ### 1.2 Query understanding
 | ID | Requirement | Pri | Backend | Frontend | DB | Test | Ph | Status |
@@ -79,23 +79,23 @@ Abbreviations: BE = `backend/app/`, FE = `frontend/`.
 ### 1.7 GraphRAG / LLM
 | ID | Requirement | Pri | Backend | Frontend | DB | Test | Ph | Status |
 |---|---|---|---|---|---|---|---|---|
-| FR-RAG-01 | Structured context from records + graph + passages | Must | `graphrag/context_builder` | – | explanation_record | T-RAG-01 | 6 | Planned |
-| FR-RAG-02 | Submit via provider abstraction | Must | `llm/base`, `llm/gemini` | – | – | T-RAG-02 | 6 | Planned |
-| FR-RAG-03 | Explain each provider's match | Must | `graphrag/explanation_service` | ExplanationPanel | explanation_record | T-RAG-03 | 6 | Planned |
-| FR-RAG-04 | NL comparison / summarisation | Should | `graphrag/explanation_service` (compare mode) | CompareExplain | explanation_record | T-RAG-04 | 6 | Planned (time-boxed) |
-| FR-RAG-05 | Prompt contract: claims from evidence | Must | `llm/prompts/explain_v1` | – | – | T-RAG-05 | 6 | Planned |
-| FR-RAG-06 | Validate provider & source ids | Must | `graphrag/validator` | – | explanation_record | T-RAG-06 | 6 | Planned |
-| FR-RAG-07 | Qualify/omit missing, stale, conflicting claims | Must | `graphrag/validator`, `context_builder` | MissingEvidence list | – | T-RAG-07 | 6 | Planned |
-| FR-RAG-08 | LLM cannot change ranking | Must | package boundary + validator | Rank from run only | recommendation_run | T-RAG-08, T-ARCH-01 | 6 | Planned |
+| FR-RAG-01 | Structured context from records + graph + passages | Must | `graphrag/context` | – | explanation_record | T-RAG-01 | 6 | Implemented (API; UI in Phase 7) |
+| FR-RAG-02 | Submit via provider abstraction | Must | `llm/base`, `llm/gemini` | – | – | T-RAG-02 | 6 | Implemented (API; UI in Phase 7) |
+| FR-RAG-03 | Explain each provider's match | Must | `graphrag/service` | ExplanationPanel | explanation_record | T-RAG-03 | 6 | Implemented (API; UI in Phase 7) |
+| FR-RAG-04 | NL comparison / summarisation | Should | `graphrag/service` (compare mode) | CompareExplain | explanation_record | T-RAG-04 | 6 | Implemented (API; UI in Phase 7) |
+| FR-RAG-05 | Prompt contract: claims from evidence | Must | `llm/prompts/explain_v1` | – | – | T-RAG-05 | 6 | Implemented (API; UI in Phase 7) |
+| FR-RAG-06 | Validate provider & source ids | Must | `graphrag/validator` | – | explanation_record | T-RAG-06 | 6 | Implemented (API; UI in Phase 7) |
+| FR-RAG-07 | Qualify/omit missing, stale, conflicting claims | Must | `graphrag/validator`, `graphrag/context` | MissingEvidence list | – | T-RAG-07 | 6 | Implemented (API; UI in Phase 7) |
+| FR-RAG-08 | LLM cannot change ranking | Must | package boundary + validator | Rank from run only | recommendation_run | T-RAG-08, T-ARCH-01 | 6 | Implemented (API; UI in Phase 7) |
 
 ### 1.8 Request / booking intent
 | ID | Requirement | Pri | Backend | Frontend | DB | Test | Ph | Status |
 |---|---|---|---|---|---|---|---|---|
-| FR-BKG-01 | Create request from selected provider | Must | `requests/service` | `features/requests` | shipment_request | T-BKG-01 | 7 | Planned |
-| FR-BKG-02 | Store summary, provider, timestamp, status | Must | `requests/service` | Confirmation page | shipment_request | T-BKG-02 | 7 | Planned |
-| FR-BKG-03 | Bounded admin-updated statuses | Should | `requests/state_machine` | Admin request view | request_status_event | T-BKG-03 | 8 | Planned |
-| FR-BKG-04 | Submitted ≠ confirmed booking | Must | state machine guards | Confirmation copy | shipment_request | T-BKG-04, T-E2E-C | 7 | Planned |
-| FR-BKG-05 | Status history | Should | `requests/service` | StatusTimeline | request_status_event | T-BKG-05 | 8 | Planned |
+| FR-BKG-01 | Create request from selected provider | Must | `requests/service` | `features/requests` | shipment_request | T-BKG-01 | 7 | Implemented (table transport_request) |
+| FR-BKG-02 | Store summary, provider, timestamp, status | Must | `requests/service` | Confirmation page | shipment_request | T-BKG-02 | 7 | Implemented |
+| FR-BKG-03 | Bounded admin-updated statuses | Should | `requests/state_machine` | Admin request view | request_status_event | T-BKG-03 | 8 | Implemented (API; admin UI Phase 8) |
+| FR-BKG-04 | Submitted ≠ confirmed booking | Must | state machine guards | Confirmation copy | shipment_request | T-BKG-04, T-E2E-C | 7 | Implemented |
+| FR-BKG-05 | Status history | Should | `requests/service` | StatusTimeline | request_status_event | T-BKG-05 | 8 | Implemented (history JSON + StatusTimeline) |
 
 ### 1.9 Auth, persistence, admin
 | ID | Requirement | Pri | Backend | Frontend | DB | Test | Ph | Status |

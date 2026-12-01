@@ -37,3 +37,9 @@ Deterministic recommendation engine: hard eligibility with reasons, weighted ran
 
 ## Phase 5
 Knowledge graph (Neo4j projection with parity check), pgvector passage retrieval with all-MiniLM-L6-v2, graph-corroboration ranking signal, and `POST /api/v1/evidence/retrieve`. Includes synthetic dataset v2 (90 providers) and the first ranking evaluation (developer-applied rubric labels; see caveats). Upgrade from Phase 3: [docs/WINDOWS_PHASE_5.md](docs/WINDOWS_PHASE_5.md). Verification: [docs/PHASE_5_VERIFICATION.md](docs/PHASE_5_VERIFICATION.md). `scripts/dev.ps1 reindex` rebuilds chunks, embeddings and the graph.
+
+## Phase 6
+GraphRAG explanations: `POST /api/v1/graphrag/explain` (explain 1–3 providers, or compare 2–3) and `GET /api/v1/explanations/{id}`. Gemini receives only a bounded, id-tagged evidence package; every claim is checked against it, and unsupported, insurance, price or ranking claims are removed. Without a key, or when Gemini fails, a labelled deterministic summary is returned. The ranking is never changed. Upgrade: [docs/WINDOWS_PHASE_6.md](docs/WINDOWS_PHASE_6.md). Verification: [docs/PHASE_6_VERIFICATION.md](docs/PHASE_6_VERIFICATION.md).
+
+## Phase 7
+The web app at http://localhost:3000 covers the full requester journey: describe the shipment → review/edit the details → ranked, unconfirmed and excluded providers → provider evidence → explanation → compare → request contact → status page. The backend adds transport requests (migration `0007`, `POST /api/v1/requests`, `GET /api/v1/requests/{reference}`, and admin-only `POST /api/v1/requests/{reference}/status`). Playwright journeys are in `frontend/e2e`. Upgrade: [docs/WINDOWS_PHASE_7.md](docs/WINDOWS_PHASE_7.md). Verification: [docs/PHASE_7_VERIFICATION.md](docs/PHASE_7_VERIFICATION.md).

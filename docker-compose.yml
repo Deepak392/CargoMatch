@@ -41,6 +41,8 @@ services:
       NEO4J_PASSWORD: ${NEO4J_PASSWORD}
       ADMIN_TOKEN: ${ADMIN_TOKEN}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+      LLM_TIMEOUT_S: ${LLM_TIMEOUT_S:-20}
       FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:3000}
       CARGOMATCH_EMBEDDER: ${CARGOMATCH_EMBEDDER:-sentence-transformers}
     depends_on: &deps
