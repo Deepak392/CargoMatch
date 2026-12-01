@@ -10,5 +10,12 @@ migrate:
 	docker compose exec -T api alembic upgrade head
 smoke:
 	docker compose exec -T api python -c "from app.workers.tasks import ping; assert ping.delay().get(timeout=20)=='pong'"
-seed eval:
-	@echo "Not implemented in Phase 1"; exit 1
+eval:
+	@echo "Not implemented until evaluation phase"; exit 1
+.PHONY: validate-data check-data
+validate-data:
+	docker compose exec -T api python -m app.ingestion.load validate
+seed:
+	docker compose exec -T api python -m app.ingestion.load seed
+check-data:
+	docker compose exec -T api python -m app.ingestion.load check

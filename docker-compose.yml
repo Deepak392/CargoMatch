@@ -34,6 +34,7 @@ services:
       timeout: 3s
       retries: 20
   api:
+    volumes: ["./data:/app/data:ro"]
     build: ./backend
     environment: &backend_env
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}

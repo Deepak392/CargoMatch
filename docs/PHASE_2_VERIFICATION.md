@@ -1,0 +1,7 @@
+# Phase 2 verification
+
+Phase 1: user supplied logs show six healthy services, migration 0001, vector 0.8.7, six Neo4j constraints, five Pytest and one Vitest tests passing, TypeScript and Celery smoke passing. Git commit reported successful; root/remote not independently confirmed.
+
+Phase 2: local Python 3.13 environment (not target 3.12) ran 31 data unit cases successfully. Dataset validation returned 30. Docker is unavailable here; full foundation test collection failed because psycopg/redis are absent in this environment. No live migration, API, frontend or database import was executed here. The opt-in integration test checks repeat import and API in the target environment. AnyIO warning remains pending dependency review. Cache path changed to /tmp/cargomatch-pytest-cache.
+
+Known gaps: no responsibly sourced real providers, OSM coordinates are null, zone assignments are provisional, JSON instead of YAML, SQLAlchemy Core metadata rather than ORM classes, quote/availability table empty and import deferred, document chunks and embeddings deferred to Phase 5, no admin review UI, no real-world evaluation. Reference file validation is limited to cross-references and DB constraints; provider schema is strict. Check command reports row counts, not a comprehensive integrity audit. Migration 0002 imports current metadata; freeze it before changing models in later phases. APIs are read-only, local prototype only; synthetic detail is accessible by explicit ID. No generated OpenAPI client yet. No new dependencies added.

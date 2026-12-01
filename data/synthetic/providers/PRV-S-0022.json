@@ -1,0 +1,114 @@
+{
+  "provider_id": "PRV-S-0022",
+  "name": "Synthetic Carrier 22",
+  "description": "Fictional development scenario; not a commercial provider.",
+  "record_status": "active",
+  "data_status": "synthetic",
+  "source_ids": [
+    "SRC-SYN-001"
+  ],
+  "base_locality": "guindy",
+  "last_updated_at": "2026-11-28T12:00:00Z",
+  "service_areas": [
+    {
+      "type": "locality",
+      "id": "guindy",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "cargo_support": [
+    {
+      "code": "LAPTOP_DESKTOP",
+      "supported": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "SERVER",
+      "supported": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "capabilities": [
+    {
+      "code": "PROTECTIVE_PACKING",
+      "available": "no",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "ANTISTATIC_PACKING",
+      "available": "unknown",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "CRATING",
+      "available": "yes",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "code": "SHOCK_PROTECTION",
+      "available": "no",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "vehicles": [
+    {
+      "vehicle_id": "VEH-S-0022-01",
+      "category": "MINI_TRUCK",
+      "enclosed": "no",
+      "air_suspension": "unknown",
+      "payload_kg": 750,
+      "cargo_dims_cm": [
+        150,
+        100,
+        100
+      ],
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "vehicle_id": "VEH-S-0022-02",
+      "category": "PICKUP",
+      "enclosed": "no",
+      "air_suspension": "unknown",
+      "payload_kg": 1000,
+      "cargo_dims_cm": [
+        150,
+        100,
+        100
+      ],
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    },
+    {
+      "vehicle_id": "VEH-S-0022-03",
+      "category": "LCV_CLOSED",
+      "enclosed": "no",
+      "air_suspension": "unknown",
+      "payload_kg": 1250,
+      "cargo_dims_cm": [
+        150,
+        100,
+        100
+      ],
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ],
+  "documents": [
+    {
+      "document_id": "DOC-S-0022-01",
+      "title": "Fictional service scenario",
+      "document_type": "service_description",
+      "text": "Synthetic scenario 0022: fictional test facts only. Protective packing status: no",
+      "source_id": "SRC-SYN-001",
+      "observed_at": "2026-11-28"
+    }
+  ]
+}

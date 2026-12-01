@@ -1,0 +1,22 @@
+"""Deterministic fictional fixture generator. No network or real provider claims."""
+import json
+from pathlib import Path
+root=Path(__file__).resolve().parents[1]/'data'
+def write(path,obj):
+    p=root/path; p.parent.mkdir(parents=True,exist_ok=True); p.write_text(json.dumps(obj,indent=2)+'\n',encoding='utf-8')
+cargo=['LAPTOP_DESKTOP','SERVER','MONITOR','NETWORKING','PRECISION_ELECTRONICS','HAZARDOUS','BIOMEDICAL','HOUSEHOLD_MOVE','COLD_CHAIN','INTERNATIONAL']
+caps='PROTECTIVE_PACKING ANTISTATIC_PACKING CRATING SHOCK_PROTECTION ENCLOSED_TRANSPORT TRAINED_HANDLERS RACK_EQUIPMENT_HANDLING LOADING_ASSISTANCE SECURE_CUSTODY'.split()
+vehicles='TWO_WHEELER THREE_WHEELER_CARGO MINI_TRUCK PICKUP LCV_CLOSED TRUCK_14_17FT AIR_SUSPENSION_VAN'.split()
+zones={'central':'Egmore,T Nagar,Nungambakkam,Mylapore,Triplicane,Chintadripet,Kilpauk','north':'Tondiarpet,Washermanpet,Royapuram,Perambur,Manali,Ennore,Madhavaram','west':'Anna Nagar,Ambattur,Avadi,Porur,Mogappair,Koyambedu,Valasaravakkam','south':'Adyar,Guindy,Velachery,Taramani,Thiruvanmiyur, Saidapet, Kotturpuram','omr':'Perungudi,Thoraipakkam,Sholinganallur,Navalur,Siruseri,Kandanchavadi','gst':'Tambaram,Chromepet,Pallavaram,Perungalathur,Vandalur,Medavakkam'}
+loc=[]
+for z,names in zones.items():
+    for name in names.split(','):
+        name=name.strip(); loc.append(dict(locality_id=name.lower().replace(' ','_'),name=name,aliases={'T Nagar':['T. Nagar','Thyagaraya Nagar'],'Anna Nagar':['Annanagar'],'Thiruvanmiyur':['Tiruvanmiyur']}.get(name,[]),zone_id=z,lat=None,lon=None,source_id='SRC-REF-001'))
+ref=dict(sources=[dict(source_id=i,source_type=t,title=title,url=None,collected_at='2026-11-28T00:00:00Z',usage_basis='Project-authored reference or fictional fixture') for i,t,title in [('SRC-REF-001','manual_research','CargoMatch curated reference guidance'),('SRC-SYN-001','synthetic','Fictional scenario A'),('SRC-SYN-002','synthetic','Fictional scenario B')]],cargo_category=[dict(code=c,label=c.replace('_',' ').title(),description=None,in_scope=i<5) for i,c in enumerate(cargo)],handling_capability=[dict(code=c,label=c.replace('_',' ').title(),description=None) for c in caps],vehicle_category=[dict(code=c,label=c.replace('_',' ').title(),description=None) for c in vehicles],zone=[dict(zone_id=z,name=z.upper()) for z in zones],locality=loc,cargo_handling_guidance=[dict(cargo_code=c,capability_code=k,source_id='SRC-REF-001') for c,ks in zip(cargo,[['PROTECTIVE_PACKING'],['SHOCK_PROTECTION','PROTECTIVE_PACKING','TRAINED_HANDLERS'],['PROTECTIVE_PACKING','SHOCK_PROTECTION'],['ANTISTATIC_PACKING','PROTECTIVE_PACKING'],['PROTECTIVE_PACKING','SHOCK_PROTECTION']]) for k in ks])
+# JSON is a YAML 1.2 subset; use JSON extension to avoid extra runtime dependency.
+write('reference/taxonomy.json',ref)
+for i in range(1,31):
+    n=f'{i:04}'; src='SRC-SYN-001'; fact=dict(source_id=src,observed_at='2026-11-28'); p=dict(provider_id='PRV-S-'+n,name=f'Synthetic Carrier {i:02}',description='Fictional development scenario; not a commercial provider.',record_status='inactive' if i==29 else 'pending_review' if i==30 else 'active',data_status='synthetic',source_ids=[src,'SRC-SYN-002'] if i==8 else [src],base_locality=loc[i%len(loc)]['locality_id'],last_updated_at='2026-11-28T12:00:00Z',service_areas=[] if i%7==0 else [dict(type='zone' if i%2 else 'locality',id=loc[i%len(loc)]['zone_id' if i%2 else 'locality_id'],**fact)],cargo_support=[dict(code=c,supported='yes' if i%3 else 'unknown',**fact) for c in cargo[:5 if i==1 else 2]],capabilities=[dict(code=c,available='yes' if i==1 else ['yes','no','unknown'][(i+j)%3],**(fact if i!=9 else dict(source_id=src,observed_at='2025-01-01'))) for j,c in enumerate(caps if i==1 else caps[:4])],vehicles=[dict(vehicle_id=f'VEH-S-{n}-{j:02}',category=vehicles[(i+j)%len(vehicles)],enclosed=['yes','no','unknown'][i%3],air_suspension='unknown',payload_kg=None if i%4==0 else 500+j*250,cargo_dims_cm=None if i%4==0 else [150,100,100],**fact) for j in range(1,4)],documents=[dict(document_id=f'DOC-S-{n}-01',title='Fictional service scenario',document_type='service_description',text=f'Synthetic scenario {n}: fictional test facts only. Protective packing status: '+('yes' if i==1 else ['yes','no','unknown'][i%3]),**fact)])
+    if i==8: p['capabilities'][0]['available']='yes'
+    if i==8: p['capabilities'].append(dict(code=caps[0],available='no',source_id='SRC-SYN-002',observed_at='2026-11-28'))
+    write(f'synthetic/providers/{p["provider_id"]}.json',p)

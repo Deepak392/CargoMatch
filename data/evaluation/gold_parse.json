@@ -1,0 +1,652 @@
+[
+  {
+    "text": "Transport 1 servers from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "SERVER",
+      "quantity": 1,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 2,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 2 servers from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "SERVER",
+      "quantity": 2,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 4,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 3 servers from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "SERVER",
+      "quantity": 3,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 6,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 4 servers from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "SERVER",
+      "quantity": 4,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 8,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 5 servers from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "SERVER",
+      "quantity": 5,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 10,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 6 servers from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "SERVER",
+      "quantity": 6,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 12,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 7 servers from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "SERVER",
+      "quantity": 7,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 14,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 8 servers from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "SERVER",
+      "quantity": 8,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 16,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 9 servers from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "SERVER",
+      "quantity": 9,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 18,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 10 servers from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "SERVER",
+      "quantity": 10,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 20,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 1 monitors from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "MONITOR",
+      "quantity": 1,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 2,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 2 monitors from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "MONITOR",
+      "quantity": 2,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 4,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 3 monitors from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "MONITOR",
+      "quantity": 3,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 6,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 4 monitors from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "MONITOR",
+      "quantity": 4,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 8,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 5 monitors from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "MONITOR",
+      "quantity": 5,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 10,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 6 monitors from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "MONITOR",
+      "quantity": 6,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 12,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 7 monitors from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "MONITOR",
+      "quantity": 7,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 14,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 8 monitors from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "MONITOR",
+      "quantity": 8,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 16,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 9 monitors from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "MONITOR",
+      "quantity": 9,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 18,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 10 monitors from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "MONITOR",
+      "quantity": 10,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 20,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 1 laptops from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "LAPTOP_DESKTOP",
+      "quantity": 1,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 2,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 2 laptops from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "LAPTOP_DESKTOP",
+      "quantity": 2,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 4,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 3 laptops from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "LAPTOP_DESKTOP",
+      "quantity": 3,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 6,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 4 laptops from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "LAPTOP_DESKTOP",
+      "quantity": 4,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 8,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 5 laptops from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "LAPTOP_DESKTOP",
+      "quantity": 5,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 10,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 6 laptops from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "LAPTOP_DESKTOP",
+      "quantity": 6,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 12,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 7 laptops from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "LAPTOP_DESKTOP",
+      "quantity": 7,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 14,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 8 laptops from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "LAPTOP_DESKTOP",
+      "quantity": 8,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 16,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 9 laptops from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "LAPTOP_DESKTOP",
+      "quantity": 9,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 18,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 10 laptops from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "LAPTOP_DESKTOP",
+      "quantity": 10,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 20,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 1 routers from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "NETWORKING",
+      "quantity": 1,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 2,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 2 routers from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "NETWORKING",
+      "quantity": 2,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 4,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 3 routers from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "NETWORKING",
+      "quantity": 3,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 6,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 4 routers from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "NETWORKING",
+      "quantity": 4,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 8,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 5 routers from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "NETWORKING",
+      "quantity": 5,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 10,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 6 routers from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "NETWORKING",
+      "quantity": 6,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 12,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 7 routers from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "NETWORKING",
+      "quantity": 7,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 14,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 8 routers from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "NETWORKING",
+      "quantity": 8,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 16,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 9 routers from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "NETWORKING",
+      "quantity": 9,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 18,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 10 routers from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "NETWORKING",
+      "quantity": 10,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 20,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 1 precision instruments from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "PRECISION_ELECTRONICS",
+      "quantity": 1,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 2,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 2 precision instruments from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "PRECISION_ELECTRONICS",
+      "quantity": 2,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 4,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 3 precision instruments from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "PRECISION_ELECTRONICS",
+      "quantity": 3,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 6,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 4 precision instruments from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "PRECISION_ELECTRONICS",
+      "quantity": 4,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 8,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 5 precision instruments from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "PRECISION_ELECTRONICS",
+      "quantity": 5,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 10,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 6 precision instruments from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "PRECISION_ELECTRONICS",
+      "quantity": 6,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 12,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 7 precision instruments from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "PRECISION_ELECTRONICS",
+      "quantity": 7,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 14,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 8 precision instruments from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "PRECISION_ELECTRONICS",
+      "quantity": 8,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 16,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 9 precision instruments from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "PRECISION_ELECTRONICS",
+      "quantity": 9,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 18,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  },
+  {
+    "text": "Transport 10 precision instruments from Guindy to Adyar. Each weighs 2 kg. 30 x 40 x 50 cm. Protective packing required.",
+    "expected": {
+      "cargo_category": "PRECISION_ELECTRONICS",
+      "quantity": 10,
+      "pickup_locality_id": "guindy",
+      "destination_locality_id": "adyar",
+      "total_weight_kg": 20,
+      "required_capabilities": [
+        "PROTECTIVE_PACKING"
+      ]
+    }
+  }
+]

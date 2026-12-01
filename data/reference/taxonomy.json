@@ -1,0 +1,621 @@
+{
+  "sources": [
+    {
+      "source_id": "SRC-REF-001",
+      "source_type": "manual_research",
+      "title": "CargoMatch curated reference guidance",
+      "url": null,
+      "collected_at": "2026-11-28T00:00:00Z",
+      "usage_basis": "Project-authored reference or fictional fixture"
+    },
+    {
+      "source_id": "SRC-SYN-001",
+      "source_type": "synthetic",
+      "title": "Fictional scenario A",
+      "url": null,
+      "collected_at": "2026-11-28T00:00:00Z",
+      "usage_basis": "Project-authored reference or fictional fixture"
+    },
+    {
+      "source_id": "SRC-SYN-002",
+      "source_type": "synthetic",
+      "title": "Fictional scenario B",
+      "url": null,
+      "collected_at": "2026-11-28T00:00:00Z",
+      "usage_basis": "Project-authored reference or fictional fixture"
+    }
+  ],
+  "cargo_category": [
+    {
+      "code": "LAPTOP_DESKTOP",
+      "label": "Laptop Desktop",
+      "description": null,
+      "in_scope": true
+    },
+    {
+      "code": "SERVER",
+      "label": "Server",
+      "description": null,
+      "in_scope": true
+    },
+    {
+      "code": "MONITOR",
+      "label": "Monitor",
+      "description": null,
+      "in_scope": true
+    },
+    {
+      "code": "NETWORKING",
+      "label": "Networking",
+      "description": null,
+      "in_scope": true
+    },
+    {
+      "code": "PRECISION_ELECTRONICS",
+      "label": "Precision Electronics",
+      "description": null,
+      "in_scope": true
+    },
+    {
+      "code": "HAZARDOUS",
+      "label": "Hazardous",
+      "description": null,
+      "in_scope": false
+    },
+    {
+      "code": "BIOMEDICAL",
+      "label": "Biomedical",
+      "description": null,
+      "in_scope": false
+    },
+    {
+      "code": "HOUSEHOLD_MOVE",
+      "label": "Household Move",
+      "description": null,
+      "in_scope": false
+    },
+    {
+      "code": "COLD_CHAIN",
+      "label": "Cold Chain",
+      "description": null,
+      "in_scope": false
+    },
+    {
+      "code": "INTERNATIONAL",
+      "label": "International",
+      "description": null,
+      "in_scope": false
+    }
+  ],
+  "handling_capability": [
+    {
+      "code": "PROTECTIVE_PACKING",
+      "label": "Protective Packing",
+      "description": null
+    },
+    {
+      "code": "ANTISTATIC_PACKING",
+      "label": "Antistatic Packing",
+      "description": null
+    },
+    {
+      "code": "CRATING",
+      "label": "Crating",
+      "description": null
+    },
+    {
+      "code": "SHOCK_PROTECTION",
+      "label": "Shock Protection",
+      "description": null
+    },
+    {
+      "code": "ENCLOSED_TRANSPORT",
+      "label": "Enclosed Transport",
+      "description": null
+    },
+    {
+      "code": "TRAINED_HANDLERS",
+      "label": "Trained Handlers",
+      "description": null
+    },
+    {
+      "code": "RACK_EQUIPMENT_HANDLING",
+      "label": "Rack Equipment Handling",
+      "description": null
+    },
+    {
+      "code": "LOADING_ASSISTANCE",
+      "label": "Loading Assistance",
+      "description": null
+    },
+    {
+      "code": "SECURE_CUSTODY",
+      "label": "Secure Custody",
+      "description": null
+    }
+  ],
+  "vehicle_category": [
+    {
+      "code": "TWO_WHEELER",
+      "label": "Two Wheeler",
+      "description": null
+    },
+    {
+      "code": "THREE_WHEELER_CARGO",
+      "label": "Three Wheeler Cargo",
+      "description": null
+    },
+    {
+      "code": "MINI_TRUCK",
+      "label": "Mini Truck",
+      "description": null
+    },
+    {
+      "code": "PICKUP",
+      "label": "Pickup",
+      "description": null
+    },
+    {
+      "code": "LCV_CLOSED",
+      "label": "Lcv Closed",
+      "description": null
+    },
+    {
+      "code": "TRUCK_14_17FT",
+      "label": "Truck 14 17Ft",
+      "description": null
+    },
+    {
+      "code": "AIR_SUSPENSION_VAN",
+      "label": "Air Suspension Van",
+      "description": null
+    }
+  ],
+  "zone": [
+    {
+      "zone_id": "central",
+      "name": "CENTRAL"
+    },
+    {
+      "zone_id": "north",
+      "name": "NORTH"
+    },
+    {
+      "zone_id": "west",
+      "name": "WEST"
+    },
+    {
+      "zone_id": "south",
+      "name": "SOUTH"
+    },
+    {
+      "zone_id": "omr",
+      "name": "OMR"
+    },
+    {
+      "zone_id": "gst",
+      "name": "GST"
+    }
+  ],
+  "locality": [
+    {
+      "locality_id": "egmore",
+      "name": "Egmore",
+      "aliases": [],
+      "zone_id": "central",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "t_nagar",
+      "name": "T Nagar",
+      "aliases": [
+        "T. Nagar",
+        "Thyagaraya Nagar"
+      ],
+      "zone_id": "central",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "nungambakkam",
+      "name": "Nungambakkam",
+      "aliases": [],
+      "zone_id": "central",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "mylapore",
+      "name": "Mylapore",
+      "aliases": [],
+      "zone_id": "central",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "triplicane",
+      "name": "Triplicane",
+      "aliases": [],
+      "zone_id": "central",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "chintadripet",
+      "name": "Chintadripet",
+      "aliases": [],
+      "zone_id": "central",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "kilpauk",
+      "name": "Kilpauk",
+      "aliases": [],
+      "zone_id": "central",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "tondiarpet",
+      "name": "Tondiarpet",
+      "aliases": [],
+      "zone_id": "north",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "washermanpet",
+      "name": "Washermanpet",
+      "aliases": [],
+      "zone_id": "north",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "royapuram",
+      "name": "Royapuram",
+      "aliases": [],
+      "zone_id": "north",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "perambur",
+      "name": "Perambur",
+      "aliases": [],
+      "zone_id": "north",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "manali",
+      "name": "Manali",
+      "aliases": [],
+      "zone_id": "north",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "ennore",
+      "name": "Ennore",
+      "aliases": [],
+      "zone_id": "north",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "madhavaram",
+      "name": "Madhavaram",
+      "aliases": [],
+      "zone_id": "north",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "anna_nagar",
+      "name": "Anna Nagar",
+      "aliases": [
+        "Annanagar"
+      ],
+      "zone_id": "west",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "ambattur",
+      "name": "Ambattur",
+      "aliases": [],
+      "zone_id": "west",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "avadi",
+      "name": "Avadi",
+      "aliases": [],
+      "zone_id": "west",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "porur",
+      "name": "Porur",
+      "aliases": [],
+      "zone_id": "west",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "mogappair",
+      "name": "Mogappair",
+      "aliases": [],
+      "zone_id": "west",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "koyambedu",
+      "name": "Koyambedu",
+      "aliases": [],
+      "zone_id": "west",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "valasaravakkam",
+      "name": "Valasaravakkam",
+      "aliases": [],
+      "zone_id": "west",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "adyar",
+      "name": "Adyar",
+      "aliases": [],
+      "zone_id": "south",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "guindy",
+      "name": "Guindy",
+      "aliases": [],
+      "zone_id": "south",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "velachery",
+      "name": "Velachery",
+      "aliases": [],
+      "zone_id": "south",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "taramani",
+      "name": "Taramani",
+      "aliases": [],
+      "zone_id": "south",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "thiruvanmiyur",
+      "name": "Thiruvanmiyur",
+      "aliases": [
+        "Tiruvanmiyur"
+      ],
+      "zone_id": "south",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "saidapet",
+      "name": "Saidapet",
+      "aliases": [],
+      "zone_id": "south",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "kotturpuram",
+      "name": "Kotturpuram",
+      "aliases": [],
+      "zone_id": "south",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "perungudi",
+      "name": "Perungudi",
+      "aliases": [],
+      "zone_id": "omr",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "thoraipakkam",
+      "name": "Thoraipakkam",
+      "aliases": [],
+      "zone_id": "omr",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "sholinganallur",
+      "name": "Sholinganallur",
+      "aliases": [],
+      "zone_id": "omr",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "navalur",
+      "name": "Navalur",
+      "aliases": [],
+      "zone_id": "omr",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "siruseri",
+      "name": "Siruseri",
+      "aliases": [],
+      "zone_id": "omr",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "kandanchavadi",
+      "name": "Kandanchavadi",
+      "aliases": [],
+      "zone_id": "omr",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "tambaram",
+      "name": "Tambaram",
+      "aliases": [],
+      "zone_id": "gst",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "chromepet",
+      "name": "Chromepet",
+      "aliases": [],
+      "zone_id": "gst",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "pallavaram",
+      "name": "Pallavaram",
+      "aliases": [],
+      "zone_id": "gst",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "perungalathur",
+      "name": "Perungalathur",
+      "aliases": [],
+      "zone_id": "gst",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "vandalur",
+      "name": "Vandalur",
+      "aliases": [],
+      "zone_id": "gst",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "medavakkam",
+      "name": "Medavakkam",
+      "aliases": [],
+      "zone_id": "gst",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    }
+  ],
+  "cargo_handling_guidance": [
+    {
+      "cargo_code": "LAPTOP_DESKTOP",
+      "capability_code": "PROTECTIVE_PACKING",
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "cargo_code": "SERVER",
+      "capability_code": "SHOCK_PROTECTION",
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "cargo_code": "SERVER",
+      "capability_code": "PROTECTIVE_PACKING",
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "cargo_code": "SERVER",
+      "capability_code": "TRAINED_HANDLERS",
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "cargo_code": "MONITOR",
+      "capability_code": "PROTECTIVE_PACKING",
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "cargo_code": "MONITOR",
+      "capability_code": "SHOCK_PROTECTION",
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "cargo_code": "NETWORKING",
+      "capability_code": "ANTISTATIC_PACKING",
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "cargo_code": "NETWORKING",
+      "capability_code": "PROTECTIVE_PACKING",
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "cargo_code": "PRECISION_ELECTRONICS",
+      "capability_code": "PROTECTIVE_PACKING",
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "cargo_code": "PRECISION_ELECTRONICS",
+      "capability_code": "SHOCK_PROTECTION",
+      "source_id": "SRC-REF-001"
+    }
+  ]
+}

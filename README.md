@@ -22,3 +22,9 @@ If already using Phase 0, copy these files into your existing repository without
 
 ## Phase boundary
 Initial migration creates provenance and taxonomy tables plus pgvector. Remaining provider and geography schema, data ingestion and seed records are Phase 2. UI is a status-enabled shell, not the final reference design. No fake recommendation endpoints. Worker health uses control ping; smoke performs a real queued task. See docs/PHASE_1_VERIFICATION.md for evidence and outstanding gates.
+
+## Phase 2 — Data Foundation
+See [Windows upgrade](docs/WINDOWS_PHASE_2.md), [verification](docs/PHASE_2_VERIFICATION.md), and [data dictionary](docs/DATA_DICTIONARY.md). Run `python scripts/generate_data.py` to reproduce fictional fixtures. Reference coordinates are intentionally null; no real providers are bundled. The frontend remains the Phase 1 shell. Do not use this prototype for commercial decisions.
+
+## Phase 3
+See [Windows upgrade](docs/WINDOWS_PHASE_3.md) and [verification and limitations](docs/PHASE_3_VERIFICATION.md). Shipment preview and creation are available in Swagger UI. Existing Phase 2 data must be seeded. Phase 3 is a local prototype, not a production service.

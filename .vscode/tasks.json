@@ -84,6 +84,45 @@
         "logs"
       ],
       "problemMatcher": []
+    },
+    {
+      "label": "CargoMatch: validate-data",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "scripts/dev.ps1",
+        "validate-data"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "CargoMatch: seed",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "scripts/dev.ps1",
+        "seed"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "CargoMatch: check-data",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "scripts/dev.ps1",
+        "check-data"
+      ],
+      "problemMatcher": []
     }
   ]
 }

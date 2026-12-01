@@ -1,0 +1,28 @@
+from datetime import datetime, timezone
+from uuid import uuid4
+from fastapi import APIRouter, HTTPException
+from sqlalchemy import select
+from app.db.base import metadata
+from app.db.session import engine
+from app.db.shipment_models import shipment
+from app.shipment.parser import ParseRequest, parse
+router=APIRouter(prefix='/api/v1',tags=['shipments'])
+def reference(c):
+    return {k:[dict(r) for r in c.execute(select(metadata.tables[k])).mappings()] for k in ('cargo_category','handling_capability','locality','cargo_handling_guidance')}
+@router.post('/shipments/parse')
+def preview(req:ParseRequest):
+    with engine.connect() as c: return parse(req,reference(c))
+@router.post('/shipments',status_code=201)
+def create(req:ParseRequest):
+    with engine.begin() as c:
+        result=parse(req,reference(c))
+        if result['status']!='validated': raise HTTPException(422)
+        row={'shipment_id':str(uuid4()),'created_at':datetime.now(timezone.utc),'result':result}
+        c.execute(shipment.insert().values(**row))
+        return row
+@router.get('/shipments/{shipment_id}')
+def get(shipment_id:str):
+    with engine.connect() as c:
+        row=c.execute(select(shipment).where(shipment.c.shipment_id==shipment_id)).mappings().first()
+        if row is None: raise HTTPException(404)
+        return dict(row)
