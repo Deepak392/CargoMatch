@@ -14,7 +14,7 @@ from sqlalchemy import select
 from app.db.explanation_models import explanation_record
 from app.db.recommendation_models import recommendation_run
 from app.graphrag.context import build_package, render_prompt
-from app.graphrag.fallback import fallback
+from app.graphrag.fallback import LABEL as FALLBACK_LABEL, fallback
 from app.graphrag.schema import LLMExplanation
 from app.graphrag.validator import validate
 from app.llm.base import LLMUnavailable
@@ -92,12 +92,13 @@ def public(record, run) -> dict:
     report = record['validation_report']
     validation = {key: report[key] for key in ('claims_in', 'claims_kept', 'cited_in', 'cited_valid') if key in report}
     validation['issues'] = [{'code': issue['code'].split(':', 1)[0]} for issue in report['issues']]
+    using_fallback = record['status'] == 'fallback'
     return {'explanation_id': record['explanation_id'], 'run_id': record['run_id'], 'status': record['status'],
-            'label': 'AI-generated explanation, checked against evidence' if record['status'] != 'fallback'
-            else 'System summary (AI explanation unavailable)',
+            'label': FALLBACK_LABEL if using_fallback else 'AI-generated explanation, checked against evidence',
             'mode': record['mode'], 'question': record['question'],
             'providers': [{'provider_id': p, 'rank': order.get(p)} for p in record['provider_ids']],
-            'summary': record['output']['summary'], 'claims': record['output']['claims'],
+            'summary': FALLBACK_LABEL + '.' if using_fallback else record['output']['summary'],
+            'claims': record['output']['claims'],
             'missing_information': record['output']['missing_information'],
             'evidence': record['evidence_package']['items'],
             'validation': validation,

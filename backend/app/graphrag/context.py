@@ -6,6 +6,8 @@ Items come only from: the stored ranking run (read-only match factors and hard-c
 """
 from datetime import date, datetime
 
+from app.graphrag.fallback import match_summary
+
 MAX_ITEMS_PER_PROVIDER = 12
 MAX_CHARS = 12000           # ~3k tokens
 STALE_DAYS = 180
@@ -64,7 +66,7 @@ def build_package(run: dict, shipment: dict, evidence: dict, provider_ids: list[
                 outcome='eligible', factor_text=factors,
                 factor_values={k: v['value'] for k, v in e['factors'].items() if v['value'] is not None})
         else:
-            add(pid, 'match', f"{pid} is {outcome.upper()}: " + '; '.join(e.get('reasons', [])), outcome=outcome)
+            add(pid, 'match', match_summary(outcome, e.get('reasons', [])), outcome=outcome)
         facts = by_pid.get(pid, {}).get('facts', [])
         rank_kind = {'capability': 0, 'cargo': 1, 'route': 2, 'area': 3, 'vehicle': 4}
         for f in sorted(facts, key=lambda f: (rank_kind.get(f['kind'], 9), str(f.get('code')))):

@@ -47,7 +47,7 @@ test("B: inspect evidence and explanation", async ({page}) => {
   const panel = page.getByTestId("explanation").first();
   await expect(panel).toBeVisible({timeout: 30_000});
   // Without a Gemini key the labelled fallback is expected; with one, the AI label.
-  await expect(panel.getByText(/System summary \(AI explanation unavailable\)|AI-generated explanation, checked against evidence/).first()).toBeVisible();
+  await expect(panel.getByText(/Evidence summary|AI-generated explanation, checked against evidence/).first()).toBeVisible();
   await panel.getByRole("button", {name: /^E\d+$/}).first().click();
   await expect(panel.getByText(/System result|Provider fact|Document passage/).first()).toBeVisible();
   await page.getByRole("link", {name: "Provider details"}).first().click();

@@ -1,10 +1,19 @@
 """Deterministic explanation when the LLM is unavailable or its output fails validation (NFR-REL-03).
 Built only from the evidence package; clearly labelled as system-generated."""
 
-LABEL = 'System summary (AI explanation unavailable)'
+LABEL = 'Evidence summary'
 FACTOR_NAMES = {'capability_fit': 'handling capabilities', 'vehicle_suitability': 'vehicle suitability',
                 'geographic_fit': 'area coverage', 'cargo_compatibility': 'cargo experience',
                 'graph_corroboration': 'document corroboration'}
+REASON_TEXT = {
+    'CAPABILITY_UNDOCUMENTED': 'No evidence of {capability}',
+    'CAPABILITY_MISSING': 'Provider does not offer {capability}',
+    'CARGO_UNDOCUMENTED': 'Support for this cargo type is undocumented',
+    'INTERCITY_CARGO_UNDOCUMENTED': 'The route is advertised, but coverage for this cargo is undocumented',
+    'INTERCITY_ROUTE_UNDOCUMENTED': 'Coverage for this intercity route is undocumented',
+    'VEHICLE_UNDOCUMENTED': 'No vehicle information is documented',
+    'VEHICLE_SPEC_UNKNOWN': 'Vehicle size or payload is undocumented',
+}
 
 
 def human(code: str) -> str:
@@ -13,6 +22,15 @@ def human(code: str) -> str:
 
 def factor_sentence(values: dict) -> str:
     return ', '.join(f"{FACTOR_NAMES.get(k, human(k))} {round(v * 100)}%" for k, v in values.items())
+
+
+def match_summary(outcome: str, reasons: list[str]) -> str:
+    summary = 'This match needs provider confirmation.' if outcome == 'unconfirmed' else 'This provider did not pass the shipment checks.'
+    for reason in reasons:
+        code, _, capability = reason.partition(':')
+        detail = REASON_TEXT.get(code, human(reason.replace(':', ' ')).capitalize())
+        summary += ' ' + detail.format(capability=human(capability)) + '.'
+    return summary
 
 
 def fallback(package: dict, reason: str) -> dict:

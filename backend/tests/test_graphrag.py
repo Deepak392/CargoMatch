@@ -85,7 +85,9 @@ def test_package_is_bounded():
 
 def test_unconfirmed_provider_package_states_reasons():
     pkg = build_package(run_fixture(), SHIP, evidence_fixture(), ['PRV-S-0003'], AS_OF)
-    assert 'UNCONFIRMED' in pkg['items'][0]['text'] and 'SHOCK_PROTECTION' in pkg['items'][0]['text']
+    match = pkg['items'][0]
+    assert match['outcome'] == 'unconfirmed'
+    assert match['text'] == 'This match needs provider confirmation. No evidence of shock protection.'
 
 
 # ---------- prompt contract (T-RAG-05) ----------

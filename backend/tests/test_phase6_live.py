@@ -103,7 +103,7 @@ def test_fallback_when_llm_fails(client, monkeypatch, behaviour):
         return 'not json'
     use_llm(monkeypatch, respond)
     b = client.post('/api/v1/graphrag/explain', json={'run_id': run['run_id'], 'provider_ids': top}).json()
-    assert b['status'] == 'fallback' and b['label'] == 'System summary (AI explanation unavailable)'
+    assert b['status'] == 'fallback' and b['label'] == 'Evidence summary'
     assert b['claims'] and all(set(c['evidence_ids']) <= {i['id'] for i in b['evidence']} for c in b['claims'])
 
 

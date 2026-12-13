@@ -37,7 +37,9 @@ export default function ExplanationPanel({runId, providerIds, mode = "explain", 
       {data.status === "partially_grounded" && <Badge tone="amber" title="Some generated statements were removed because the evidence did not support them">Some statements removed</Badge>}
     </div>
     {data.summary.replace(/\.$/, "") !== data.label && <p className="mt-3">{data.summary}</p>}
-    {data.question && <p className="mt-2 text-sm text-slate-600">Question: “{data.question}”</p>}
+    {data.question && <p className="mt-2 text-sm text-slate-600">{ai
+      ? <>Question: “{data.question}”</>
+      : "We couldn’t answer that follow-up right now. The shipment evidence is below."}</p>}
     {data.providers.map(p => <div key={p.provider_id} className="mt-4">
       {data.providers.length > 1 && <h4 className="font-semibold">{p.provider_id}{p.rank ? ` · rank ${p.rank}` : ""}</h4>}
       <ul className="mt-2 space-y-2">{(grouped[p.provider_id] ?? []).map((c, i) => <li key={i} className="rounded-lg bg-white p-3 text-sm ring-1 ring-slate-200">
