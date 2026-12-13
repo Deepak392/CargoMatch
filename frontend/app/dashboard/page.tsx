@@ -9,6 +9,7 @@ import {Badge, btnGhost, btnPrimary, ErrorView, Loading} from "../../components/
 import {ApiError, getAccountSession, getDashboard, googleSignInUrl, recommend, signOut,
   type AccountSession, type DashboardActivity} from "../../lib/api/client";
 import {codeLabel} from "../../lib/format";
+import {publicDemo} from "../../lib/publicDemo";
 
 const signInMessages: Record<string, string> = {
   cancelled: "Google sign-in was cancelled. You can try again when you’re ready.",
@@ -90,7 +91,7 @@ export default function Dashboard() {
     <section className="dashboard-sign-in" aria-labelledby="dashboard-heading">
       <div className="dashboard-sign-in-copy">
         <h1 id="dashboard-heading">Sign in to CargoMatch</h1>
-        <p>Use your Google account to access your shipment searches and provider contact requests.</p>
+        <p>{publicDemo ? "Use your Google account to save and revisit your shipment searches." : "Use your Google account to access your shipment searches and provider contact requests."}</p>
       </div>
       <div className="dashboard-sign-in-actions">
         {error ? <ErrorView error={error} retry={retry} /> : null}
@@ -101,8 +102,8 @@ export default function Dashboard() {
           <p role="status" className="cm-notice" data-tone="amber">Google sign-in is unavailable on this installation.</p>}
       </div>
       <div className="dashboard-guest">
-        <Link className="text-link" href="/admin/login">Log in as admin</Link>
-        <Link className="text-link" href="/providers">Browse providers as a guest <span aria-hidden="true">→</span></Link>
+        {!publicDemo && <Link className="text-link" href="/admin/login">Log in as admin</Link>}
+        <Link className="text-link" href={publicDemo ? "/ship" : "/providers"}>{publicDemo ? "Search as a guest" : "Browse providers as a guest"} <span aria-hidden="true">→</span></Link>
       </div>
     </section>
     <section className="dashboard-preview" aria-labelledby="dashboard-preview-heading">
@@ -112,7 +113,7 @@ export default function Dashboard() {
         <h2 id="dashboard-preview-heading">Your shipment activity</h2>
         <dl>
           <div><dt>Shipment searches</dt><dd>Reopen your results and review the evidence behind provider matches.</dd></div>
-          <div><dt>Contact requests</dt><dd>See each request’s current status and update history.</dd></div>
+          {!publicDemo && <div><dt>Contact requests</dt><dd>See each request’s current status and update history.</dd></div>}
         </dl>
       </div>
     </section>
@@ -122,7 +123,7 @@ export default function Dashboard() {
     <header className="dashboard-intro">
       <div>
         <h1>My dashboard</h1>
-        <p>Reopen shipment searches and follow your provider contact requests.</p>
+        <p>{publicDemo ? "Reopen your saved shipment searches." : "Reopen shipment searches and follow your provider contact requests."}</p>
       </div>
       <div className="dashboard-account">
         <div>
@@ -132,11 +133,11 @@ export default function Dashboard() {
         <button className={btnGhost} onClick={leave} disabled={Boolean(busy)}>{busy === "sign-out" ? "Signing out…" : "Sign out"}</button>
       </div>
     </header>
-    <BrowserNotifications key={user.email} />
+    {!publicDemo && <BrowserNotifications key={user.email} />}
     {error ? <ErrorView error={error} retry={!activity ? retry : undefined} /> : null}
     {!activity && !error && <Loading label="Loading your activity…" />}
     {activity && <div className="dashboard-activity">
-      <section className="dashboard-activity-panel" aria-labelledby="recent-searches">
+      <section className={`dashboard-activity-panel${publicDemo ? " col-span-full" : ""}`} aria-labelledby="recent-searches">
         <header className="dashboard-panel-header">
           <h2 id="recent-searches">Recent shipment searches</h2>
           <Link className={btnPrimary} href="/ship">Start a search <span aria-hidden="true">→</span></Link>
@@ -158,7 +159,7 @@ export default function Dashboard() {
           </li>)}
         </ul>}
       </section>
-      <section className="dashboard-activity-panel" aria-labelledby="recent-requests">
+      {!publicDemo && <section className="dashboard-activity-panel" aria-labelledby="recent-requests">
         <header className="dashboard-panel-header"><h2 id="recent-requests">Recent contact requests</h2></header>
         {activity.requests.length === 0 ? <div className="dashboard-empty">
           <p>No contact requests yet</p>
@@ -173,7 +174,7 @@ export default function Dashboard() {
             <span aria-live="polite"><Badge tone={request.status === "BOOKING_CONFIRMED" ? "green" : "slate"}>{request.status_label}</Badge></span>
           </li>)}
         </ul>}
-      </section>
+      </section>}
     </div>}
   </div>;
 }

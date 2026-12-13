@@ -9,6 +9,13 @@
 	}
 }
 
+(account_api) {
+	header Cache-Control "private, no-store"
+	reverse_proxy {$CARGOMATCH_API_UPSTREAM:api:8000} {
+		header_up -Authorization
+	}
+}
+
 :{$PORT:8080} {
 	header {
 		X-Content-Type-Options nosniff
@@ -19,21 +26,29 @@
 
 	@read_api {
 		method GET HEAD
-		path /health /api/v1/reference/* /api/v1/providers /api/v1/providers/PRV-R-* /api/v1/shipments/* /api/v1/recommendations/* /api/v1/explanations/*
+		path /health /api/v1/reference/* /api/v1/providers /api/v1/providers/PRV-R-*
 	}
 	handle @read_api {
 		import guest_api
 	}
 
+	@account_read {
+		method GET HEAD
+		path /api/v1/auth/session /api/v1/auth/google/start /api/v1/auth/google/callback /api/v1/dashboard /api/v1/shipments/* /api/v1/recommendations/* /api/v1/explanations/*
+	}
+	handle @account_read {
+		import account_api
+	}
+
 	@demo_search {
 		method POST
-		path /api/v1/shipments /api/v1/shipments/parse /api/v1/providers/recommendations /api/v1/graphrag/explain
+		path /api/v1/shipments /api/v1/shipments/parse /api/v1/providers/recommendations /api/v1/graphrag/explain /api/v1/auth/sign-out
 	}
 	handle @demo_search {
 		request_body {
 			max_size 32KB
 		}
-		import guest_api
+		import account_api
 	}
 
 	@provider_evidence {
@@ -49,7 +64,7 @@
 
 	@public_pages {
 		method GET HEAD
-		path / /how-it-works /coverage /providers /providers/PRV-R-* /about /ship /results/* /compare /requests/tracking-demo /status
+		path / /how-it-works /coverage /providers /providers/PRV-R-* /about /ship /results/* /compare /requests/tracking-demo /status /dashboard
 	}
 	handle @public_pages {
 		reverse_proxy {$CARGOMATCH_WEB_UPSTREAM:frontend:3000}

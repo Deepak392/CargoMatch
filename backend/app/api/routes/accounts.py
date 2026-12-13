@@ -17,9 +17,11 @@ from google.oauth2 import id_token
 from redis.exceptions import RedisError
 from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy.exc import SQLAlchemyError
 
-from app.core.accounts import (SESSION_COOKIE, SESSION_TTL, TOKEN, current_account,
-                               owner_id, redis_client, require_site_origin, session_key, signed_in)
+from app.core.accounts import (SESSION_COOKIE, SESSION_TTL, TOKEN, consume_account_state, current_account,
+                               owner_id, require_site_origin, revoke_account_state, save_account_state,
+                               session_key, signed_in)
 from app.core.config import settings
 from app.db.account_models import account
 from app.db.data_models import locality, provider
@@ -73,9 +75,8 @@ def start_google():
     state, verifier, nonce = (secrets.token_urlsafe(32) for _ in range(3))
     challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b'=').decode()
     try:
-        with redis_client() as redis:
-            redis.setex('cargomatch:oauth:' + state, AUTH_TTL, json.dumps({'verifier': verifier, 'nonce': nonce}))
-    except RedisError:
+        save_account_state('cargomatch:oauth:' + state, json.dumps({'verifier': verifier, 'nonce': nonce}), AUTH_TTL)
+    except (RedisError, SQLAlchemyError):
         return dashboard_redirect('unavailable')
     params = {'client_id': settings.google_client_id, 'redirect_uri': settings.google_redirect_uri,
               'response_type': 'code', 'scope': 'openid email profile', 'state': state, 'nonce': nonce,
@@ -110,9 +111,8 @@ def complete_google(request: Request, state: str = '', code: str = '', error: st
     if not TOKEN.fullmatch(state) or not TOKEN.fullmatch(cookie) or not hmac.compare_digest(state, cookie):
         return dashboard_redirect('expired')
     try:
-        with redis_client() as redis:
-            raw_attempt = redis.getdel('cargomatch:oauth:' + state)
-    except RedisError:
+        raw_attempt = consume_account_state('cargomatch:oauth:' + state)
+    except (RedisError, SQLAlchemyError):
         return dashboard_redirect('unavailable')
     if not raw_attempt:
         return dashboard_redirect('expired')
@@ -145,12 +145,9 @@ def complete_google(request: Request, state: str = '', code: str = '', error: st
     token = secrets.token_urlsafe(32)
     old_token = request.cookies.get(SESSION_COOKIE, '')
     try:
-        with redis_client() as redis, redis.pipeline() as transaction:
-            if TOKEN.fullmatch(old_token):
-                transaction.delete(session_key(old_token))
-            transaction.setex(session_key(token), SESSION_TTL, profile['google_subject'])
-            transaction.execute()
-    except RedisError:
+        save_account_state(session_key(token), profile['google_subject'], SESSION_TTL,
+                           replace_key=session_key(old_token) if TOKEN.fullmatch(old_token) else None)
+    except (RedisError, SQLAlchemyError):
         return dashboard_redirect('unavailable')
     response = dashboard_redirect()
     response.set_cookie(SESSION_COOKIE, token, max_age=SESSION_TTL, **cookie_options(API_PATH))
@@ -162,9 +159,8 @@ def sign_out(request: Request):
     token = request.cookies.get(SESSION_COOKIE, '')
     if TOKEN.fullmatch(token):
         try:
-            with redis_client() as redis:
-                redis.delete(session_key(token))
-        except RedisError as exc:
+            revoke_account_state(session_key(token))
+        except (RedisError, SQLAlchemyError) as exc:
             raise HTTPException(503, detail={'code': 'ACCOUNT_UNAVAILABLE', 'message': 'Could not sign out. Try again.'}) from exc
     response = Response(status_code=204)
     response.delete_cookie(SESSION_COOKIE, **cookie_options(API_PATH))

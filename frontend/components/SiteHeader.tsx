@@ -18,11 +18,15 @@ export default function SiteHeader() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
+  const [accountsAvailable, setAccountsAvailable] = useState(!publicDemo);
   const menuButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    if (publicDemo) return;
     let ignore = false;
-    getAccountSession().then(session => { if (!ignore) setSignedIn(Boolean(session.user)); }).catch(() => {});
+    getAccountSession().then(session => {
+      if (ignore) return;
+      setSignedIn(Boolean(session.user));
+      setAccountsAvailable(!publicDemo || session.google_enabled || Boolean(session.user));
+    }).catch(() => {});
     return () => { ignore = true; };
   }, [path]);
   const close = () => setOpen(false);
@@ -44,11 +48,11 @@ export default function SiteHeader() {
             onClick={close}>{link.label}</Link>)}
         </div>
         <div className="site-links-actions">
-          {publicDemo ? <Link href="/requests/tracking-demo" aria-current={current("/requests/tracking-demo")} onClick={close}>Tracking demo</Link> : <>
-            <Link href="/requests" aria-current={current("/requests")} onClick={close}>Track request</Link>
-            <Link href="/dashboard" aria-current={current("/dashboard")} onClick={close}>{signedIn ? "Dashboard" : "Sign in"}</Link>
-            <Link className="site-admin-login" href="/admin/login" aria-current={current("/admin/login")} onClick={close}>Log in as admin</Link>
-          </>}
+          {publicDemo
+            ? <Link href="/requests/tracking-demo" aria-current={current("/requests/tracking-demo")} onClick={close}>Tracking demo</Link>
+            : <Link href="/requests" aria-current={current("/requests")} onClick={close}>Track request</Link>}
+          {accountsAvailable && <Link href="/dashboard" aria-current={current("/dashboard")} onClick={close}>{signedIn ? "Dashboard" : "Sign in"}</Link>}
+          {!publicDemo && <Link className="site-admin-login" href="/admin/login" aria-current={current("/admin/login")} onClick={close}>Log in as admin</Link>}
           <Link className="cm-button cm-button-primary site-nav-cta" href="/ship" aria-current={current("/ship")} onClick={close}>
             New search <span aria-hidden="true">↗</span>
           </Link>

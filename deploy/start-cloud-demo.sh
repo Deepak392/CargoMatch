@@ -6,6 +6,9 @@ set -euo pipefail
 : "${FRONTEND_ORIGIN:?Set the public demo origin}"
 export FRONTEND_ORIGIN
 
+: "${GOOGLE_REDIRECT_URI:=${FRONTEND_ORIGIN%/}/api/v1/auth/google/callback}"
+export GOOGLE_REDIRECT_URI
+
 alembic upgrade head
 python -m app.ingestion.load seed
 python -m app.retrieval.index chunks
