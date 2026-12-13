@@ -108,6 +108,37 @@ def test_fallback_when_llm_fails(client, monkeypatch, behaviour):
 
 
 @live
+def test_potential_match_reuses_grounded_explanation_and_keeps_fallback_citations(client, monkeypatch):
+    from app.llm.base import LLMUnavailable
+
+    text = 'Move 1 guitar from Chennai to Bengaluru. Each weighs 8 kg. 100 x 40 x 15 cm. Protective packing required.'
+    shipment_id = client.post('/api/v1/shipments', json={'text': text}).json()['shipment_id']
+    run = client.post('/api/v1/providers/recommendations', json={'shipment_id': shipment_id}).json()
+    provider_id = run['unconfirmed'][0]['provider_id']
+    payload = {'run_id': run['run_id'], 'provider_ids': [provider_id]}
+
+    def respond(system, prompt):
+        if len(fake.calls) == 2:
+            citation = first_fact(prompt, provider_id, 'PROTECTIVE_PACKING')
+            return json.dumps({'summary': 'Evidence for this shipment.', 'missing_information': [],
+                               'claims': [{'provider_id': provider_id, 'text': 'Protective packing is documented.',
+                                           'evidence_ids': [citation], 'kind': 'supported'}]})
+        raise LLMUnavailable('Gemini call failed: ServerError 503')
+
+    fake = use_llm(monkeypatch, respond)
+    unavailable = client.post('/api/v1/graphrag/explain', json=payload).json()
+    assert unavailable['status'] == 'fallback'
+    assert any(claim['evidence_ids'] for claim in unavailable['claims'])
+    grounded = client.post('/api/v1/graphrag/explain', json=payload).json()
+    assert grounded['status'] == 'grounded'
+    cached = client.post('/api/v1/graphrag/explain', json=payload).json()
+    assert cached == grounded and len(fake.calls) == 2
+    follow_up = client.post('/api/v1/graphrag/explain', json={**payload, 'question': 'Is packing documented?'}).json()
+    assert follow_up['status'] == 'fallback' and len(fake.calls) == 3
+    assert any(claim['evidence_ids'] for claim in follow_up['claims'])
+
+
+@live
 def test_errors(client):
     run, top = make_run(client)
     post = lambda body: client.post('/api/v1/graphrag/explain', json=body)

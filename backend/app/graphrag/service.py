@@ -9,7 +9,8 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 
-from sqlalchemy import select
+from sqlalchemy import cast, literal, select
+from sqlalchemy.dialects.postgresql import JSONB
 
 from app.db.explanation_models import explanation_record
 from app.db.recommendation_models import recommendation_run
@@ -30,6 +31,25 @@ class RunNotFound(Exception):
 
 class ProviderNotInRun(Exception):
     pass
+
+
+def cached_explanation(engine, run_id, model, mode, question, package):
+    with engine.connect() as conn:
+        record = conn.execute(select(explanation_record).where(
+            explanation_record.c.run_id == run_id,
+            explanation_record.c.model == model,
+            explanation_record.c.mode == mode,
+            explanation_record.c.question == question,
+            explanation_record.c.prompt_version == PROMPT_VERSION,
+            explanation_record.c.status == 'grounded',
+            cast(explanation_record.c.evidence_package, JSONB) == literal(package, type_=JSONB),
+        ).order_by(explanation_record.c.created_at.desc()).limit(1)).mappings().first()
+    if record is None or not record['raw_output']:
+        return None
+    output, report = validate(record['raw_output'], package)
+    if output is not None and report['status'] == 'grounded':
+        return {**record, 'output': output, 'validation_report': report}
+    return None
 
 
 def explain(engine, run_id, provider_ids, mode='explain', question=None, llm_factory=None, evidence_fn=None,
@@ -62,6 +82,9 @@ def explain(engine, run_id, provider_ids, mode='explain', question=None, llm_fac
             from app.llm.factory import get_llm as llm_factory
         llm = llm_factory()
         model = llm.model
+        cached = cached_explanation(engine, run_id, model, mode, question, package)
+        if cached:
+            return public(cached, run)
         t1 = time.perf_counter()
         result = llm.generate_json(system=SYSTEM_PROMPT, prompt=prompt, schema=LLMExplanation, timeout_s=timeout_s)
         timings['llm_ms'] = round((time.perf_counter() - t1) * 1000, 1)

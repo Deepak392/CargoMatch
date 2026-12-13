@@ -211,6 +211,39 @@ def test_gemini_requires_key_and_model():
         GeminiClient('key', '')
 
 
+@pytest.mark.parametrize(('status', 'expected_attempts'), [(503, 3), (429, 1)])
+def test_gemini_retries_transient_failure_without_retrying_quota(monkeypatch, status, expected_attempts):
+    from types import SimpleNamespace
+
+    from google.genai import errors
+
+    from app.graphrag.schema import LLMExplanation
+    from app.llm.gemini import GeminiClient
+
+    client = GeminiClient('test-key', 'test-model')
+    options, delays = [], []
+
+    def generate(*, config, **kwargs):
+        options.append(config.http_options)
+        if len(options) < 3:
+            raise errors.APIError(status, {'error': {'message': 'unavailable', 'code': status}})
+        return SimpleNamespace(text='{}')
+
+    monkeypatch.setattr(client, '_client', SimpleNamespace(models=SimpleNamespace(generate_content=generate)))
+    monkeypatch.setattr('app.llm.gemini.time.sleep', delays.append)
+    monkeypatch.setattr('app.llm.gemini.uniform', lambda *_: 0)
+    args = {'system': 'test', 'prompt': 'test', 'schema': LLMExplanation}
+    if status == 503:
+        assert client.generate_json(**args).text == '{}'
+        assert delays == [1.5, 3]
+    else:
+        with pytest.raises(LLMUnavailable, match='429'):
+            client.generate_json(**args)
+        assert delays == []
+    assert len(options) == expected_attempts
+    assert all(option.retry_options.attempts == 1 for option in options)
+
+
 def test_factory_unconfigured_raises(monkeypatch):
     from app.core.config import settings
     from app.llm.factory import get_llm

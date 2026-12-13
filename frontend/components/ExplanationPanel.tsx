@@ -40,6 +40,8 @@ export default function ExplanationPanel({runId, providerIds, mode = "explain", 
     {data.question && <p className="mt-2 text-sm text-slate-600">{ai
       ? <>Question: “{data.question}”</>
       : "We couldn’t answer that follow-up right now. The shipment evidence is below."}</p>}
+    {!ai && <button type="button" className={`${btnGhost} mt-3`} disabled={busy}
+      onClick={() => load(data.question ?? undefined)}>{busy ? "Retrying…" : "Retry explanation"}</button>}
     {data.providers.map(p => <div key={p.provider_id} className="mt-4">
       {data.providers.length > 1 && <h4 className="font-semibold">{p.provider_id}{p.rank ? ` · rank ${p.rank}` : ""}</h4>}
       <ul className="mt-2 space-y-2">{(grouped[p.provider_id] ?? []).map((c, i) => <li key={i} className="rounded-lg bg-white p-3 text-sm ring-1 ring-slate-200">
@@ -53,7 +55,7 @@ export default function ExplanationPanel({runId, providerIds, mode = "explain", 
     {data.missing_information.length > 0 && <div className="mt-4"><h4 className="text-sm font-semibold">Not documented</h4>
       <ul className="list-disc pl-5 text-sm text-slate-700">{data.missing_information.map(m => <li key={m}>{m}</li>)}</ul></div>}
     <p className="mt-4 text-xs text-slate-500">{data.notes.join(" ")}</p>
-    <form className="mt-4 flex flex-col gap-2 sm:flex-row" onSubmit={e => { e.preventDefault(); if (question.trim()) load(question.trim()); }}>
+    <form className="mt-4 flex flex-col gap-2 sm:flex-row" onSubmit={e => { e.preventDefault(); if (!busy && question.trim()) load(question.trim()); }}>
       <input className={input} maxLength={500} placeholder="Ask about the evidence, e.g. “Is anti-static packing documented?”" value={question} onChange={e => setQuestion(e.target.value)} aria-label="Follow-up question" />
       <button className={btnPrimary} disabled={busy || !question.trim()}>{busy ? "…" : "Ask"}</button>
     </form>
