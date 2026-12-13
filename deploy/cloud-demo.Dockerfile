@@ -29,7 +29,10 @@ COPY --from=frontend /web/.next/static ./web/.next/static
 COPY --from=frontend /web/public ./web/public
 COPY --from=gateway /usr/bin/caddy /usr/local/bin/caddy
 COPY deploy/public-demo.Caddyfile deploy/start-cloud-demo.sh ./deploy/
-RUN useradd --create-home cargo && chown -R cargo:cargo /app/web
+# Render uses an unprivileged port and rejects the upstream binary's file capability.
+RUN install -m 0755 /usr/local/bin/caddy /tmp/caddy \
+    && mv -f /tmp/caddy /usr/local/bin/caddy \
+    && useradd --create-home cargo && chown -R cargo:cargo /app/web
 USER cargo
 ENV PYTHONUNBUFFERED=1 NEXT_TELEMETRY_DISABLED=1 CARGOMATCH_EMBEDDER=hashing NEO4J_URI="" \
     CARGOMATCH_API_UPSTREAM=127.0.0.1:8000 CARGOMATCH_WEB_UPSTREAM=127.0.0.1:3000
