@@ -109,7 +109,15 @@ function OtherCard({u, runId, tone, selection}: {u: OtherEntry; runId: string; t
   return <Card className={selection?.checked ? "cm-card-selected" : ""}>
     <div className="flex flex-wrap items-start justify-between gap-2">
       <div>
-        <h3 className="font-semibold">{u.name}</h3>
+        <h3 className="flex items-center gap-2 font-semibold">
+          {u.suggestion_rank != null && <>
+            <span className="sr-only">Potential match rank {u.suggestion_rank}: </span>
+            <span aria-hidden="true" className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ink text-sm font-bold text-white">
+              {u.suggestion_rank}
+            </span>
+          </>}
+          {u.name}
+        </h3>
         <div className="mt-1 flex flex-wrap gap-2"><DataStatusBadge status={u.data_status} />
           {selection && <Badge tone="amber">Needs confirmation</Badge>}</div>
       </div>
