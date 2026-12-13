@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {btnGhost, btnPrimary} from "../../components/ui";
+import {publicDemo} from "../../lib/publicDemo";
 
 export default function HowItWorks() {
   return <div className="space-y-6">
@@ -17,7 +18,7 @@ export default function HowItWorks() {
       <li><h2>Open the sources</h2><p>Read the evidence on a provider profile or in a match explanation. Compare eligible providers when multiple matches are available.</p></li>
     </ol>
     <section className="route-panel guide-details" aria-labelledby="guide-details">
-      <div className="section-heading"><h2 id="guide-details">Coverage and contact requests</h2></div>
+      <div className="section-heading"><h2 id="guide-details">{publicDemo ? "Coverage" : "Coverage and contact requests"}</h2></div>
       <details>
         <summary>What does “Website-listed” mean?</summary>
         <p>The service appears on a public website. Open the route source to check its terms, then confirm availability and handling directly with the provider.</p>
@@ -26,10 +27,10 @@ export default function HowItWorks() {
         <summary>Does the direction of the route matter?</summary>
         <p>Yes. Each route search uses the pickup and delivery cities in that order. Search the reverse direction separately to check its advertised coverage.</p>
       </details>
-      <details>
+      {!publicDemo && <details>
         <summary>Where can I check a contact request?</summary>
         <p>Enter your reference on <Link className="text-link" href="/requests">Track a request</Link> to see its status and update history. That page tracks the contact request.</p>
-      </details>
+      </details>}
     </section>
   </div>;
 }

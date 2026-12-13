@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: cargomatch-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./deploy/cloud-demo.Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: CLOUD_DEMO_DATABASE_URL
+        sync: false

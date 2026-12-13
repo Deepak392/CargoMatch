@@ -54,7 +54,7 @@ For a quick walkthrough, open the directory, filter by a route, and open a provi
 | --- | --- |
 | Google sign-in | Create a Google OAuth **Web application** client. Register `http://localhost:8000/api/v1/auth/google/callback` as an authorized redirect URI and set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in `.env`. Recreate the API with `docker compose up -d --wait api`. If the consent screen is in Testing, add your account as a test user. |
 | Evidence explanations | Set `GEMINI_API_KEY` for Gemini-assisted explanations. A deterministic evidence summary is available when the model is unavailable. |
-| Google Maps | Set `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` and rebuild the frontend. Set `NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID` for a custom map ID. Tracking can fall back to OpenStreetMap. |
+| Google Maps | Set `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` and rebuild the frontend. Set `NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID` for a custom map ID. Live tracking can fall back to a position view. The sample trip draws its stored road route locally. |
 | Dispatch and browser notifications | Follow the [pilot setup](docs/PILOT_SETUP.md) for OSRM routing, private driver check-in, the iPhone app, and Web Push configuration. |
 
 For a deployed OAuth setup, configure the HTTPS frontend origin, public API URL, and exact registered callback using `FRONTEND_ORIGIN`, `NEXT_PUBLIC_API_URL`, and `GOOGLE_REDIRECT_URI`. Keep the OAuth secret in the API environment.
@@ -89,6 +89,8 @@ The dispatch pilot uses OSRM road estimates and checks vehicle fit, handling, an
 | [`deploy/`](deploy/) and [`scripts/`](scripts/) | Driver gateway and local development utilities |
 
 See the [architecture](docs/ARCHITECTURE.md), [data strategy](docs/DATA_STRATEGY.md), and [pilot setup](docs/PILOT_SETUP.md) for implementation details.
+
+The [public cloud demo](docs/PUBLIC_CLOUD_DEMO.md) runs live guest recommendations with a separate database.
 
 ## Development checks
 

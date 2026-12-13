@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import {usePathname} from "next/navigation";
+import {publicDemo} from "../lib/publicDemo";
 import SiteHeader from "./SiteHeader";
 import Wordmark from "./Wordmark";
 
@@ -30,7 +31,10 @@ export default function Shell({children}: {children: React.ReactNode}) {
 
   return <div className="site-shell">
     <SiteHeader />
-    <main id="main-content" tabIndex={-1} className="site-main">{children}</main>
+    <main id="main-content" tabIndex={-1} className="site-main">
+      {publicDemo && pathname === "/ship" && <p className="cm-notice mb-4">Public demo. Use sample shipment details and omit personal information.</p>}
+      {children}
+    </main>
     <footer className="site-footer">
       <div className="site-footer-inner">
         <div className="site-footer-grid">
@@ -42,8 +46,10 @@ export default function Shell({children}: {children: React.ReactNode}) {
             <h2>Shipment tools</h2>
             <Link href="/ship">Start a shipment search</Link>
             <Link href="/providers">Provider directory</Link>
-            <Link href="/requests">Track a contact request</Link>
-            <Link href="/dashboard">My dashboard</Link>
+            {publicDemo ? <Link href="/requests/tracking-demo">Try the tracking demo</Link> : <>
+              <Link href="/requests">Track a contact request</Link>
+              <Link href="/dashboard">My dashboard</Link>
+            </>}
           </nav>
           <nav aria-label="Guides and status" className="site-footer-links">
             <h2>Guides and status</h2>

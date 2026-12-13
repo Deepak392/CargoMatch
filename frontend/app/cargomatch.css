@@ -884,6 +884,12 @@ ul.cm-notice { list-style-type: disc; padding-inline-start: 2rem; }
   background: var(--surface-muted);
 }
 
+.tracking-route-map.leaflet-container {
+  background-color: var(--surface-muted);
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
 .tracking-map-pin,
 .tracking-legend {
   display: inline-block;

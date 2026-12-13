@@ -27,7 +27,10 @@ def worker():
 @router.get("/health")
 def health(request: Request):
     checks = {}
-    for name, probe in [("postgres_pgvector", postgres), ("neo4j", neo4j), ("redis", redis), ("worker", worker)]:
+    probes = [("postgres_pgvector", postgres)]
+    if not settings.cloud_demo_database_url:
+        probes += [("neo4j", neo4j), ("redis", redis), ("worker", worker)]
+    for name, probe in probes:
         try:
             checks[name] = "ok" if probe() else "unavailable"
         except Exception:

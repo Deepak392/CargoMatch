@@ -4,6 +4,7 @@ import Link from "next/link";
 import {usePathname} from "next/navigation";
 import {useEffect, useRef, useState} from "react";
 import {getAccountSession} from "../lib/api/client";
+import {publicDemo} from "../lib/publicDemo";
 import Wordmark from "./Wordmark";
 
 const NAV_LINKS = [
@@ -19,6 +20,7 @@ export default function SiteHeader() {
   const [signedIn, setSignedIn] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
+    if (publicDemo) return;
     let ignore = false;
     getAccountSession().then(session => { if (!ignore) setSignedIn(Boolean(session.user)); }).catch(() => {});
     return () => { ignore = true; };
@@ -42,9 +44,11 @@ export default function SiteHeader() {
             onClick={close}>{link.label}</Link>)}
         </div>
         <div className="site-links-actions">
-          <Link href="/requests" aria-current={current("/requests")} onClick={close}>Track request</Link>
-          <Link href="/dashboard" aria-current={current("/dashboard")} onClick={close}>{signedIn ? "Dashboard" : "Sign in"}</Link>
-          <Link className="site-admin-login" href="/admin/login" aria-current={current("/admin/login")} onClick={close}>Log in as admin</Link>
+          {publicDemo ? <Link href="/requests/tracking-demo" aria-current={current("/requests/tracking-demo")} onClick={close}>Tracking demo</Link> : <>
+            <Link href="/requests" aria-current={current("/requests")} onClick={close}>Track request</Link>
+            <Link href="/dashboard" aria-current={current("/dashboard")} onClick={close}>{signedIn ? "Dashboard" : "Sign in"}</Link>
+            <Link className="site-admin-login" href="/admin/login" aria-current={current("/admin/login")} onClick={close}>Log in as admin</Link>
+          </>}
           <Link className="cm-button cm-button-primary site-nav-cta" href="/ship" aria-current={current("/ship")} onClick={close}>
             New search <span aria-hidden="true">↗</span>
           </Link>

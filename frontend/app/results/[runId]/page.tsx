@@ -4,6 +4,7 @@ import {useParams, useRouter} from "next/navigation";
 import {useCallback, useEffect, useState} from "react";
 import {getRun, getShipment, type OtherEntry, type RankedEntry, type Run, type SavedShipment} from "../../../lib/api/client";
 import {codeLabel, reasonLabel, toggleSelection} from "../../../lib/format";
+import {publicDemo} from "../../../lib/publicDemo";
 import {Badge, btnGhost, btnPrimary, Card, DataStatusBadge, Empty, ErrorView, Loading} from "../../../components/ui";
 import {CheckList, FactorBars} from "../../../components/Factors";
 import ExplanationPanel from "../../../components/ExplanationPanel";
@@ -96,7 +97,7 @@ function RankedCard({e, runId, selected, onToggle, canSelect}: {e: RankedEntry; 
     </div>
     <div className="mt-4 flex flex-wrap gap-2">
       <Link className={btnGhost} href={`/providers/${e.provider_id}?run=${runId}`}>Provider details</Link>
-      <Link className={btnGhost} href={`/request?run=${runId}&provider=${e.provider_id}`}>Request contact</Link>
+      {!publicDemo && <Link className={btnGhost} href={`/request?run=${runId}&provider=${e.provider_id}`}>Request contact</Link>}
     </div>
     <div className="mt-4"><ExplanationPanel runId={runId} providerIds={[e.provider_id]} /></div>
   </Card>;
@@ -122,7 +123,7 @@ function OtherCard({u, runId, tone, selection}: {u: OtherEntry; runId: string; t
     <ul className="mt-2 space-y-1 text-sm">{u.reasons.map(r => <li key={r} className="flex gap-2"><Badge tone={tone}>{tone === "red" ? "No" : "?"}</Badge>{reasonLabel(r)}</li>)}</ul>
     <div className="mt-3 flex flex-wrap gap-3 text-sm">
       <Link className="text-brand underline" href={`/providers/${u.provider_id}?run=${runId}`}>Provider details</Link>
-      {tone === "amber" && <Link className="text-brand underline" href={`/request?run=${runId}&provider=${u.provider_id}`}>Request contact</Link>}
+      {!publicDemo && tone === "amber" && <Link className="text-brand underline" href={`/request?run=${runId}&provider=${u.provider_id}`}>Request contact</Link>}
     </div>
     {selection && <div className="mt-4"><ExplanationPanel runId={runId} providerIds={[u.provider_id]} /></div>}
   </Card>;

@@ -1,0 +1,72 @@
+name: cargomatch-public-demo
+
+x-api-environment: &api-environment
+  POSTGRES_PASSWORD: ${DEMO_POSTGRES_PASSWORD:?Set the demo database password}
+  NEO4J_PASSWORD: ${DEMO_NEO4J_PASSWORD:?Set the demo graph password}
+  FRONTEND_ORIGIN: ${DEMO_ORIGIN:?Set the public demo HTTPS origin}
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    pull_policy: never
+    environment:
+      POSTGRES_USER: cargo
+      POSTGRES_DB: cargomatch
+      POSTGRES_PASSWORD: ${DEMO_POSTGRES_PASSWORD}
+    volumes: [postgres:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U cargo -d cargomatch]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  neo4j:
+    image: neo4j:5-community
+    pull_policy: never
+    environment:
+      NEO4J_AUTH: neo4j/${DEMO_NEO4J_PASSWORD}
+      NEO4J_server_memory_heap_initial__size: 256m
+      NEO4J_server_memory_heap_max__size: 512m
+      NEO4J_server_memory_pagecache_size: 256m
+    volumes: [neo4j:/data]
+    healthcheck:
+      test: [CMD-SHELL, 'cypher-shell -u neo4j -p "$${NEO4J_AUTH#neo4j/}" "RETURN 1"']
+      interval: 10s
+      timeout: 10s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    pull_policy: never
+  api:
+    image: cargomatch-api:latest
+    pull_policy: never
+    environment: *api-environment
+    volumes:
+      - ../backend/app/db/migrations/versions/0002_data.py:/app/app/db/migrations/versions/0002_data.py:ro
+      - ../data/reference:/app/data/reference:ro
+      - ../data/processed/providers:/app/data/processed/providers:ro
+      - ../data/sources.json:/app/data/sources.json:ro
+    depends_on:
+      postgres: {condition: service_healthy}
+      neo4j: {condition: service_healthy}
+      redis: {condition: service_started}
+    command: [sh, -c, "alembic upgrade head && python -m app.graph.bootstrap && uvicorn app.main:app --host 0.0.0.0 --port 8000 --no-access-log"]
+  worker:
+    image: cargomatch-api:latest
+    pull_policy: never
+    environment: *api-environment
+    depends_on:
+      redis: {condition: service_started}
+    command: [celery, -A, app.workers.celery_app, worker, --loglevel=WARNING, --concurrency=1]
+  frontend:
+    image: cargomatch-frontend:public-demo
+    pull_policy: never
+  gateway:
+    image: caddy:2.11.2-alpine
+    pull_policy: never
+    ports: ["127.0.0.1:3445:8080"]
+    volumes: ["./public-demo.Caddyfile:/etc/caddy/Caddyfile:ro"]
+    depends_on: [frontend, api]
+
+volumes:
+  postgres:
+  neo4j:

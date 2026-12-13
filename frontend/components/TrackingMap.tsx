@@ -5,7 +5,8 @@ import type {CircleMarker, Map as LeafletMap} from "leaflet";
 import "leaflet/dist/leaflet.css";
 
 export type Point = {lat: number; lng: number};
-type MapProps = {origin: Point; pickup: Point; delivery: Point; driver: Point | null; sample?: boolean};
+type MapProps = {origin: Point; pickup: Point; delivery: Point; driver: Point | null; sample?: boolean;
+  route?: {approach: Point[]; delivery: Point[]}};
 const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
 const mapId = process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID || "DEMO_MAP_ID";
 export const trackingPinColors = {driver: "#1d4ed8", pickup: "#18714f", delivery: "#a34c10"};
@@ -80,7 +81,7 @@ function GoogleMap({origin, pickup, delivery, driver, sample, keyValue, fallback
   return <div ref={host} className="tracking-demo-map" aria-label={sample ? "Google map of the sample shipment" : "Google map of your shipment"} />;
 }
 
-function StreetMap({origin, pickup, delivery, driver, sample}: MapProps) {
+function RouteMap({origin, pickup, delivery, driver, sample, route}: MapProps) {
   const host = useRef<HTMLDivElement>(null);
   const map = useRef<LeafletMap | null>(null);
   const marker = useRef<CircleMarker | null>(null);
@@ -100,12 +101,16 @@ function StreetMap({origin, pickup, delivery, driver, sample}: MapProps) {
       if (!host.current || disposed) return;
       const instance = L.map(host.current, {scrollWheelZoom: false});
       map.current = instance;
-      const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
-        maxZoom: 19,
-      }).addTo(instance);
-      tiles.on("tileerror", () => { if (!disposed) setUnavailable(true); });
-      instance.fitBounds(L.latLngBounds([origin, pickup, delivery]), {padding: [48, 48], maxZoom: 15});
+      const bounds = L.latLngBounds([origin, pickup, delivery]);
+      if (route) {
+        const approach = L.polyline(route.approach, {color: "#55708f", weight: 4, dashArray: "7 8", interactive: false});
+        const deliveryLeg = L.polyline(route.delivery, {color: trackingPinColors.driver, weight: 5, interactive: false});
+        approach.addTo(instance);
+        deliveryLeg.addTo(instance);
+        bounds.extend(approach.getBounds()).extend(deliveryLeg.getBounds());
+        instance.attributionControl.addAttribution('Road data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>');
+      }
+      instance.fitBounds(bounds, {padding: [42, 42], maxZoom: 15});
       const pin = (point: Point, color: string, label: string) =>
         L.circleMarker(point, {radius: 9, color: "#fff", weight: 2, fillColor: color, fillOpacity: 1}).bindTooltip(label);
       pin(pickup, trackingPinColors.pickup, "Pickup").addTo(instance);
@@ -119,18 +124,19 @@ function StreetMap({origin, pickup, delivery, driver, sample}: MapProps) {
       map.current = null;
       marker.current = null;
     };
-  }, [origin, pickup, delivery, sample]);
+  }, [origin, pickup, delivery, sample, route]);
   return <>
-    <div ref={host} className="tracking-demo-map" aria-label={sample ? "OpenStreetMap of the sample shipment" : "OpenStreetMap of your shipment"} />
-    {unavailable && <p className="px-4 pt-2 text-sm text-slate-600" role="status">Some map tiles could not load. You can still follow the estimates and trip status.</p>}
+    <div ref={host} className="tracking-demo-map tracking-route-map" aria-label={sample ? "Route map of the sample shipment" : "Position map of your shipment"} />
+    {unavailable && <p className="px-4 pt-2 text-sm text-slate-600" role="status">The map could not load. You can still follow the estimates and trip status.</p>}
   </>;
 }
 
 export default function TrackingMap(props: MapProps) {
-  const [useStreetMap, setUseStreetMap] = useState(() => !apiKey);
-  const fallback = useCallback(() => setUseStreetMap(true), []);
+  const [googleUnavailable, setGoogleUnavailable] = useState(false);
+  const fallback = useCallback(() => setGoogleUnavailable(true), []);
+  const googleKey = props.sample || googleUnavailable ? undefined : apiKey;
   return <>
-    {!useStreetMap && apiKey ? <GoogleMap {...props} keyValue={apiKey} fallback={fallback} /> : <StreetMap {...props} />}
-    <p className="px-4 pt-2 text-xs text-slate-600">Map data {useStreetMap ? "OpenStreetMap" : "Google Maps"}</p>
+    {googleKey ? <GoogleMap {...props} keyValue={googleKey} fallback={fallback} /> : <RouteMap {...props} />}
+    <p className="px-4 pt-2 text-xs text-slate-600">{googleKey ? "Map data Google Maps" : props.sample ? "Sample road route · Guindy to Adyar" : "Position view · Pickup, delivery, and latest driver location"}</p>
   </>;
 }

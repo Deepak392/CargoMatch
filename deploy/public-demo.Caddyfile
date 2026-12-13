@@ -1,0 +1,69 @@
+{
+	admin off
+}
+
+(guest_api) {
+	reverse_proxy {$CARGOMATCH_API_UPSTREAM:api:8000} {
+		header_up -Cookie
+		header_up -Authorization
+	}
+}
+
+:{$PORT:8080} {
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy no-referrer
+		X-Robots-Tag "noindex, nofollow"
+	}
+
+	@read_api {
+		method GET HEAD
+		path /health /api/v1/reference/* /api/v1/providers /api/v1/providers/PRV-R-* /api/v1/shipments/* /api/v1/recommendations/* /api/v1/explanations/*
+	}
+	handle @read_api {
+		import guest_api
+	}
+
+	@demo_search {
+		method POST
+		path /api/v1/shipments /api/v1/shipments/parse /api/v1/providers/recommendations /api/v1/graphrag/explain
+	}
+	handle @demo_search {
+		request_body {
+			max_size 32KB
+		}
+		import guest_api
+	}
+
+	@provider_evidence {
+		method POST
+		path_regexp ^/api/v1/providers/PRV-R-[0-9]+/evidence$
+	}
+	handle @provider_evidence {
+		request_body {
+			max_size 8KB
+		}
+		import guest_api
+	}
+
+	@public_pages {
+		method GET HEAD
+		path / /how-it-works /coverage /providers /providers/PRV-R-* /about /ship /results/* /compare /requests/tracking-demo /status
+	}
+	handle @public_pages {
+		reverse_proxy {$CARGOMATCH_WEB_UPSTREAM:frontend:3000}
+	}
+
+	@assets {
+		method GET HEAD
+		path /_next/static/* /_next/image /cargomatch-mark.svg /app-icon-blue-* /manifest.webmanifest /cargo-intercity-motion.mp4 /cargo-intercity-poster.webp /it-equipment-loading.webp
+	}
+	handle @assets {
+		reverse_proxy {$CARGOMATCH_WEB_UPSTREAM:frontend:3000}
+	}
+
+	handle {
+		respond 404
+	}
+}

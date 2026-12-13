@@ -4,6 +4,7 @@ import Link from "next/link";
 import {useEffect, useState} from "react";
 import {Badge, btnGhost, btnPrimary, Card} from "../../../components/ui";
 import TrackingMap, {trackingPinColors, type Point} from "../../../components/TrackingMap";
+import {publicDemo} from "../../../lib/publicDemo";
 
 // Sample geometry and travel times from the local Chennai OSRM road graph.
 const approach = [
@@ -21,6 +22,7 @@ const trip = [
   [80.257423, 13.006295],
 ].map(([lng, lat]) => ({lat, lng}));
 const pickup = trip[0], delivery = trip[trip.length - 1];
+const route = {approach, delivery: trip};
 const pickupFrame = 13, loadedFrame = 17, endFrame = 36;
 const stages = ["On the way to pickup", "At pickup", "In transit", "Delivered"];
 
@@ -60,7 +62,7 @@ export default function TrackingDemo() {
 
   return <div className="space-y-6">
     <header className="page-intro">
-      <Link href="/requests" className="text-link inline-block">← Track a request</Link>
+      <Link href={publicDemo ? "/" : "/requests"} className="text-link inline-block">{publicDemo ? "← CargoMatch home" : "← Track a request"}</Link>
       <h1 className="mt-3">Track your shipment</h1>
       <p>Run a sample trip from Guindy to Adyar to see what a customer would see after a driver accepts.</p>
     </header>
@@ -71,7 +73,7 @@ export default function TrackingDemo() {
           <h2 id="tracking-map-heading" className="text-xl font-bold">Shipment map</h2>
           <Badge tone="teal">Sample trip · Chennai</Badge>
         </div>
-        <TrackingMap origin={approach[0]} pickup={pickup} delivery={delivery} driver={driver} sample />
+        <TrackingMap origin={approach[0]} pickup={pickup} delivery={delivery} driver={driver} route={route} sample />
         <ul className="flex flex-wrap gap-x-5 gap-y-2 p-4 text-sm">
           {!done && <li><span className="tracking-legend" style={{backgroundColor: trackingPinColors.driver}} />Sample driver</li>}
           <li><span className="tracking-legend" style={{backgroundColor: trackingPinColors.pickup}} />Guindy pickup</li>
