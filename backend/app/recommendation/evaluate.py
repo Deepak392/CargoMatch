@@ -27,7 +27,10 @@ EVAL = Path('evaluation')
 
 
 def queries(root):
-    qs = json.loads((root / EVAL / 'ranking_queries_v1.json').read_text(encoding='utf-8'))
+    path = root / EVAL / 'ranking_queries_v1.json'
+    if not path.exists():
+        return []
+    qs = json.loads(path.read_text(encoding='utf-8'))
     _, _, ref = load(root)
     out = []
     for q in qs:

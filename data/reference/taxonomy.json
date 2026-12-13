@@ -6,23 +6,7 @@
       "title": "CargoMatch curated reference guidance",
       "url": null,
       "collected_at": "2026-11-28T00:00:00Z",
-      "usage_basis": "Project-authored reference or fictional fixture"
-    },
-    {
-      "source_id": "SRC-SYN-001",
-      "source_type": "synthetic",
-      "title": "Fictional scenario A",
-      "url": null,
-      "collected_at": "2026-11-28T00:00:00Z",
-      "usage_basis": "Project-authored reference or fictional fixture"
-    },
-    {
-      "source_id": "SRC-SYN-002",
-      "source_type": "synthetic",
-      "title": "Fictional scenario B",
-      "url": null,
-      "collected_at": "2026-11-28T00:00:00Z",
-      "usage_basis": "Project-authored reference or fictional fixture"
+      "usage_basis": "Project-authored reference guidance"
     }
   ],
   "cargo_category": [
@@ -54,6 +38,18 @@
       "code": "PRECISION_ELECTRONICS",
       "label": "Precision Electronics",
       "description": null,
+      "in_scope": true
+    },
+    {
+      "code": "FRAMED_ARTWORK",
+      "label": "Framed artwork",
+      "description": "Framed paintings, prints, and photographs.",
+      "in_scope": true
+    },
+    {
+      "code": "PORTABLE_INSTRUMENT",
+      "label": "Portable musical instrument",
+      "description": "Hand-carried instruments such as guitars, veenas, violins, cellos, and mridangams.",
       "in_scope": true
     },
     {
@@ -132,6 +128,16 @@
       "code": "SECURE_CUSTODY",
       "label": "Secure Custody",
       "description": null
+    },
+    {
+      "code": "UPRIGHT_TRANSPORT",
+      "label": "Upright transport",
+      "description": "Transport with the packed item secured in the required upright orientation."
+    },
+    {
+      "code": "CONDITION_PHOTOS",
+      "label": "Condition photos",
+      "description": "Photographs documenting item condition at pickup before packing."
     }
   ],
   "vehicle_category": [
@@ -195,6 +201,30 @@
     {
       "zone_id": "gst",
       "name": "GST"
+    },
+    {
+      "zone_id": "city_chennai",
+      "name": "Chennai"
+    },
+    {
+      "zone_id": "city_hyderabad",
+      "name": "Hyderabad"
+    },
+    {
+      "zone_id": "city_bengaluru",
+      "name": "Bengaluru"
+    },
+    {
+      "zone_id": "city_pune",
+      "name": "Pune"
+    },
+    {
+      "zone_id": "city_mumbai",
+      "name": "Mumbai"
+    },
+    {
+      "zone_id": "city_new_delhi",
+      "name": "New Delhi"
     }
   ],
   "locality": [
@@ -205,7 +235,8 @@
       "zone_id": "central",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "t_nagar",
@@ -217,7 +248,8 @@
       "zone_id": "central",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "nungambakkam",
@@ -226,7 +258,8 @@
       "zone_id": "central",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "mylapore",
@@ -235,7 +268,8 @@
       "zone_id": "central",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "triplicane",
@@ -244,7 +278,8 @@
       "zone_id": "central",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "chintadripet",
@@ -253,7 +288,8 @@
       "zone_id": "central",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "kilpauk",
@@ -262,7 +298,8 @@
       "zone_id": "central",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "tondiarpet",
@@ -271,7 +308,8 @@
       "zone_id": "north",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "washermanpet",
@@ -280,7 +318,8 @@
       "zone_id": "north",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "royapuram",
@@ -289,7 +328,8 @@
       "zone_id": "north",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "perambur",
@@ -298,7 +338,8 @@
       "zone_id": "north",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "manali",
@@ -307,7 +348,8 @@
       "zone_id": "north",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "ennore",
@@ -316,7 +358,8 @@
       "zone_id": "north",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "madhavaram",
@@ -325,7 +368,8 @@
       "zone_id": "north",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "anna_nagar",
@@ -336,7 +380,8 @@
       "zone_id": "west",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "ambattur",
@@ -345,7 +390,8 @@
       "zone_id": "west",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "avadi",
@@ -354,7 +400,8 @@
       "zone_id": "west",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "porur",
@@ -363,7 +410,8 @@
       "zone_id": "west",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "mogappair",
@@ -372,7 +420,8 @@
       "zone_id": "west",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "koyambedu",
@@ -381,7 +430,8 @@
       "zone_id": "west",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "valasaravakkam",
@@ -390,7 +440,8 @@
       "zone_id": "west",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "adyar",
@@ -399,7 +450,8 @@
       "zone_id": "south",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "guindy",
@@ -408,7 +460,8 @@
       "zone_id": "south",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "velachery",
@@ -417,7 +470,8 @@
       "zone_id": "south",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "taramani",
@@ -426,7 +480,8 @@
       "zone_id": "south",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "thiruvanmiyur",
@@ -437,7 +492,8 @@
       "zone_id": "south",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "saidapet",
@@ -446,7 +502,8 @@
       "zone_id": "south",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "kotturpuram",
@@ -455,7 +512,8 @@
       "zone_id": "south",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "perungudi",
@@ -464,7 +522,8 @@
       "zone_id": "omr",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "thoraipakkam",
@@ -473,7 +532,8 @@
       "zone_id": "omr",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "sholinganallur",
@@ -482,7 +542,8 @@
       "zone_id": "omr",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "navalur",
@@ -491,7 +552,8 @@
       "zone_id": "omr",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "siruseri",
@@ -500,7 +562,8 @@
       "zone_id": "omr",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "kandanchavadi",
@@ -509,7 +572,8 @@
       "zone_id": "omr",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "tambaram",
@@ -518,7 +582,8 @@
       "zone_id": "gst",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "chromepet",
@@ -527,7 +592,8 @@
       "zone_id": "gst",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "pallavaram",
@@ -536,7 +602,8 @@
       "zone_id": "gst",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "perungalathur",
@@ -545,7 +612,8 @@
       "zone_id": "gst",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "vandalur",
@@ -554,13 +622,91 @@
       "zone_id": "gst",
       "lat": null,
       "lon": null,
-      "source_id": "SRC-REF-001"
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
     },
     {
       "locality_id": "medavakkam",
       "name": "Medavakkam",
       "aliases": [],
       "zone_id": "gst",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001",
+      "city_id": "chennai"
+    },
+    {
+      "locality_id": "chennai",
+      "city_id": "chennai",
+      "name": "Chennai",
+      "aliases": [
+        "Madras"
+      ],
+      "zone_id": "city_chennai",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "hyderabad",
+      "city_id": "hyderabad",
+      "name": "Hyderabad",
+      "aliases": [
+        "Hyderabad Telangana"
+      ],
+      "zone_id": "city_hyderabad",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "bengaluru",
+      "city_id": "bengaluru",
+      "name": "Bengaluru",
+      "aliases": [
+        "Bangalore",
+        "Bengaluru Karnataka"
+      ],
+      "zone_id": "city_bengaluru",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "pune",
+      "city_id": "pune",
+      "name": "Pune",
+      "aliases": [
+        "Poona"
+      ],
+      "zone_id": "city_pune",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "mumbai",
+      "city_id": "mumbai",
+      "name": "Mumbai",
+      "aliases": [
+        "Bombay"
+      ],
+      "zone_id": "city_mumbai",
+      "lat": null,
+      "lon": null,
+      "source_id": "SRC-REF-001"
+    },
+    {
+      "locality_id": "new_delhi",
+      "city_id": "new_delhi",
+      "name": "New Delhi",
+      "aliases": [
+        "Delhi",
+        "Delhi NCR",
+        "Delhi-NCR",
+        "New Delhi NCR"
+      ],
+      "zone_id": "city_new_delhi",
       "lat": null,
       "lon": null,
       "source_id": "SRC-REF-001"
@@ -616,6 +762,32 @@
       "cargo_code": "PRECISION_ELECTRONICS",
       "capability_code": "SHOCK_PROTECTION",
       "source_id": "SRC-REF-001"
+    }
+  ],
+  "city": [
+    {
+      "city_id": "chennai",
+      "name": "Chennai"
+    },
+    {
+      "city_id": "hyderabad",
+      "name": "Hyderabad"
+    },
+    {
+      "city_id": "bengaluru",
+      "name": "Bengaluru"
+    },
+    {
+      "city_id": "pune",
+      "name": "Pune"
+    },
+    {
+      "city_id": "mumbai",
+      "name": "Mumbai"
+    },
+    {
+      "city_id": "new_delhi",
+      "name": "New Delhi"
     }
   ]
 }

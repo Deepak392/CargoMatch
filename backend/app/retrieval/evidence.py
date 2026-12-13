@@ -8,6 +8,7 @@ from sqlalchemy import select
 
 from app.db import data_models as m
 from app.recommendation.service import load_shipment, locality_zones
+from app.providers.catalogue import route_details
 from app.retrieval import store
 
 CAP_TEXT = {
@@ -16,14 +17,18 @@ CAP_TEXT = {
     'CRATING': 'custom wooden crates for delicate instruments',
     'SHOCK_PROTECTION': 'protection from shocks and vibration during transport',
     'ENCLOSED_TRANSPORT': 'closed covered vehicle protecting from rain and dust',
-    'TRAINED_HANDLERS': 'staff trained to handle fragile IT equipment',
+    'TRAINED_HANDLERS': 'staff trained to handle fragile cargo',
     'RACK_EQUIPMENT_HANDLING': 'de-racking and re-racking servers',
     'LOADING_ASSISTANCE': 'help with loading, unloading and stairs',
     'SECURE_CUSTODY': 'sealed consignment and chain of custody',
+    'UPRIGHT_TRANSPORT': 'secured upright position for transport without laying the item flat',
+    'CONDITION_PHOTOS': 'photographs documenting the condition of the item at pickup before packing',
 }
 CARGO_TEXT = {'LAPTOP_DESKTOP': 'laptops and desktop computers', 'SERVER': 'servers and storage units',
               'MONITOR': 'monitors and displays', 'NETWORKING': 'network switches and routers',
-              'PRECISION_ELECTRONICS': 'precision instruments and electronics'}
+              'PRECISION_ELECTRONICS': 'precision instruments and electronics',
+              'FRAMED_ARTWORK': 'framed paintings and prints',
+              'PORTABLE_INSTRUMENT': 'portable musical instruments such as veenas and guitars'}
 
 
 def queries_for(s) -> list[tuple[str, str | None]]:
@@ -58,7 +63,8 @@ def retrieve(engine, shipment_id, provider_ids, k=3, graph_driver_factory=None, 
     with engine.connect() as conn:
         s = load_shipment(conn, shipment_id)
         zones = locality_zones(conn)
-        known = {r[0] for r in conn.execute(select(m.provider.c.provider_id).where(m.provider.c.provider_id.in_(provider_ids)))}
+        known = {r[0] for r in conn.execute(select(m.provider.c.provider_id).where(
+            m.provider.c.provider_id.in_(provider_ids), m.listed_provider()))}
     unknown = sorted(set(provider_ids) - known)
     if unknown:
         raise LookupError(unknown)
@@ -80,6 +86,21 @@ def retrieve(engine, shipment_id, provider_ids, k=3, graph_driver_factory=None, 
         facts_source = 'postgres'
         with engine.connect() as conn:
             facts = {pid: _pg_facts(conn, pid, s, zones) for pid in provider_ids}
+
+    with engine.connect() as conn:
+        cities = dict(conn.execute(select(m.locality.c.locality_id, m.locality.c.city_id).where(
+            m.locality.c.locality_id.in_([s.pickup_locality_id, s.destination_locality_id]))).all())
+        origin, destination = cities.get(s.pickup_locality_id), cities.get(s.destination_locality_id)
+        if origin and destination and origin != destination:
+            for route in route_details(conn, provider_ids, origin, destination):
+                if route['data_status'] not in ('source_listed', 'provider_supplied') or route['cargo_code'] not in (None, s.cargo_category):
+                    continue
+                facts.setdefault(route['provider_id'], []).append({
+                    'kind': 'route', 'code': route['route_id'], 'origin': route['origin_name'],
+                    'destination': route['destination_name'], 'scope': route['scope'], 'cargo_code': route['cargo_code'],
+                    'source_id': route['source_id'], 'data_status': route['data_status'],
+                    'observed_at': route['observed_at'].isoformat(),
+                })
 
     # Passages: semantic search per query, filtered to each provider.
     passages = {pid: [] for pid in provider_ids}

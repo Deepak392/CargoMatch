@@ -1,0 +1,80 @@
+{
+  "provider_id": "PRV-R-0006",
+  "name": "Crown Workspace India",
+  "description": "Server and data-centre relocation",
+  "record_status": "active",
+  "data_status": "source_listed",
+  "source_ids": [
+    "SRC-R-07"
+  ],
+  "contact": {
+    "website": "https://crownworkspace.com/in/"
+  },
+  "service_areas": [],
+  "cargo_support": [
+    {
+      "code": "SERVER",
+      "supported": "yes",
+      "evidence_note": "Server and data-centre relocation",
+      "source_id": "SRC-R-07",
+      "observed_at": "2026-12-12"
+    },
+    {
+      "code": "NETWORKING",
+      "supported": "yes",
+      "evidence_note": "Server and data-centre relocation",
+      "source_id": "SRC-R-07",
+      "observed_at": "2026-12-12"
+    }
+  ],
+  "capabilities": [
+    {
+      "code": "ANTISTATIC_PACKING",
+      "available": "yes",
+      "source_id": "SRC-R-07",
+      "observed_at": "2026-12-12"
+    }
+  ],
+  "vehicles": [],
+  "documents": [
+    {
+      "document_id": "DOC-R-0006-01",
+      "title": "IT Relocation Services",
+      "document_type": "service_description",
+      "text": "Server and data-centre relocation. The India-wide workspace service page describes the capability. This source does not establish a Chennai service lane.\n\nLists servers, switches, and networking equipment for relocation.\n\nAnti-static packaging is included in the described server relocation process.\n\nDismantling and reinstallation are listed for server relocation.\n\nDetails to confirm: Confirm that the Workspace IT crew serves both Chennai addresses and covers the requested move size.",
+      "chunk_tags": [
+        {
+          "passage": 0,
+          "capabilities": [],
+          "cargo": [
+            "SERVER",
+            "NETWORKING"
+          ]
+        },
+        {
+          "passage": 1,
+          "capabilities": [],
+          "cargo": [
+            "SERVER",
+            "NETWORKING"
+          ]
+        },
+        {
+          "passage": 2,
+          "capabilities": [
+            "ANTISTATIC_PACKING"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 3,
+          "capabilities": [],
+          "cargo": []
+        }
+      ],
+      "source_id": "SRC-R-07",
+      "observed_at": "2026-12-12"
+    }
+  ],
+  "last_updated_at": "2026-12-12T00:00:00Z"
+}

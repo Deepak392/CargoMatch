@@ -11,13 +11,17 @@ from app.ingestion.schema import ProviderRecord, normalize, stale
 UTC=timezone.utc
 def dt(d): return datetime.combine(d,time.min,UTC)
 def read(path): return json.loads(path.read_text(encoding='utf-8'))
-def validate(root,mode='synthetic',limit=None):
+def validate(root,mode='real',limit=None):
+    if mode != 'real':
+        raise ValueError('Only real provider records are accepted.')
     ref=read(root/'reference/taxonomy.json')
     if (root/'sources.json').exists(): ref['sources']+=read(root/'sources.json')
-    sets={k:{r[{'zone':'zone_id','locality':'locality_id'}.get(k,'code')] for r in ref[k]} for k in ('cargo_category','handling_capability','vehicle_category','zone','locality')}
+    sets={k:{r[{'zone':'zone_id','locality':'locality_id','city':'city_id'}.get(k,'code')] for r in ref[k]} for k in ('cargo_category','handling_capability','vehicle_category','zone','locality','city')}
+    if any(r['city_id'] not in sets['city'] for r in ref['locality']):
+        raise ValueError('unknown reference city')
     sources={r['source_id']:r for r in ref['sources']}
     if len(sources)!=len(ref['sources']): raise ValueError('duplicate source IDs')
-    paths=sorted((root/('synthetic' if mode=='synthetic' else 'processed')/'providers').glob('*.json'))
+    paths=sorted((root/'processed'/'providers').glob('*.json'))
     records=[]; errors=[]; ids=set(); names=set(); hashes=set()
     for path in paths:
         try:
@@ -31,14 +35,20 @@ def validate(root,mode='synthetic',limit=None):
             for a in raw.get('service_areas',[]):
                 a['id']=aliases.get(normalize(a['id']),a['id']) if a['type']=='locality' else a['id'].lower()
             p=ProviderRecord.model_validate(raw)
-            if (p.data_status=='synthetic')!=(mode=='synthetic'): raise ValueError('dataset mode mismatch')
+            if p.data_status == 'synthetic': raise ValueError('Only real provider records are accepted.')
             if p.provider_id in ids or normalize(p.name) in names: raise ValueError('duplicate provider ID/name')
             for sid in p.source_ids:
-                if sid not in sources or (sources[sid]['source_type']=='synthetic')!=(mode=='synthetic'): raise ValueError('unknown or incompatible source')
+                if sid not in sources or sources[sid]['source_type']=='synthetic': raise ValueError('unknown or incompatible source')
             if p.base_locality and p.base_locality not in sets['locality']: raise ValueError('unknown base locality')
             for rows,key,attr in [(p.cargo_support,'cargo_category','code'),(p.capabilities,'handling_capability','code'),(p.vehicles,'vehicle_category','category')]:
                 if any(getattr(r,attr) not in sets[key] for r in rows): raise ValueError('unknown taxonomy code')
             if any(a.id not in sets[a.type] for a in p.service_areas): raise ValueError('unknown area')
+            for route in p.routes:
+                cities = {route.origin_city_id, route.destination_city_id}
+                if len(cities) != 2 or not cities <= sets['city']:
+                    raise ValueError('invalid intercity route endpoints')
+                if route.cargo_code is not None and route.cargo_code not in sets['cargo_category']:
+                    raise ValueError('unknown route cargo code')
             hs=[hashlib.sha256(d.text.encode()).hexdigest() for d in p.documents]
             if len(set(hs))!=len(hs) or hashes.intersection(hs): raise ValueError('duplicate document content')
             hashes.update(hs); ids.add(p.provider_id); names.add(normalize(p.name)); records.append(p)
@@ -54,6 +64,10 @@ def rows(p):
     for x in p.cargo_support: yield m.cargo,dict(**fact(x),cargo_code=x.code,supported=x.supported,evidence_note=x.evidence_note)
     for x in p.capabilities: yield m.capability,dict(**fact(x),id=f'{pid}:{x.code}:{x.source_id}',capability_code=x.code,available=x.available,valid_until=dt(x.valid_until) if x.valid_until else None)
     for x in p.service_areas: yield m.area,dict(**fact(x),area_type=x.type,area_id=x.id,zone_id=x.id if x.type=='zone' else None,locality_id=x.id if x.type=='locality' else None)
+    for x in p.routes:
+        route_id = ':'.join((pid, x.origin_city_id, x.destination_city_id, x.cargo_code or '-', x.source_id))
+        yield m.provider_route, dict(**fact(x), route_id=route_id, origin_city_id=x.origin_city_id,
+                                    destination_city_id=x.destination_city_id, cargo_code=x.cargo_code, scope=x.scope)
     for x in p.vehicles:
         l,w,h=x.cargo_dims_cm or (None,None,None)
         yield m.vehicle,dict(**fact(x),vehicle_id=x.vehicle_id,vehicle_category=x.category,enclosed=x.enclosed,air_suspension=x.air_suspension,payload_kg=x.payload_kg,cargo_len_cm=l,cargo_wid_cm=w,cargo_hgt_cm=h)
@@ -63,14 +77,14 @@ def upsert(conn,t,row):
     if old is not None and all(old[k]==v for k,v in row.items()): return 0
     stmt=insert(t).values(**row); changes={k:stmt.excluded[k] for k in row if k not in keys}
     conn.execute(stmt.on_conflict_do_update(index_elements=keys,set_=changes) if changes else stmt.on_conflict_do_nothing(index_elements=keys)); return 1
-def ingest(root,mode='synthetic',limit=None):
+def ingest(root,mode='real',limit=None):
     from app.db.session import engine
     started=datetime.now(UTC); jid=str(uuid4()); stats={'changed':0,'deleted':0,'providers':0}
     try:
         ref,records=validate(root,mode,limit)
         with engine.begin() as conn:
             conn.execute(text('SELECT pg_advisory_xact_lock(20261129)'))
-            for key in ('sources','cargo_category','handling_capability','vehicle_category','zone','locality','cargo_handling_guidance'):
+            for key in ('sources','cargo_category','handling_capability','vehicle_category','zone','city','locality','cargo_handling_guidance'):
                 t=metadata.tables['data_source' if key=='sources' else key]
                 for row in ref[key]:
                     row=dict(row)
@@ -79,7 +93,7 @@ def ingest(root,mode='synthetic',limit=None):
             for p in records:
                 grouped={}
                 for t,row in rows(p): grouped.setdefault(t,[]).append(row)
-                for t in (m.provider,m.provider_source,m.cargo,m.capability,m.area,m.vehicle,m.document):
+                for t in (m.provider,m.provider_source,m.cargo,m.capability,m.area,m.provider_route,m.vehicle,m.document):
                     incoming=grouped.get(t,[])
                     if t is not m.provider:
                         keys=[c.name for c in t.primary_key]; keep={tuple(r[k] for k in keys) for r in incoming}
@@ -95,7 +109,7 @@ def ingest(root,mode='synthetic',limit=None):
     return stats
 
 def main():
-    p=argparse.ArgumentParser(); p.add_argument('action',choices=['validate','seed','check']); p.add_argument('--root',type=Path,default=Path('/app/data')); p.add_argument('--mode',choices=['synthetic','real'],default='synthetic'); p.add_argument('--limit',type=int); a=p.parse_args()
+    p=argparse.ArgumentParser(); p.add_argument('action',choices=['validate','seed','check']); p.add_argument('--root',type=Path,default=Path('/app/data')); p.add_argument('--mode',choices=['real'],default='real'); p.add_argument('--limit',type=int); a=p.parse_args()
     if a.limit is not None and a.limit<1: p.error('limit must be positive')
     if a.action=='validate': print(json.dumps({'valid':len(validate(a.root,a.mode,a.limit)[1])}))
     elif a.action=='seed': print(json.dumps(ingest(a.root,a.mode,a.limit)))

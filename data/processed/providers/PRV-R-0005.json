@@ -1,0 +1,182 @@
+{
+  "provider_id": "PRV-R-0005",
+  "name": "Grewal Transport Service",
+  "description": "Office and IT equipment relocation",
+  "record_status": "active",
+  "data_status": "source_listed",
+  "source_ids": [
+    "SRC-R-06",
+    "SRC-R-26",
+    "SRC-R-27"
+  ],
+  "contact": {
+    "website": "https://grewaltransportservice.com/"
+  },
+  "service_areas": [
+    {
+      "type": "locality",
+      "id": "guindy",
+      "source_id": "SRC-R-06",
+      "observed_at": "2026-12-12"
+    },
+    {
+      "type": "locality",
+      "id": "nungambakkam",
+      "source_id": "SRC-R-06",
+      "observed_at": "2026-12-12"
+    }
+  ],
+  "cargo_support": [
+    {
+      "code": "SERVER",
+      "supported": "yes",
+      "evidence_note": "Office and IT equipment relocation",
+      "source_id": "SRC-R-06",
+      "observed_at": "2026-12-12"
+    },
+    {
+      "code": "NETWORKING",
+      "supported": "yes",
+      "evidence_note": "Office and IT equipment relocation",
+      "source_id": "SRC-R-06",
+      "observed_at": "2026-12-12"
+    },
+    {
+      "code": "LAPTOP_DESKTOP",
+      "supported": "yes",
+      "evidence_note": "Office and IT equipment relocation",
+      "source_id": "SRC-R-06",
+      "observed_at": "2026-12-12"
+    }
+  ],
+  "capabilities": [
+    {
+      "code": "ANTISTATIC_PACKING",
+      "available": "yes",
+      "source_id": "SRC-R-06",
+      "observed_at": "2026-12-12"
+    },
+    {
+      "code": "SHOCK_PROTECTION",
+      "available": "yes",
+      "source_id": "SRC-R-06",
+      "observed_at": "2026-12-12"
+    }
+  ],
+  "vehicles": [],
+  "documents": [
+    {
+      "document_id": "DOC-R-0005-01",
+      "title": "Transport Services in Chennai",
+      "document_type": "service_description",
+      "text": "Office and IT equipment relocation. The page describes commercial moves across Chennai and names OMR, Guindy, and Nungambakkam among example service areas.\n\nLists workstations, servers, and networking equipment for commercial moves.\n\nAnti-static packing materials are advertised.\n\nShock-resistant packaging is advertised.\n\nCable labelling and documentation for reinstallation are described.\n\nDetails to confirm: Confirm exact pickup and delivery, item-level packing specifications, and allocated vehicle.",
+      "chunk_tags": [
+        {
+          "passage": 0,
+          "capabilities": [],
+          "cargo": [
+            "SERVER",
+            "NETWORKING",
+            "LAPTOP_DESKTOP"
+          ]
+        },
+        {
+          "passage": 1,
+          "capabilities": [],
+          "cargo": [
+            "SERVER",
+            "NETWORKING",
+            "LAPTOP_DESKTOP"
+          ]
+        },
+        {
+          "passage": 2,
+          "capabilities": [
+            "ANTISTATIC_PACKING"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 3,
+          "capabilities": [
+            "SHOCK_PROTECTION"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 4,
+          "capabilities": [],
+          "cargo": []
+        }
+      ],
+      "source_id": "SRC-R-06",
+      "observed_at": "2026-12-12"
+    }
+  ],
+  "last_updated_at": "2026-12-12T00:00:00Z",
+  "routes": [
+    {
+      "origin_city_id": "chennai",
+      "destination_city_id": "hyderabad",
+      "source_id": "SRC-R-26",
+      "observed_at": "2026-12-12",
+      "scope": "Intercity relocation. Confirm specialist IT packing and vehicle details for the requested route."
+    },
+    {
+      "origin_city_id": "chennai",
+      "destination_city_id": "bengaluru",
+      "source_id": "SRC-R-26",
+      "observed_at": "2026-12-12",
+      "scope": "Intercity relocation. Confirm specialist IT packing and vehicle details for the requested route."
+    },
+    {
+      "origin_city_id": "chennai",
+      "destination_city_id": "pune",
+      "source_id": "SRC-R-26",
+      "observed_at": "2026-12-12",
+      "scope": "Intercity relocation. Confirm specialist IT packing and vehicle details for the requested route."
+    },
+    {
+      "origin_city_id": "chennai",
+      "destination_city_id": "mumbai",
+      "source_id": "SRC-R-26",
+      "observed_at": "2026-12-12",
+      "scope": "Intercity relocation. Confirm specialist IT packing and vehicle details for the requested route."
+    },
+    {
+      "origin_city_id": "chennai",
+      "destination_city_id": "new_delhi",
+      "source_id": "SRC-R-26",
+      "observed_at": "2026-12-12",
+      "scope": "Intercity relocation. Confirm specialist IT packing and vehicle details for the requested route."
+    },
+    {
+      "origin_city_id": "bengaluru",
+      "destination_city_id": "chennai",
+      "source_id": "SRC-R-27",
+      "observed_at": "2026-12-12",
+      "scope": "Intercity relocation from Bengaluru. Confirm specialist IT packing and vehicle details for the requested route."
+    },
+    {
+      "origin_city_id": "bengaluru",
+      "destination_city_id": "hyderabad",
+      "source_id": "SRC-R-27",
+      "observed_at": "2026-12-12",
+      "scope": "Intercity relocation from Bengaluru. Confirm specialist IT packing and vehicle details for the requested route."
+    },
+    {
+      "origin_city_id": "bengaluru",
+      "destination_city_id": "mumbai",
+      "source_id": "SRC-R-27",
+      "observed_at": "2026-12-12",
+      "scope": "Intercity relocation from Bengaluru. Confirm specialist IT packing and vehicle details for the requested route."
+    },
+    {
+      "origin_city_id": "bengaluru",
+      "destination_city_id": "pune",
+      "source_id": "SRC-R-27",
+      "observed_at": "2026-12-12",
+      "scope": "Intercity relocation from Bengaluru. Confirm specialist IT packing and vehicle details for the requested route."
+    }
+  ]
+}

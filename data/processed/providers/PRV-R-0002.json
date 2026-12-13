@@ -1,0 +1,76 @@
+{
+  "provider_id": "PRV-R-0002",
+  "name": "Royal Express Courier",
+  "description": "Specialised artwork courier service",
+  "record_status": "active",
+  "data_status": "source_listed",
+  "source_ids": [
+    "SRC-R-02"
+  ],
+  "contact": {
+    "website": "https://royalexpresscourier.in/"
+  },
+  "service_areas": [],
+  "cargo_support": [
+    {
+      "code": "FRAMED_ARTWORK",
+      "supported": "yes",
+      "evidence_note": "Specialised artwork courier service",
+      "source_id": "SRC-R-02",
+      "observed_at": "2026-12-12"
+    }
+  ],
+  "capabilities": [
+    {
+      "code": "CRATING",
+      "available": "yes",
+      "source_id": "SRC-R-02",
+      "observed_at": "2026-12-12"
+    }
+  ],
+  "vehicles": [],
+  "documents": [
+    {
+      "document_id": "DOC-R-0002-01",
+      "title": "Art Work Courier Service in Chennai",
+      "document_type": "service_description",
+      "text": "Specialised artwork courier service. The service page markets artwork packing and courier service in Chennai, with domestic and international scope.\n\nPaintings, sculptures, and canvas prints are listed.\n\nMade-to-measure wooden crates are advertised for fragile or high-value art.\n\nWhite-glove handling is listed.\n\nClimate-controlled transport is advertised, with suitability dependent on shipment.\n\nDetails to confirm: Confirm an intra-Chennai route, the carrier handling each leg, and whether crating is included.",
+      "chunk_tags": [
+        {
+          "passage": 0,
+          "capabilities": [],
+          "cargo": [
+            "FRAMED_ARTWORK"
+          ]
+        },
+        {
+          "passage": 1,
+          "capabilities": [],
+          "cargo": [
+            "FRAMED_ARTWORK"
+          ]
+        },
+        {
+          "passage": 2,
+          "capabilities": [
+            "CRATING"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 3,
+          "capabilities": [],
+          "cargo": []
+        },
+        {
+          "passage": 4,
+          "capabilities": [],
+          "cargo": []
+        }
+      ],
+      "source_id": "SRC-R-02",
+      "observed_at": "2026-12-12"
+    }
+  ],
+  "last_updated_at": "2026-12-12T00:00:00Z"
+}

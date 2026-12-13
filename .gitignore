@@ -22,6 +22,15 @@ test-results/
 .DS_Store
 Thumbs.db
 data/raw/private/
+data/review/chennai-provider-research.html
+data/review/chennai-provider-research.sqlite
+data/review/provider-confirmation-drafts.txt
+data/review/provider-evidence-tuning/
+.dispatch-routing/
+.env.pilot
+ios/CargoMatchDriver.xcodeproj/
+ios/Info.plist
+driver-pilot-root.crt
 
 .env
 .env.*

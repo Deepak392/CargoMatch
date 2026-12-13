@@ -1,0 +1,64 @@
+{
+  "provider_id": "PRV-R-0007",
+  "name": "MAS Packers",
+  "description": "On-site industrial packaging and wooden crating",
+  "record_status": "active",
+  "data_status": "source_listed",
+  "source_ids": [
+    "SRC-R-08"
+  ],
+  "contact": {
+    "website": "https://maspackers.com/"
+  },
+  "service_areas": [],
+  "cargo_support": [],
+  "capabilities": [
+    {
+      "code": "CRATING",
+      "available": "yes",
+      "source_id": "SRC-R-08",
+      "observed_at": "2026-12-12"
+    }
+  ],
+  "vehicles": [],
+  "documents": [
+    {
+      "document_id": "DOC-R-0007-01",
+      "title": "Industrial Wooden Packaging and Export Solutions",
+      "document_type": "service_description",
+      "text": "On-site industrial packaging and wooden crating. The company identifies Chennai as its base and advertises packing at customer facilities.\n\nThe company describes instrument crates and machinery packing.\n\nCustom-dimension wooden crates and pallets are advertised.\n\nPacking can be performed on-site at customer facilities.\n\nDomestic packing is advertised for road, rail, and warehouse use.\n\nDetails to confirm: Confirm crate specification, dimensional limits, and whether transport needs a separate provider.",
+      "chunk_tags": [
+        {
+          "passage": 0,
+          "capabilities": [],
+          "cargo": []
+        },
+        {
+          "passage": 1,
+          "capabilities": [],
+          "cargo": []
+        },
+        {
+          "passage": 2,
+          "capabilities": [
+            "CRATING"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 3,
+          "capabilities": [],
+          "cargo": []
+        },
+        {
+          "passage": 4,
+          "capabilities": [],
+          "cargo": []
+        }
+      ],
+      "source_id": "SRC-R-08",
+      "observed_at": "2026-12-12"
+    }
+  ],
+  "last_updated_at": "2026-12-12T00:00:00Z"
+}

@@ -5,7 +5,7 @@
   python -m app.graphrag.evaluate fallback      # no LLM: deterministic fallback for every query, re-validated
   python -m app.graphrag.evaluate gemini        # real Gemini (needs GEMINI_API_KEY + GEMINI_MODEL; 20 requests)
 
-Writes the report to /tmp/explanation_eval_<mode>.json. Uses the synthetic run mode and as_of 2026-12-01.
+Writes a report to /tmp/explanation_eval_<mode>.json when an evaluation query set exists.
 """
 import argparse
 import json
@@ -61,13 +61,17 @@ def main():
             raise LLMUnavailable('evaluation: fallback mode')
         factory.get_llm = unavailable
 
-    qs = json.loads((a.root / 'evaluation' / 'ranking_queries_v1.json').read_text(encoding='utf-8'))
+    query_path = a.root / 'evaluation' / 'ranking_queries_v1.json'
+    if not query_path.exists():
+        print(json.dumps({'status': 'no evaluation queries supplied'}))
+        return
+    qs = json.loads(query_path.read_text(encoding='utf-8'))
     rows = []
     with TestClient(app) as c:
         for q in qs:
             sid = c.post('/api/v1/shipments', json={'text': q['text']}).json()['shipment_id']
             run = c.post('/api/v1/providers/recommendations',
-                         json={'shipment_id': sid, 'mode': 'synthetic', 'as_of': '2026-12-01'}).json()
+                         json={'shipment_id': sid}).json()
             top = [e['provider_id'] for e in run['eligible'][:2]]
             if not top:
                 rows.append({'query': q['id'], 'skipped': 'no eligible provider'}); continue

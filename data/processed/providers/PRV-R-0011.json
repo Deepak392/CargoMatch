@@ -1,0 +1,24 @@
+{
+  "provider_id": "PRV-R-0011",
+  "name": "Omm Sai Packers & Movers",
+  "description": "Packing and relocation services on selected intercity routes.",
+  "record_status": "active",
+  "data_status": "source_listed",
+  "source_ids": [
+    "SRC-R-29"
+  ],
+  "contact": {
+    "website": "https://www.ommsaipackers.com/"
+  },
+  "documents": [],
+  "last_updated_at": "2026-12-12T00:00:00Z",
+  "routes": [
+    {
+      "origin_city_id": "pune",
+      "destination_city_id": "bengaluru",
+      "source_id": "SRC-R-29",
+      "observed_at": "2026-12-12",
+      "scope": "Intercity relocation from Pune to Bengaluru. Confirm cargo and packing scope directly."
+    }
+  ]
+}

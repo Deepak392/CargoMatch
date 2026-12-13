@@ -20,7 +20,7 @@ from app.recommendation.ranking import rank
 ROOT = Path(__file__).resolve().parents[2] / 'data'
 if not ROOT.exists():
     ROOT = Path('/app/data')
-PROVIDERS, ZONES, REF = load(ROOT)
+_, ZONES, REF = load(ROOT)
 AS_OF = date(2026, 12, 1)
 CTX = Context(AS_OF, ZONES)
 TODAY = '2026-11-28'
@@ -50,6 +50,13 @@ def provider(pid='PRV-S-9001', status='active', cargo='yes', caps=None, areas=((
         areas=tuple(fact(provider_id=pid, area_type=t, area_id=a) for t, a in areas),
         vehicles=tuple(fact(vehicle_id=f'VEH-{pid[4:]}-{i:02d}', provider_id=pid, vehicle_category='LCV_CLOSED', **v)
                        for i, v in enumerate(vehicles, start=1)))
+
+
+PROVIDERS = [
+    provider(),
+    replace(provider('PRV-S-9002'), cargo=(fact(cargo_code='LAPTOP_DESKTOP', supported='yes'),)),
+    replace(provider('PRV-S-9003', base='adyar'), cargo=(fact(cargo_code='LAPTOP_DESKTOP', supported='yes'),)),
+]
 
 
 # ---------- three-valued logic ----------
@@ -110,7 +117,7 @@ def test_conflicting_sources_are_unconfirmed():
     assert outcome == 'UNCONFIRMED' and 'CAPABILITY_CONFLICT:PROTECTIVE_PACKING' in [c.reason for c in checks]
 
 
-# ---------- vehicle-level enclosure (handover: PRV-S-0001) ----------
+# ---------- vehicle-level enclosure ----------
 def test_enclosure_claim_cannot_override_open_vehicles():
     p = provider(caps={'ENCLOSED_TRANSPORT': 'yes'}, vehicles=[dict(enclosed='no', air_suspension='unknown', payload_kg=1000,
                                                                     cargo_len_cm=200, cargo_wid_cm=150, cargo_hgt_cm=150)])
@@ -126,9 +133,11 @@ def test_enclosed_vehicle_must_also_fit():
     assert outcome == 'EXCLUDED'  # the enclosed van is too small, the big truck is open
 
 
-def test_real_fixture_prv_s_0001_excluded_for_enclosed_requests():
-    p = next(p for p in PROVIDERS if p.provider_id == 'PRV-S-0001')
-    s = ship(pickup_locality_id='egmore', destination_locality_id='t_nagar', required_capabilities=('ENCLOSED_TRANSPORT',))
+def test_open_vehicle_is_eligible_only_when_enclosure_is_optional():
+    p = provider(caps={'ENCLOSED_TRANSPORT': 'yes'}, vehicles=[
+        dict(enclosed='no', air_suspension='no', payload_kg=1000, cargo_len_cm=200, cargo_wid_cm=150, cargo_hgt_cm=150)
+    ])
+    s = ship(required_capabilities=('ENCLOSED_TRANSPORT',))
     outcome, checks = evaluate(p, s, CTX)
     assert outcome == 'EXCLUDED' and [c.reason for c in checks if c.reason] == ['ENCLOSED_VEHICLE_UNAVAILABLE']
     assert evaluate(p, replace(s, required_capabilities=()), CTX)[0] == 'ELIGIBLE'
@@ -139,6 +148,42 @@ def test_vehicle_fit_orientation_and_volume():
     assert vehicle_fit(v, ship(quantity=1, total_weight_kg=10, dimensions_cm=(60, 40, 50))) == 'yes'  # rotated
     assert vehicle_fit(v, ship(quantity=3, total_weight_kg=10, dimensions_cm=(60, 40, 50))) == 'no'   # volume
     assert vehicle_fit({**v, 'payload_kg': None}, ship(quantity=1, total_weight_kg=10, dimensions_cm=(10, 10, 10))) == 'unknown'
+
+
+def test_upright_only_cargo_cannot_fit_on_its_side():
+    vehicle = dict(payload_kg=550, cargo_len_cm=185, cargo_wid_cm=125, cargo_hgt_cm=135)
+    shipment = ship(quantity=1, total_weight_kg=18, dimensions_cm=(90, 12, 145),
+                    required_capabilities=('UPRIGHT_TRANSPORT',))
+    assert vehicle_fit(vehicle, shipment) == 'no'
+    assert vehicle_fit({**vehicle, 'cargo_hgt_cm': 145}, shipment) == 'yes'
+
+
+def test_intercity_route_must_match_direction_and_cargo():
+    shipment = ship()
+    ctx = replace(CTX, locality_city={'guindy': 'chennai', 'adyar': 'bengaluru'})
+    route = fact(route_id='R', origin_city_id='chennai', destination_city_id='bengaluru',
+                 cargo_code='SERVER', data_status='provider_supplied')
+    assert evaluate(replace(provider(), routes=(route,)), shipment, ctx)[0] == 'ELIGIBLE'
+    assert evaluate(replace(provider(), routes=({**route, 'data_status': 'source_listed'},)), shipment, ctx)[0] == 'ELIGIBLE'
+    for unsuitable in ({**route, 'origin_city_id': 'bengaluru', 'destination_city_id': 'chennai'},
+                       {**route, 'cargo_code': 'MONITOR'}, {**route, 'data_status': 'stale'}):
+        outcome, checks = evaluate(replace(provider(), routes=(unsuitable,)), shipment, ctx)
+        assert outcome == 'UNCONFIRMED'
+        assert 'INTERCITY_ROUTE_UNDOCUMENTED' in [check.reason for check in checks]
+    public = replace(provider(), data_status='source_listed', routes=({**route, 'cargo_code': None, 'data_status': 'source_listed'},))
+    result = rank([public], shipment, ctx)
+    assert not result['eligible']
+    match, = result['unconfirmed']
+    assert match['data_status'] == 'source_listed' and match['suggestion_rank'] == 1
+    assert 'INTERCITY_CARGO_UNDOCUMENTED' in match['reasons']
+
+
+def test_listed_service_areas_are_evidence_for_the_places_they_name():
+    area = fact(area_id='guindy', area_type='locality', data_status='source_listed')
+    p = replace(provider(), data_status='source_listed', areas=(area,))
+    outcome, checks = evaluate(p, ship(), CTX)
+    assert outcome == 'UNCONFIRMED'
+    assert any(c.reason == 'AREA_PARTIALLY_DOCUMENTED' and c.fact_refs for c in checks)
 
 
 # ---------- independent oracle: no ranked provider may violate a hard constraint ----------
@@ -162,7 +207,12 @@ def _oracle_ok(p, s):
         dims = [v['cargo_len_cm'], v['cargo_wid_cm'], v['cargo_hgt_cm']]
         if not fresh(v) or v['payload_kg'] is None or None in dims or v['payload_kg'] < s.total_weight_kg:
             continue
-        if any(a > b for a, b in zip(sorted(s.dimensions_cm), sorted(dims))):
+        length, width, height = s.dimensions_cm
+        if 'UPRIGHT_TRANSPORT' in s.required_capabilities:
+            orientations = [(length, width, height), (width, length, height)]
+        else:
+            orientations = itertools.permutations(s.dimensions_cm)
+        if not any(all(a <= b for a, b in zip(item, dims)) for item in orientations):
             continue
         if s.quantity * s.dimensions_cm[0] * s.dimensions_cm[1] * s.dimensions_cm[2] > dims[0] * dims[1] * dims[2]:
             continue
@@ -297,15 +347,11 @@ def test_metrics_known_values():
 
 def test_evaluation_queries_all_parse_and_sheet_hides_scores(tmp_path):
     from app.recommendation.evaluate import make_sheet, queries, run
-    assert len(queries(ROOT)) == 20
+    assert queries(ROOT) == []
     n = make_sheet(ROOT, tmp_path / 'sheet.csv')
     header = (tmp_path / 'sheet.csv').read_text().splitlines()[0]
-    assert n > 0 and 'score' not in header and 'rank' not in header
-    if (ROOT / 'evaluation' / 'relevance_judgments_v1.json').exists():
-        result = run(ROOT)
-        assert {'B0', 'B1', 'HYBRID'} <= set(result) and 'caveat' in result
-    else:
-        assert run(ROOT)['status'] == 'no human judgments yet'
+    assert n == 0 and 'score' not in header and 'rank' not in header
+    assert run(ROOT)['status'] == 'no human judgments yet'
 
 
 def test_labelled_sheet_import_validates_grades(tmp_path):
@@ -316,6 +362,8 @@ def test_labelled_sheet_import_validates_grades(tmp_path):
     rows = list(csv.DictReader(sheet.open()))
     for r in rows:
         r['grade_0_1_2'] = '1'
+    assert rows == []
+    rows = [{'row': 'test', 'query_id': 'q1', 'provider_id': 'p1', 'grade_0_1_2': '1'}]
     with sheet.open('w', newline='') as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
         w.writeheader(); w.writerows(rows)

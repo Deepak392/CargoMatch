@@ -1,0 +1,56 @@
+{
+	admin off
+	auto_https disable_redirects
+	skip_install_trust
+}
+
+(driver_routes) {
+	header {
+		Referrer-Policy no-referrer
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Permissions-Policy "geolocation=(self)"
+	}
+
+	@driver_api {
+		path /api/v1/driver/check-in /api/v1/driver/check-in/stop
+		method GET POST
+	}
+	@tracking_updates {
+		path /api/v1/driver/check-in/tracking/start /api/v1/driver/check-in/tracking/update /api/v1/driver/check-in/tracking/stop /api/v1/driver/check-in/offers/*
+		method POST
+	}
+	handle @tracking_updates {
+		reverse_proxy api:8000 {
+			header_up -Cookie
+		}
+	}
+	handle @driver_api {
+		reverse_proxy api:8000 {
+			header_up -Cookie
+		}
+	}
+
+	@driver_ui {
+		path /driver/check-in /_next/static/*
+		method GET HEAD
+	}
+	handle @driver_ui {
+		reverse_proxy frontend:3000 {
+			header_up -Cookie
+		}
+	}
+
+	handle {
+		respond 404
+	}
+}
+
+https://{$DRIVER_PILOT_HOST:localhost} {
+	tls internal
+	import driver_routes
+}
+
+http://:8080 {
+	import driver_routes
+}

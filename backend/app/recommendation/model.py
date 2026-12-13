@@ -54,6 +54,7 @@ class ProviderFacts:
     capabilities: tuple[dict, ...] = ()
     areas: tuple[dict, ...] = ()
     vehicles: tuple[dict, ...] = ()
+    routes: tuple[dict, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -64,6 +65,12 @@ class Context:
     # Graph corroboration per provider ({pid: {'capabilities': {code: [chunk_ids]}, 'cargo': {code: [...]}}}),
     # or None when the graph is unavailable -> the factor is dropped and the run is marked degraded.
     graph: dict | None = None
+    locality_city: dict = field(default_factory=dict)
+
+    def intercity_pair(self, shipment):
+        origin = self.locality_city.get(shipment.pickup_locality_id)
+        destination = self.locality_city.get(shipment.destination_locality_id)
+        return (origin, destination) if origin and destination and origin != destination else None
 
 
 @dataclass

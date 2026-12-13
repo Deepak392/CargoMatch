@@ -20,10 +20,24 @@ def _b0_count(p, s, ctx):
     return sum(check_capability(p, c, ctx).result == YES for c in codes)
 
 
+def _suggestion_key(p, entry, s, ctx, strategy):
+    checks = {check['check']: check for check in entry['checks']}
+    cargo = checks['cargo']['result'] == YES
+    route = checks.get('intercity_route') or checks['service_area']
+    coverage = route['result'] == YES
+    advertised = not coverage and bool(route['fact_refs'])
+    capabilities = _b0_count(p, s, ctx)
+    if not (cargo or coverage or advertised or capabilities):
+        return None
+    graph = FACTORS['graph_corroboration'](p, s, ctx)[0] if strategy == 'HYBRID' else None
+    return (-int(cargo) - int(coverage), -int(cargo), -int(advertised), -capabilities,
+            len(entry['reasons']), -(graph or 0), p.provider_id)
+
+
 def rank(providers: list[ProviderFacts], s: Shipment, ctx: Context, strategy: str = 'HYBRID') -> dict:
     if strategy not in config.STRATEGIES:
         raise ValueError(f'unknown strategy {strategy}')
-    eligible, unconfirmed, excluded = [], [], []
+    eligible, unconfirmed, excluded, suggestions = [], [], [], []
     for p in sorted(providers, key=lambda p: p.provider_id):  # input order never matters
         outcome, checks = evaluate(p, s, ctx)
         reasons = sorted(c.reason for c in checks if c.reason and c.result != YES)
@@ -34,7 +48,17 @@ def rank(providers: list[ProviderFacts], s: Shipment, ctx: Context, strategy: st
             eligible.append((p, entry))
         else:
             entry['reasons'] = reasons
-            (unconfirmed if outcome == 'UNCONFIRMED' else excluded).append(entry)
+            if outcome == 'UNCONFIRMED':
+                key = _suggestion_key(p, entry, s, ctx, strategy)
+                if key is None:
+                    unconfirmed.append(entry)
+                else:
+                    suggestions.append((key, entry))
+            else:
+                excluded.append(entry)
+
+    suggested = [{**entry, 'suggestion_rank': i} for i, (_, entry) in enumerate(sorted(suggestions), 1)]
+    unconfirmed = suggested + unconfirmed
 
     use = [k for k in config.WEIGHTS if not (strategy == 'B1' and k == 'graph_corroboration')]
     degraded, ranked = set(), []
@@ -85,11 +109,11 @@ def rank(providers: list[ProviderFacts], s: Shipment, ctx: Context, strategy: st
         'counts': {'eligible': len(results), 'unconfirmed': len(unconfirmed), 'excluded': len(excluded),
                    'by_reason': dict(sorted(by_reason.items()))},
         'eligible': results,
-        'unconfirmed': unconfirmed,   # unranked, sorted by provider_id
+        'unconfirmed': unconfirmed,
         'excluded': excluded,
         'empty_state': None if results else _empty_message(unconfirmed, excluded, by_reason),
         'notes': ['Scores are relative within this search, not absolute quality ratings.',
-                  'Unconfirmed providers lack evidence for at least one requirement; verify directly.'],
+                  'Potential matches have relevant evidence and at least one requirement that needs confirmation.'],
     }
 
 

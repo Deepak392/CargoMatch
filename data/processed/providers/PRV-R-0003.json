@@ -1,0 +1,184 @@
+{
+  "provider_id": "PRV-R-0003",
+  "name": "Galaxy Couriers",
+  "description": "Instrument packing and courier service; Fine-art packing and fragile courier service",
+  "record_status": "active",
+  "data_status": "source_listed",
+  "source_ids": [
+    "SRC-R-03",
+    "SRC-R-04"
+  ],
+  "contact": {
+    "website": "https://galaxycouriers.com/"
+  },
+  "service_areas": [],
+  "cargo_support": [
+    {
+      "code": "PORTABLE_INSTRUMENT",
+      "supported": "yes",
+      "evidence_note": "Instrument packing and courier service",
+      "source_id": "SRC-R-03",
+      "observed_at": "2026-12-12"
+    },
+    {
+      "code": "FRAMED_ARTWORK",
+      "supported": "yes",
+      "evidence_note": "Fine-art packing and fragile courier service",
+      "source_id": "SRC-R-04",
+      "observed_at": "2026-12-12"
+    }
+  ],
+  "capabilities": [
+    {
+      "code": "CRATING",
+      "available": "yes",
+      "source_id": "SRC-R-03",
+      "observed_at": "2026-12-12"
+    },
+    {
+      "code": "PROTECTIVE_PACKING",
+      "available": "yes",
+      "source_id": "SRC-R-03",
+      "observed_at": "2026-12-12"
+    },
+    {
+      "code": "CONDITION_PHOTOS",
+      "available": "yes",
+      "source_id": "SRC-R-03",
+      "observed_at": "2026-12-12"
+    },
+    {
+      "code": "PROTECTIVE_PACKING",
+      "available": "yes",
+      "source_id": "SRC-R-04",
+      "observed_at": "2026-12-12"
+    }
+  ],
+  "vehicles": [],
+  "documents": [
+    {
+      "document_id": "DOC-R-0003-01",
+      "title": "Musical Instrument Courier in Chennai",
+      "document_type": "service_description",
+      "text": "Instrument packing and courier service. Chennai doorstep pickup and onward domestic and international shipping are advertised.\n\nExamples include guitar, veena, mridangam, violin, and cello.\n\nCustom wood crates can be provided where needed.\n\nReinforced cartons and cushioning are advertised.\n\nProvider describes photographing the instrument before packing.\n\nDetails to confirm: Confirm local delivery, whether the instrument needs a new case or crate, and the carrier for the route.",
+      "chunk_tags": [
+        {
+          "passage": 0,
+          "capabilities": [],
+          "cargo": [
+            "PORTABLE_INSTRUMENT"
+          ]
+        },
+        {
+          "passage": 1,
+          "capabilities": [],
+          "cargo": [
+            "PORTABLE_INSTRUMENT"
+          ]
+        },
+        {
+          "passage": 2,
+          "capabilities": [
+            "CRATING"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 3,
+          "capabilities": [
+            "PROTECTIVE_PACKING"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 4,
+          "capabilities": [
+            "CONDITION_PHOTOS"
+          ],
+          "cargo": []
+        }
+      ],
+      "source_id": "SRC-R-03",
+      "observed_at": "2026-12-12"
+    },
+    {
+      "document_id": "DOC-R-0003-02",
+      "title": "Fine Art Courier Service",
+      "document_type": "service_description",
+      "text": "Fine-art packing and fragile courier service. Chennai collection and onward domestic or international dispatch are described.\n\nPaintings, framed photographs, and sculptures are discussed as cargo.\n\nPacking at collection is described.\n\nThe page describes access to custom crates through the international packing team.\n\nDetails to confirm: Confirm local delivery and whether custom crating applies to the domestic shipment.",
+      "chunk_tags": [
+        {
+          "passage": 0,
+          "capabilities": [],
+          "cargo": [
+            "FRAMED_ARTWORK"
+          ]
+        },
+        {
+          "passage": 1,
+          "capabilities": [],
+          "cargo": [
+            "FRAMED_ARTWORK"
+          ]
+        },
+        {
+          "passage": 2,
+          "capabilities": [
+            "PROTECTIVE_PACKING"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 3,
+          "capabilities": [],
+          "cargo": []
+        }
+      ],
+      "source_id": "SRC-R-04",
+      "observed_at": "2026-12-12"
+    }
+  ],
+  "last_updated_at": "2026-12-12T00:00:00Z",
+  "routes": [
+    {
+      "origin_city_id": "chennai",
+      "destination_city_id": "hyderabad",
+      "source_id": "SRC-R-03",
+      "observed_at": "2026-12-12",
+      "scope": "Portable instrument packing and intercity courier. Confirm the packed dimensions and exact delivery address.",
+      "cargo_code": "PORTABLE_INSTRUMENT"
+    },
+    {
+      "origin_city_id": "chennai",
+      "destination_city_id": "bengaluru",
+      "source_id": "SRC-R-03",
+      "observed_at": "2026-12-12",
+      "scope": "Portable instrument packing and intercity courier. Confirm the packed dimensions and exact delivery address.",
+      "cargo_code": "PORTABLE_INSTRUMENT"
+    },
+    {
+      "origin_city_id": "chennai",
+      "destination_city_id": "pune",
+      "source_id": "SRC-R-03",
+      "observed_at": "2026-12-12",
+      "scope": "Portable instrument packing and intercity courier. Confirm the packed dimensions and exact delivery address.",
+      "cargo_code": "PORTABLE_INSTRUMENT"
+    },
+    {
+      "origin_city_id": "chennai",
+      "destination_city_id": "mumbai",
+      "source_id": "SRC-R-03",
+      "observed_at": "2026-12-12",
+      "scope": "Portable instrument packing and intercity courier. Confirm the packed dimensions and exact delivery address.",
+      "cargo_code": "PORTABLE_INSTRUMENT"
+    },
+    {
+      "origin_city_id": "chennai",
+      "destination_city_id": "new_delhi",
+      "source_id": "SRC-R-03",
+      "observed_at": "2026-12-12",
+      "scope": "Portable instrument packing and intercity courier. Confirm the packed dimensions and exact delivery address.",
+      "cargo_code": "PORTABLE_INSTRUMENT"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 """PostgreSQL -> Neo4j projection (FR-KG-01..03). PostgreSQL stays canonical; the graph is rebuilt, not edited.
 
-One write transaction: delete provider-owned nodes (Provider, Vehicle, ServiceDocument, Chunk), MERGE reference
+One write transaction: replace provider nodes, vehicles, documents, chunks, and evidence sources, MERGE reference
 nodes, then recreate providers and relationships. Re-running gives the same graph (idempotent).
 Every fact relationship carries source_id, data_status and observed_at.
 """
@@ -11,7 +11,7 @@ from sqlalchemy import select
 from app.db import data_models as m
 from app.db.retrieval_models import document_chunk as dc
 
-OWNED = ('Provider', 'Vehicle', 'ServiceDocument', 'Chunk')
+OWNED = ('Provider', 'Vehicle', 'ServiceDocument', 'Chunk', 'EvidenceSource')
 
 
 def _iso(v):

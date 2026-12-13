@@ -28,22 +28,29 @@ def provider_from_record(r: dict) -> ProviderFacts:
                          'enclosed': v['enclosed'], 'air_suspension': v['air_suspension'], 'payload_kg': v.get('payload_kg'),
                          'cargo_len_cm': dims[0], 'cargo_wid_cm': dims[1], 'cargo_hgt_cm': dims[2],
                          'source_id': v['source_id'], 'data_status': status, 'observed_at': _d(v['observed_at'])})
+    routes = tuple({**route, 'route_id': route.get('route_id', f'{pid}:route:{i}'), 'cargo_code': route.get('cargo_code'),
+                    'data_status': route.get('data_status', status), 'observed_at': _d(route['observed_at'])}
+                   for i, route in enumerate(r.get('routes', []), 1))
     return ProviderFacts(pid, r['name'], r['record_status'], status, r.get('base_locality'), cargo, caps, areas,
-                         tuple(vehicles))
+                         tuple(vehicles), routes)
 
 
-def load(root: Path, mode: str = 'synthetic'):
+def load(root: Path, mode: str = 'real'):
     """Returns (providers, locality_zone, reference)."""
     ref = json.loads((root / 'reference/taxonomy.json').read_text(encoding='utf-8'))
-    folder = root / ('synthetic' if mode == 'synthetic' else 'processed') / 'providers'
+    if mode != 'real':
+        raise ValueError('Only real provider records are available.')
+    folder = root / 'processed' / 'providers'
     providers = [provider_from_record(json.loads(p.read_text(encoding='utf-8'))) for p in sorted(folder.glob('*.json'))]
     return providers, {loc['locality_id']: loc['zone_id'] for loc in ref['locality']}, ref
 
 
-def chunks(root: Path, mode: str = 'synthetic') -> list[dict]:
+def chunks(root: Path, mode: str = 'real') -> list[dict]:
     """Passages exactly as the indexer would create them (no embeddings)."""
     from app.retrieval.chunking import chunk_document
-    folder = root / ('synthetic' if mode == 'synthetic' else 'processed') / 'providers'
+    if mode != 'real':
+        raise ValueError('Only real provider records are available.')
+    folder = root / 'processed' / 'providers'
     out = []
     for p in sorted(folder.glob('*.json')):
         r = json.loads(p.read_text(encoding='utf-8'))
@@ -52,6 +59,6 @@ def chunks(root: Path, mode: str = 'synthetic') -> list[dict]:
     return out
 
 
-def graph_equivalent(root: Path, mode: str = 'synthetic') -> dict:
+def graph_equivalent(root: Path, mode: str = 'real') -> dict:
     from app.graph.signals import corroboration_from_chunks
     return corroboration_from_chunks(chunks(root, mode))

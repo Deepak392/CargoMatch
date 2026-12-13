@@ -1,0 +1,40 @@
+{
+  "provider_id": "PRV-R-0004",
+  "name": "Ankit Packers and Movers",
+  "description": "Specialised piano removals",
+  "record_status": "active",
+  "data_status": "source_listed",
+  "source_ids": [
+    "SRC-R-05"
+  ],
+  "contact": {
+    "website": "https://ankit-packersandmovers.ueniweb.com/about-us/best-mover-in-chennai-6326353"
+  },
+  "service_areas": [],
+  "cargo_support": [],
+  "capabilities": [],
+  "vehicles": [],
+  "documents": [
+    {
+      "document_id": "DOC-R-0004-01",
+      "title": "Best Mover in Chennai",
+      "document_type": "service_description",
+      "text": "Specialised piano removals. A Chennai mover advertises piano removals on its company page.\n\nThe page offers specialised piano removals.\n\nDetails to confirm: Confirm piano type, stair and lift access, dismantling, packing, handling equipment, and crew.",
+      "chunk_tags": [
+        {
+          "passage": 0,
+          "capabilities": [],
+          "cargo": []
+        },
+        {
+          "passage": 1,
+          "capabilities": [],
+          "cargo": []
+        }
+      ],
+      "source_id": "SRC-R-05",
+      "observed_at": "2026-12-12"
+    }
+  ],
+  "last_updated_at": "2026-12-12T00:00:00Z"
+}

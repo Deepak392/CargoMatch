@@ -1,6 +1,6 @@
 """Soft ranking factors for ELIGIBLE providers, each in [0, 1] or None when unavailable."""
 from app.recommendation import config
-from app.recommendation.eligibility import area_covers, is_fresh, vehicle_fit
+from app.recommendation.eligibility import area_covers, check_intercity_route, is_fresh, vehicle_fit
 from app.recommendation.model import NO, UNKNOWN, YES, Context, ProviderFacts, Shipment
 
 
@@ -42,6 +42,10 @@ def vehicle_suitability(p: ProviderFacts, s: Shipment, ctx: Context):
 def geographic_fit(p: ProviderFacts, s: Shipment, ctx: Context):
     """Coverage specificity of pickup and delivery; plus whether the provider's base is in the pickup zone.
     No distances: locality coordinates are not sourced yet, so no proximity is computed."""
+    pair = ctx.intercity_pair(s)
+    if pair:
+        route = check_intercity_route(p, s.cargo_category, pair, ctx)
+        return float(route.result == YES), {'route_refs': route.fact_refs}
     levels = [area_covers(p, loc, ctx)[1] for loc in (s.pickup_locality_id, s.destination_locality_id)]
     coverage = sum(config.LOCALITY_COVERAGE if lvl == 'locality' else config.ZONE_COVERAGE if lvl == 'zone' else 0.0
                    for lvl in levels) / 2

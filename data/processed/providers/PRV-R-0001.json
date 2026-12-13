@@ -1,0 +1,362 @@
+{
+  "provider_id": "PRV-R-0001",
+  "name": "MoveNXT",
+  "description": "Fine art moving, packing, and crating",
+  "record_status": "active",
+  "data_status": "source_listed",
+  "source_ids": [
+    "SRC-R-01",
+    "SRC-R-21",
+    "SRC-R-22",
+    "SRC-R-23",
+    "SRC-R-24",
+    "SRC-R-25"
+  ],
+  "contact": {
+    "website": "https://www.movenxt.in/"
+  },
+  "service_areas": [
+    {
+      "type": "locality",
+      "id": "nungambakkam",
+      "source_id": "SRC-R-01",
+      "observed_at": "2026-12-12"
+    },
+    {
+      "type": "locality",
+      "id": "adyar",
+      "source_id": "SRC-R-01",
+      "observed_at": "2026-12-12"
+    }
+  ],
+  "cargo_support": [
+    {
+      "code": "FRAMED_ARTWORK",
+      "supported": "yes",
+      "evidence_note": "Fine art moving, packing, and crating",
+      "source_id": "SRC-R-01",
+      "observed_at": "2026-12-12"
+    }
+  ],
+  "capabilities": [
+    {
+      "code": "CRATING",
+      "available": "yes",
+      "source_id": "SRC-R-01",
+      "observed_at": "2026-12-12"
+    },
+    {
+      "code": "PROTECTIVE_PACKING",
+      "available": "yes",
+      "source_id": "SRC-R-01",
+      "observed_at": "2026-12-12"
+    },
+    {
+      "code": "CONDITION_PHOTOS",
+      "available": "yes",
+      "source_id": "SRC-R-01",
+      "observed_at": "2026-12-12"
+    }
+  ],
+  "vehicles": [],
+  "documents": [
+    {
+      "document_id": "DOC-R-0001-01",
+      "title": "Fine art relocation in Chennai",
+      "document_type": "service_description",
+      "text": "Fine art moving, packing, and crating. Pickup and delivery are advertised for Nungambakkam, Alwarpet, Adyar, and OMR. The page also lists intercity routes.\n\nPaintings and sculptures are listed as supported cargo.\n\nCustom timber crates designed after an item survey.\n\nAcid-free wrapping is listed.\n\nFoam lining and corner guards are listed.\n\nPhotographed condition report before sealing the crate and condition check at delivery.\n\nAir-ride vehicles are advertised in the Chennai intercity corridor section.\n\nDetails to confirm: Confirm both addresses, crate design, upright-only handling if needed, and vehicle assigned to the job.",
+      "chunk_tags": [
+        {
+          "passage": 0,
+          "capabilities": [],
+          "cargo": [
+            "FRAMED_ARTWORK"
+          ]
+        },
+        {
+          "passage": 1,
+          "capabilities": [],
+          "cargo": [
+            "FRAMED_ARTWORK"
+          ]
+        },
+        {
+          "passage": 2,
+          "capabilities": [
+            "CRATING"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 3,
+          "capabilities": [],
+          "cargo": []
+        },
+        {
+          "passage": 4,
+          "capabilities": [
+            "PROTECTIVE_PACKING"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 5,
+          "capabilities": [
+            "CONDITION_PHOTOS"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 6,
+          "capabilities": [],
+          "cargo": []
+        }
+      ],
+      "source_id": "SRC-R-01",
+      "observed_at": "2026-12-12"
+    }
+  ],
+  "last_updated_at": "2026-12-12T00:00:00Z",
+  "routes": [
+    {
+      "origin_city_id": "chennai",
+      "destination_city_id": "hyderabad",
+      "source_id": "SRC-R-01",
+      "observed_at": "2026-12-12",
+      "scope": "Fine art packing, crating and intercity transport. Confirm the artwork and addresses after a survey.",
+      "cargo_code": "FRAMED_ARTWORK"
+    },
+    {
+      "origin_city_id": "chennai",
+      "destination_city_id": "bengaluru",
+      "source_id": "SRC-R-01",
+      "observed_at": "2026-12-12",
+      "scope": "Fine art packing, crating and intercity transport. Confirm the artwork and addresses after a survey.",
+      "cargo_code": "FRAMED_ARTWORK"
+    },
+    {
+      "origin_city_id": "chennai",
+      "destination_city_id": "pune",
+      "source_id": "SRC-R-01",
+      "observed_at": "2026-12-12",
+      "scope": "Fine art packing, crating and intercity transport. Confirm the artwork and addresses after a survey.",
+      "cargo_code": "FRAMED_ARTWORK"
+    },
+    {
+      "origin_city_id": "chennai",
+      "destination_city_id": "mumbai",
+      "source_id": "SRC-R-01",
+      "observed_at": "2026-12-12",
+      "scope": "Fine art packing, crating and intercity transport. Confirm the artwork and addresses after a survey.",
+      "cargo_code": "FRAMED_ARTWORK"
+    },
+    {
+      "origin_city_id": "chennai",
+      "destination_city_id": "new_delhi",
+      "source_id": "SRC-R-01",
+      "observed_at": "2026-12-12",
+      "scope": "Fine art packing, crating and intercity transport. Confirm the artwork and addresses after a survey.",
+      "cargo_code": "FRAMED_ARTWORK"
+    },
+    {
+      "origin_city_id": "hyderabad",
+      "destination_city_id": "chennai",
+      "source_id": "SRC-R-21",
+      "observed_at": "2026-12-12",
+      "scope": "Fine art packing, crating and intercity transport. Confirm the artwork and addresses after a survey.",
+      "cargo_code": "FRAMED_ARTWORK"
+    },
+    {
+      "origin_city_id": "hyderabad",
+      "destination_city_id": "bengaluru",
+      "source_id": "SRC-R-21",
+      "observed_at": "2026-12-12",
+      "scope": "Fine art packing, crating and intercity transport. Confirm the artwork and addresses after a survey.",
+      "cargo_code": "FRAMED_ARTWORK"
+    },
+    {
+      "origin_city_id": "hyderabad",
+      "destination_city_id": "pune",
+      "source_id": "SRC-R-21",
+      "observed_at": "2026-12-12",
+      "scope": "Fine art packing, crating and intercity transport. Confirm the artwork and addresses after a survey.",
+      "cargo_code": "FRAMED_ARTWORK"
+    },
+    {
+      "origin_city_id": "hyderabad",
+      "destination_city_id": "mumbai",
+      "source_id": "SRC-R-21",
+      "observed_at": "2026-12-12",
+      "scope": "Fine art packing, crating and intercity transport. Confirm the artwork and addresses after a survey.",
+      "cargo_code": "FRAMED_ARTWORK"
+    },
+    {
+      "origin_city_id": "hyderabad",
+      "destination_city_id": "new_delhi",
+      "source_id": "SRC-R-21",
+      "observed_at": "2026-12-12",
+      "scope": "Fine art packing, crating and intercity transport. Confirm the artwork and addresses after a survey.",
+      "cargo_code": "FRAMED_ARTWORK"
+    },
+    {
+      "origin_city_id": "bengaluru",
+      "destination_city_id": "chennai",
+      "source_id": "SRC-R-22",
+      "observed_at": "2026-12-12",
+      "scope": "Fine art packing, crating and intercity transport. Confirm the artwork and addresses after a survey.",
+      "cargo_code": "FRAMED_ARTWORK"
+    },
+    {
+      "origin_city_id": "bengaluru",
+      "destination_city_id": "hyderabad",
+      "source_id": "SRC-R-22",
+      "observed_at": "2026-12-12",
+      "scope": "Fine art packing, crating and intercity transport. Confirm the artwork and addresses after a survey.",
+      "cargo_code": "FRAMED_ARTWORK"
+    },
+    {
+      "origin_city_id": "bengaluru",
+      "destination_city_id": "pune",
+      "source_id": "SRC-R-22",
+      "observed_at": "2026-12-12",
+      "scope": "Fine art packing, crating and intercity transport. Confirm the artwork and addresses after a survey.",
+      "cargo_code": "FRAMED_ARTWORK"
+    },
+    {
+      "origin_city_id": "bengaluru",
+      "destination_city_id": "mumbai",
+      "source_id": "SRC-R-22",
+      "observed_at": "2026-12-12",
+      "scope": "Fine art packing, crating and intercity transport. Confirm the artwork and addresses after a survey.",
+      "cargo_code": "FRAMED_ARTWORK"
+    },
+    {
+      "origin_city_id": "bengaluru",
+      "destination_city_id": "new_delhi",
+      "source_id": "SRC-R-22",
+      "observed_at": "2026-12-12",
+      "scope": "Fine art packing, crating and intercity transport. Confirm the artwork and addresses after a survey.",
+      "cargo_code": "FRAMED_ARTWORK"
+    },
+    {
+      "origin_city_id": "pune",
+      "destination_city_id": "chennai",
+      "source_id": "SRC-R-23",
+      "observed_at": "2026-12-12",
+      "scope": "Fine art packing, crating and intercity transport. Confirm the artwork and addresses after a survey.",
+      "cargo_code": "FRAMED_ARTWORK"
+    },
+    {
+      "origin_city_id": "pune",
+      "destination_city_id": "hyderabad",
+      "source_id": "SRC-R-23",
+      "observed_at": "2026-12-12",
+      "scope": "Fine art packing, crating and intercity transport. Confirm the artwork and addresses after a survey.",
+      "cargo_code": "FRAMED_ARTWORK"
+    },
+    {
+      "origin_city_id": "pune",
+      "destination_city_id": "bengaluru",
+      "source_id": "SRC-R-23",
+      "observed_at": "2026-12-12",
+      "scope": "Fine art packing, crating and intercity transport. Confirm the artwork and addresses after a survey.",
+      "cargo_code": "FRAMED_ARTWORK"
+    },
+    {
+      "origin_city_id": "pune",
+      "destination_city_id": "mumbai",
+      "source_id": "SRC-R-23",
+      "observed_at": "2026-12-12",
+      "scope": "Fine art packing, crating and intercity transport. Confirm the artwork and addresses after a survey.",
+      "cargo_code": "FRAMED_ARTWORK"
+    },
+    {
+      "origin_city_id": "pune",
+      "destination_city_id": "new_delhi",
+      "source_id": "SRC-R-23",
+      "observed_at": "2026-12-12",
+      "scope": "Fine art packing, crating and intercity transport. Confirm the artwork and addresses after a survey.",
+      "cargo_code": "FRAMED_ARTWORK"
+    },
+    {
+      "origin_city_id": "mumbai",
+      "destination_city_id": "chennai",
+      "source_id": "SRC-R-24",
+      "observed_at": "2026-12-12",
+      "scope": "Fine art packing, crating and intercity transport. Confirm the artwork and addresses after a survey.",
+      "cargo_code": "FRAMED_ARTWORK"
+    },
+    {
+      "origin_city_id": "mumbai",
+      "destination_city_id": "hyderabad",
+      "source_id": "SRC-R-24",
+      "observed_at": "2026-12-12",
+      "scope": "Fine art packing, crating and intercity transport. Confirm the artwork and addresses after a survey.",
+      "cargo_code": "FRAMED_ARTWORK"
+    },
+    {
+      "origin_city_id": "mumbai",
+      "destination_city_id": "bengaluru",
+      "source_id": "SRC-R-24",
+      "observed_at": "2026-12-12",
+      "scope": "Fine art packing, crating and intercity transport. Confirm the artwork and addresses after a survey.",
+      "cargo_code": "FRAMED_ARTWORK"
+    },
+    {
+      "origin_city_id": "mumbai",
+      "destination_city_id": "pune",
+      "source_id": "SRC-R-24",
+      "observed_at": "2026-12-12",
+      "scope": "Fine art packing, crating and intercity transport. Confirm the artwork and addresses after a survey.",
+      "cargo_code": "FRAMED_ARTWORK"
+    },
+    {
+      "origin_city_id": "mumbai",
+      "destination_city_id": "new_delhi",
+      "source_id": "SRC-R-24",
+      "observed_at": "2026-12-12",
+      "scope": "Fine art packing, crating and intercity transport. Confirm the artwork and addresses after a survey.",
+      "cargo_code": "FRAMED_ARTWORK"
+    },
+    {
+      "origin_city_id": "new_delhi",
+      "destination_city_id": "chennai",
+      "source_id": "SRC-R-25",
+      "observed_at": "2026-12-12",
+      "scope": "Fine art packing, crating and intercity transport. Confirm the artwork and addresses after a survey.",
+      "cargo_code": "FRAMED_ARTWORK"
+    },
+    {
+      "origin_city_id": "new_delhi",
+      "destination_city_id": "hyderabad",
+      "source_id": "SRC-R-25",
+      "observed_at": "2026-12-12",
+      "scope": "Fine art packing, crating and intercity transport. Confirm the artwork and addresses after a survey.",
+      "cargo_code": "FRAMED_ARTWORK"
+    },
+    {
+      "origin_city_id": "new_delhi",
+      "destination_city_id": "bengaluru",
+      "source_id": "SRC-R-25",
+      "observed_at": "2026-12-12",
+      "scope": "Fine art packing, crating and intercity transport. Confirm the artwork and addresses after a survey.",
+      "cargo_code": "FRAMED_ARTWORK"
+    },
+    {
+      "origin_city_id": "new_delhi",
+      "destination_city_id": "pune",
+      "source_id": "SRC-R-25",
+      "observed_at": "2026-12-12",
+      "scope": "Fine art packing, crating and intercity transport. Confirm the artwork and addresses after a survey.",
+      "cargo_code": "FRAMED_ARTWORK"
+    },
+    {
+      "origin_city_id": "new_delhi",
+      "destination_city_id": "mumbai",
+      "source_id": "SRC-R-25",
+      "observed_at": "2026-12-12",
+      "scope": "Fine art packing, crating and intercity transport. Confirm the artwork and addresses after a survey.",
+      "cargo_code": "FRAMED_ARTWORK"
+    }
+  ]
+}

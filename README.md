@@ -1,45 +1,106 @@
-# CargoMatch — Phase 1
-Academic prototype for evidence-grounded specialised logistics in Chennai. No real bookings or provider recommendations are enabled yet.
+# CargoMatch
 
-## Windows / VS Code
-Install Git, VS Code, Docker Desktop with WSL 2. Start Docker Desktop in Linux container mode. Open this folder in VS Code. Node 22 and Python 3.12 are inside containers; host installations are optional.
+CargoMatch helps people and businesses in India find specialist packing and transport providers for fragile, high-value, and hard-to-handle shipments. Describe what you need to move, compare providers against the shipment requirements, and open the evidence behind each match before requesting contact.
 
-In PowerShell at repository root:
+**Sai University Capstone Project** · Built in Chennai, India by **Deepak Kumar Patro**, founder and CTO.
+
+## What you can do
+
+| Workflow | What CargoMatch provides |
+| --- | --- |
+| Find and compare providers | Review a shipment description, confirm the structured details, and compare ranked matches, potential matches, and exclusions. |
+| Browse route coverage | Explore direction-specific services advertised by providers across Chennai, Bengaluru, Hyderabad, Mumbai, Pune, and New Delhi. |
+| Inspect the evidence | Open cited service pages and review provider facts, handling capabilities, and details that still need confirmation. |
+| Request provider contact | Submit a contact request, track it by reference, and use Google sign-in to see recent searches and requests in one place. |
+| Coordinate a pilot shipment | Review requests, record provider replies, check in drivers, compare dispatch assignments, and share the accepted trip's position and estimated drive time. |
+
+The [public-source catalogue](data/processed/providers) records real businesses and their source references. The directory labels advertised information as **Website-listed**. Eligibility checks consider cargo, route, handling, and vehicle fit, so an advertised service can appear in the directory even when key shipment details remain unconfirmed. Contact requests start a provider conversation. The dispatch desk is configured separately for a controlled pilot.
+
+## Run locally
+
+You need [Git](https://git-scm.com/) and [Docker Desktop](https://www.docker.com/products/docker-desktop/) or Docker Engine with the Compose plugin. Use Linux containers on Windows. The containers provide Node.js and Python.
+
 ```powershell
+git clone https://github.com/Deepak392/CargoMatch.git
+cd CargoMatch
 Copy-Item .env.example .env
-# Edit .env: replace local passwords/token before sharing the machine.
-docker compose config --quiet
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/dev.ps1 up
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/dev.ps1 smoke
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/dev.ps1 test
 ```
-Open http://localhost:3000, http://localhost:8000/docs, http://localhost:8000/health, and http://localhost:7474 (neo4j / password in .env). Gemini key not needed. Ports bind to loopback; this is not a production deployment. Do not expose Redis or development credentials to a network.
 
-After editing source, rebuild with `docker compose up --build -d --wait`. VS Code Tasks offers equivalent commands. `docker compose logs --tail=100 api worker frontend` diagnoses failures. `docker compose down` preserves data. Never use `down -v` unless intentionally deleting all local database volumes. Changing database passwords after first startup requires changing credentials inside the databases or resetting disposable volumes.
+On macOS or Linux, use `cp .env.example .env` for the last command. Set your local database passwords and admin token in `.env` before starting. Keep `.env` outside version control.
 
-## Git
-If already using Phase 0, copy these files into your existing repository without replacing .git or your .env. Review `git status`, then commit. Never commit .env or private provider data.
+```sh
+docker compose config --quiet
+docker compose up --build -d --wait --wait-timeout 600
+docker compose exec -T api python -m app.ingestion.load seed
+docker compose exec -T api python -m app.retrieval.index all
+```
 
-## Phase boundary
-Initial migration creates provenance and taxonomy tables plus pgvector. Remaining provider and geography schema, data ingestion and seed records are Phase 2. UI is a status-enabled shell, not the final reference design. No fake recommendation endpoints. Worker health uses control ping; smoke performs a real queued task. See docs/PHASE_1_VERIFICATION.md for evidence and outstanding gates.
+Compose applies the database migrations at startup. The seed command loads the provider catalogue and geography. The indexing command builds the searchable evidence and synchronizes the graph. The first indexing run can take longer if the embedding model needs to download.
 
-## Phase 2 — Data Foundation
-See [Windows upgrade](docs/WINDOWS_PHASE_2.md), [verification](docs/PHASE_2_VERIFICATION.md), and [data dictionary](docs/DATA_DICTIONARY.md). Run `python scripts/generate_data.py` to reproduce fictional fixtures. Reference coordinates are intentionally null; no real providers are bundled. The frontend remains the Phase 1 shell. Do not use this prototype for commercial decisions.
+| Local service | Address |
+| --- | --- |
+| CargoMatch | [localhost:3000](http://localhost:3000/) |
+| Provider directory | [localhost:3000/providers](http://localhost:3000/providers) |
+| Customer dashboard | [localhost:3000/dashboard](http://localhost:3000/dashboard) |
+| Tracking demo | [localhost:3000/requests/tracking-demo](http://localhost:3000/requests/tracking-demo) |
+| API documentation | [localhost:8000/docs](http://localhost:8000/docs) |
+| Admin sign-in | [localhost:3000/admin/login](http://localhost:3000/admin/login) |
 
-## Phase 3
-See [Windows upgrade](docs/WINDOWS_PHASE_3.md) and [verification and limitations](docs/PHASE_3_VERIFICATION.md). Shipment preview and creation are available in Swagger UI. Existing Phase 2 data must be seeded. Phase 3 is a local prototype, not a production service.
+For a quick walkthrough, open the directory, filter by a route, and open a provider profile to see its sources. Then try **New search** to enter an example shipment and review the eligibility checks. The tracking demo replays a sample Chennai trip and sends no driver location updates.
 
-## Phase 3.1
-Parser fixes (PRD example, number words, routes, no silently dropped handling needs) and structured create errors. No migration. See [Windows upgrade](docs/WINDOWS_PHASE_3_1.md) and the Phase 3.1 section of [verification](docs/PHASE_3_VERIFICATION.md).
+## Optional integrations
 
-## Phase 4
-Deterministic recommendation engine: hard eligibility with reasons, weighted ranking (B0/B1/HYBRID), persisted runs (migration 0004). Try `POST /api/v1/providers/recommendations` in Swagger with a saved `shipment_id` and `"mode": "synthetic"`. See [Windows upgrade](docs/WINDOWS_PHASE_4.md) and [verification](docs/PHASE_4_VERIFICATION.md). No ranking-quality metrics are claimed until human relevance judgments exist.
+| Feature | Configuration |
+| --- | --- |
+| Google sign-in | Create a Google OAuth **Web application** client. Register `http://localhost:8000/api/v1/auth/google/callback` as an authorized redirect URI and set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in `.env`. Recreate the API with `docker compose up -d --wait api`. If the consent screen is in Testing, add your account as a test user. |
+| Evidence explanations | Set `GEMINI_API_KEY` for Gemini-assisted explanations. A deterministic evidence summary is available when the model is unavailable. |
+| Google Maps | Set `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` and rebuild the frontend. Set `NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID` for a custom map ID. Tracking can fall back to OpenStreetMap. |
+| Dispatch and browser notifications | Follow the [pilot setup](docs/PILOT_SETUP.md) for OSRM routing, private driver check-in, the iPhone app, and Web Push configuration. |
 
-## Phase 5
-Knowledge graph (Neo4j projection with parity check), pgvector passage retrieval with all-MiniLM-L6-v2, graph-corroboration ranking signal, and `POST /api/v1/evidence/retrieve`. Includes synthetic dataset v2 (90 providers) and the first ranking evaluation (developer-applied rubric labels; see caveats). Upgrade from Phase 3: [docs/WINDOWS_PHASE_5.md](docs/WINDOWS_PHASE_5.md). Verification: [docs/PHASE_5_VERIFICATION.md](docs/PHASE_5_VERIFICATION.md). `scripts/dev.ps1 reindex` rebuilds chunks, embeddings and the graph.
+For a deployed OAuth setup, configure the HTTPS frontend origin, public API URL, and exact registered callback using `FRONTEND_ORIGIN`, `NEXT_PUBLIC_API_URL`, and `GOOGLE_REDIRECT_URI`. Keep the OAuth secret in the API environment.
 
-## Phase 6
-GraphRAG explanations: `POST /api/v1/graphrag/explain` (explain 1–3 providers, or compare 2–3) and `GET /api/v1/explanations/{id}`. Gemini receives only a bounded, id-tagged evidence package; every claim is checked against it, and unsupported, insurance, price or ranking claims are removed. Without a key, or when Gemini fails, a labelled deterministic summary is returned. The ranking is never changed. Upgrade: [docs/WINDOWS_PHASE_6.md](docs/WINDOWS_PHASE_6.md). Verification: [docs/PHASE_6_VERIFICATION.md](docs/PHASE_6_VERIFICATION.md).
+### Driver-only HTTPS gateway
 
-## Phase 7
-The web app at http://localhost:3000 covers the full requester journey: describe the shipment → review/edit the details → ranked, unconfirmed and excluded providers → provider evidence → explanation → compare → request contact → status page. The backend adds transport requests (migration `0007`, `POST /api/v1/requests`, `GET /api/v1/requests/{reference}`, and admin-only `POST /api/v1/requests/{reference}/status`). Playwright journeys are in `frontend/e2e`. Upgrade: [docs/WINDOWS_PHASE_7.md](docs/WINDOWS_PHASE_7.md). Verification: [docs/PHASE_7_VERIFICATION.md](docs/PHASE_7_VERIFICATION.md).
+The optional `driver-https` Compose profile publishes the driver check-in page and its API from a single origin. For a preview on the same computer, set `DRIVER_PORTAL_ORIGIN=https://localhost:3443` in `.env` before starting the gateway.
+
+```sh
+docker compose --profile driver-https up -d --wait api frontend driver-portal
+```
+
+On a second device, use a trusted HTTPS origin the driver can reach. For example, a private Tailscale HTTPS origin can proxy the gateway on `127.0.0.1:3444`. Set `DRIVER_PORTAL_ORIGIN` to that HTTPS address and recreate the API before generating links. The [pilot guide](docs/PILOT_SETUP.md) covers the Chennai–Bengaluru corridor and the native iPhone tracking workflow.
+
+## How matching works
+
+1. **Structure the shipment.** Extract cargo, route, dimensions, weight, and handling needs from the description. The user can review and edit the details before searching.
+2. **Check and rank providers.** Evaluate the mandatory requirements before applying weighted ranking. Missing evidence is surfaced as unconfirmed so the user can see what to verify.
+3. **Retrieve the supporting sources.** PostgreSQL and pgvector store provider records and searchable evidence. Neo4j represents the relationships between providers, services, locations, and sources.
+4. **Explain the result.** GraphRAG assembles the evidence for an explanation. Model-assisted claims are checked against the supplied sources, and explanations leave the ranking unchanged.
+
+The dispatch pilot uses OSRM road estimates and checks vehicle fit, handling, and driver availability. It compares batch assignments with a fastest-eligible-driver baseline before the coordinator acts.
+
+## Repository guide
+
+| Path | Contents |
+| --- | --- |
+| [`frontend/`](frontend/) | Next.js, React, and TypeScript app with Playwright browser tests |
+| [`backend/`](backend/) | FastAPI, PostgreSQL and Neo4j integrations, eligibility, ranking, GraphRAG, and dispatch |
+| [`data/`](data/) | Public-source provider catalogue, source references, and reference taxonomy |
+| [`ios/`](ios/) | Swift driver app for background location sharing in the pilot |
+| [`deploy/`](deploy/) and [`scripts/`](scripts/) | Driver gateway and local development utilities |
+
+See the [architecture](docs/ARCHITECTURE.md), [data strategy](docs/DATA_STRATEGY.md), and [pilot setup](docs/PILOT_SETUP.md) for implementation details.
+
+## Development checks
+
+Run the checks with Compose running.
+
+```sh
+docker compose exec -T api python -m app.ingestion.load validate
+docker compose exec -T api python -m pytest -q
+docker compose exec -T frontend npm test
+docker compose exec -T frontend npm run typecheck
+```
+
+To run the browser tests from the host, use Node.js 22, then run `npm ci`, `npx playwright install chromium`, and `npm run e2e` from `frontend/`. Keep the app and API running during the tests.
+
+After changing application code, rebuild with `docker compose up --build -d --wait`. To stop the stack and retain local database volumes, run `docker compose down`.

@@ -20,6 +20,11 @@ class Capability(Fact):
 class Area(Fact):
     type:Literal['zone','locality']
     id:str
+class Route(Fact):
+    origin_city_id:str
+    destination_city_id:str
+    scope:str=Field(min_length=1)
+    cargo_code:str|None=None
 class Vehicle(Fact):
     vehicle_id:str
     category:str
@@ -47,6 +52,7 @@ class ProviderRecord(Strict):
     contact:Contact=Field(default_factory=Contact)
     base_locality:str|None=None
     service_areas:list[Area]=Field(default_factory=list)
+    routes:list[Route]=Field(default_factory=list)
     cargo_support:list[Cargo]=Field(default_factory=list)
     capabilities:list[Capability]=Field(default_factory=list)
     vehicles:list[Vehicle]=Field(default_factory=list)
@@ -58,7 +64,7 @@ class ProviderRecord(Strict):
         if synthetic != self.provider_id.startswith('PRV-S-'): raise ValueError('ID/status mismatch')
         if synthetic and (not self.name.startswith('Synthetic ') or any(self.contact.model_dump().values())): raise ValueError('Synthetic name/contact policy')
         if len(set(self.source_ids))!=len(self.source_ids): raise ValueError('duplicate source')
-        for records,key in [(self.service_areas,lambda x:(x.type,x.id)),(self.cargo_support,lambda x:x.code),(self.capabilities,lambda x:(x.code,x.source_id)),(self.vehicles,lambda x:x.vehicle_id),(self.documents,lambda x:x.document_id)]:
+        for records,key in [(self.service_areas,lambda x:(x.type,x.id)),(self.routes,lambda x:(x.origin_city_id,x.destination_city_id,x.cargo_code,x.source_id)),(self.cargo_support,lambda x:x.code),(self.capabilities,lambda x:(x.code,x.source_id)),(self.vehicles,lambda x:x.vehicle_id),(self.documents,lambda x:x.document_id)]:
             keys=[key(x) for x in records]
             if len(set(keys))!=len(keys): raise ValueError('duplicate fact')
             for x in records:

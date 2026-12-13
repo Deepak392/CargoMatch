@@ -1,7 +1,7 @@
 """Versioned ranking configuration (FR-REC-09). Weights are starting hypotheses to be evaluated,
 not claims of optimality. Changing any value requires a new VERSION."""
 
-VERSION = 'rank-v1'
+VERSION = 'rank-v2'
 
 WEIGHTS = {
     'capability_fit': 0.35,
@@ -12,7 +12,7 @@ WEIGHTS = {
 }
 
 # Evidence strength by data_status (used only for soft scoring; hard checks need fresh yes).
-STATUS_WEIGHT = {'provider_supplied': 0.85, 'source_listed': 0.70, 'synthetic': 0.70, 'stale': 0.30}
+STATUS_WEIGHT = {'provider_supplied': 0.85, 'source_listed': 0.85, 'synthetic': 0.70, 'stale': 0.30}
 
 UNKNOWN_SOFT_VALUE = 0.25      # unknown vehicle attribute in a soft preference
 LOCALITY_COVERAGE = 1.0        # endpoint covered by an explicit locality entry

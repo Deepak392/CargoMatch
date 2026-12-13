@@ -1,53 +1,60 @@
-"use client";
 import Link from "next/link";
-import {useRouter} from "next/navigation";
-import {useState} from "react";
-import {getHealth, type Health} from "../lib/api/client";
-import {btnGhost, btnPrimary, Card, input} from "../components/ui";
+import HomePointerMotion from "../components/HomePointerMotion";
+import HomeRouteSearch from "../components/HomeRouteSearch";
+import HomeTrackingPreview from "../components/HomeTrackingPreview";
+import HomeTruckVideo from "../components/HomeTruckVideo";
+import "./home.css";
 
-const EXAMPLE = "Move 2 servers from Guindy to Adyar. Each weighs 25 kg. 60 x 45 x 20 cm. Shock protection required and anti-static packing preferred.";
+const steps = [
+  {icon: "describe", title: "Describe your shipment", detail: "Tell us what you’re moving, where it’s going and what needs special care."},
+  {icon: "review", title: "Review the details", detail: "Check the shipment requirements and fill in any missing information."},
+  {icon: "compare", title: "Compare provider evidence", detail: "See which services providers advertise and what to confirm before you book."},
+] as const;
 
 export default function Home() {
-  const router = useRouter();
-  const [text, setText] = useState("");
-  const [health, setHealth] = useState<Health | null>(null);
-  const [healthMsg, setHealthMsg] = useState("");
-  async function check() {
-    setHealthMsg(""); setHealth(null);
-    try { setHealth(await getHealth()); } catch { setHealthMsg("API unavailable. Check Docker Compose logs."); }
-  }
-  return <div className="grid gap-10 md:grid-cols-[3fr_2fr]">
-    <div>
-      <p className="font-semibold text-brand">SPECIALISED LOGISTICS · CHENNAI</p>
-      <h1 className="mt-4 text-4xl font-bold leading-tight md:text-5xl">Find transport you can check for fragile and high-value IT equipment.</h1>
-      <p className="mt-5 text-lg text-slate-700">Describe the move. CargoMatch checks each provider against your hard requirements, ranks the ones that pass, and shows the evidence behind every claim — including what is <em>not</em> documented.</p>
-      <form className="mt-8" onSubmit={e => { e.preventDefault(); router.push(`/ship?text=${encodeURIComponent(text || EXAMPLE)}`); }}>
-        <label htmlFor="q" className="font-medium">What do you need to move?</label>
-        <textarea id="q" rows={3} className={`${input} mt-2`} placeholder={EXAMPLE} value={text} onChange={e => setText(e.target.value)} />
-        <div className="mt-3 flex flex-wrap gap-3">
-          <button className={btnPrimary} type="submit">Find providers</button>
-          <Link className={btnGhost} href="/ship">Use the form instead</Link>
+  return <HomePointerMotion>
+    <section className="home-hero" aria-labelledby="home-title" data-home-reactive>
+      <div className="home-hero-copy">
+        <p className="home-kicker">Local and intercity logistics in India</p>
+        <h1 id="home-title">Find the right carrier for <em>specialist cargo.</em></h1>
+        <p className="home-hero-description">
+          Find packing and transport providers for fragile, high-value and hard-to-handle shipments.
+          See the evidence behind each match before you reach out.
+        </p>
+        <div className="home-hero-actions">
+          <Link className="cm-button cm-button-primary home-primary" href="/ship">
+            Start a shipment search <span aria-hidden="true">→</span>
+          </Link>
+          <Link className="cm-button cm-button-secondary home-secondary" href="/providers">Browse providers</Link>
         </div>
-      </form>
-    </div>
-    <div className="space-y-5">
-      <Card>
-        <h2 className="font-bold">How it works</h2>
-        <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-slate-700">
-          <li>Your description is turned into structured requirements you can edit.</li>
-          <li>Providers failing a hard requirement are excluded, with the reason.</li>
-          <li>Providers with undocumented requirements are listed separately as <strong>unconfirmed</strong>.</li>
-          <li>Eligible providers are ranked by a fixed, published formula — never by AI.</li>
-          <li>AI explanations cite evidence; anything unsupported is removed.</li>
-        </ol>
-      </Card>
-      <Card>
-        <h2 className="font-bold">System status</h2>
-        <button onClick={check} className={`${btnGhost} mt-3`}>Check services</button>
-        <div aria-live="polite" className="mt-3 text-sm">{healthMsg}
-          {health && <><p className="font-semibold">{health.status}</p>{Object.entries(health.dependencies).map(([n, s]) => <p key={n}>{n}: {s}</p>)}</>}
-        </div>
-      </Card>
-    </div>
-  </div>;
+      </div>
+      <div className="home-hero-image">
+        <HomeTruckVideo />
+        <HomeTrackingPreview />
+      </div>
+    </section>
+
+    <section className="route-panel home-route-panel" aria-labelledby="routes-heading" data-home-reactive>
+      <div className="home-route-heading">
+        <h2 id="routes-heading">Check route coverage</h2>
+        <p>Find providers between two cities.</p>
+        <Link className="text-link" href="/coverage">Explore coverage <span aria-hidden="true">↗</span></Link>
+      </div>
+      <HomeRouteSearch />
+    </section>
+
+    <section className="home-process" aria-labelledby="workflow-heading">
+      <div className="section-heading">
+        <h2 id="workflow-heading">How CargoMatch works</h2>
+        <Link className="text-link" href="/how-it-works">Read the shipment guide <span aria-hidden="true">↗</span></Link>
+      </div>
+      <ol className="home-workflow">
+        {steps.map(step => <li key={step.icon} data-home-reactive>
+          <span className="home-step-icon" data-icon={step.icon} aria-hidden="true" />
+          <h3>{step.title}</h3>
+          <p>{step.detail}</p>
+        </li>)}
+      </ol>
+    </section>
+  </HomePointerMotion>;
 }

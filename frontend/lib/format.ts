@@ -10,8 +10,11 @@ export function codeLabel(code: string | null | undefined): string {
 }
 
 const REASONS: Record<string, string> = {
+  INTERCITY_CARGO_UNDOCUMENTED: "Route is advertised; coverage for this cargo is not documented",
+  INTERCITY_ROUTE_UNDOCUMENTED: "Intercity route is not documented",
   AREA_NOT_SERVED: "Does not serve the pickup or delivery area",
   AREA_UNDOCUMENTED: "Service area not documented",
+  AREA_PARTIALLY_DOCUMENTED: "Coverage for one of the shipment addresses is not documented",
   AREA_STALE: "Service-area information is older than 180 days",
   CARGO_UNSUPPORTED: "Does not carry this cargo type",
   CARGO_UNDOCUMENTED: "Cargo type support not documented",

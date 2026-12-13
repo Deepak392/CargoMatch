@@ -67,8 +67,8 @@ def area_covers(p: ProviderFacts, locality_id: str, ctx):
                         ('zone', [a for a in fresh if a['area_type'] == 'zone' and a['area_id'] == zone])):
         if rows:
             return YES, level, [f"{p.provider_id}:area:{r['area_type']}:{r['area_id']}" for r in rows]
-    if not fresh:
-        return UNKNOWN, None, []  # no fresh area data: cannot say
+    if not fresh or all(a['data_status'] == 'source_listed' for a in fresh):
+        return UNKNOWN, None, []  # Public pages may list example service areas.
     return NO, None, []
 
 
@@ -81,19 +81,25 @@ def check_area(p: ProviderFacts, s: Shipment, ctx) -> Check:
     if value == NO:
         return Check('service_area', NO, 'AREA_NOT_SERVED', refs)
     stale = any(not is_fresh(a, ctx) for a in p.areas)
-    return Check('service_area', UNKNOWN, 'AREA_STALE' if stale and p.areas else 'AREA_UNDOCUMENTED', refs)
+    reason = 'AREA_PARTIALLY_DOCUMENTED' if refs else 'AREA_STALE' if stale else 'AREA_UNDOCUMENTED'
+    return Check('service_area', UNKNOWN, reason, refs)
 
 
 def vehicle_fit(v: dict, s: Shipment) -> str:
     """Capacity check for one vehicle. Unknown specs -> unknown. Approximation: one packed size per item,
-    orientation-free fit, and total volume as a necessary (not sufficient) loading condition."""
+    upright fit when required, and total volume as a necessary (not sufficient) loading condition."""
     parts = []
     parts.append(UNKNOWN if v.get('payload_kg') is None else YES if v['payload_kg'] >= s.total_weight_kg else NO)
     dims = [v.get('cargo_len_cm'), v.get('cargo_wid_cm'), v.get('cargo_hgt_cm')]
     if any(d is None for d in dims):
         parts.append(UNKNOWN)
     else:
-        item, space = sorted(s.dimensions_cm), sorted(dims)
+        if 'UPRIGHT_TRANSPORT' in s.required_capabilities:
+            # Keep the packed height vertical while allowing the footprint to turn.
+            item = sorted(s.dimensions_cm[:2]) + [s.dimensions_cm[2]]
+            space = sorted(dims[:2]) + [dims[2]]
+        else:
+            item, space = sorted(s.dimensions_cm), sorted(dims)
         parts.append(YES if all(i <= c for i, c in zip(item, space)) else NO)
         item_vol = s.dimensions_cm[0] * s.dimensions_cm[1] * s.dimensions_cm[2]
         parts.append(YES if s.quantity * item_vol <= dims[0] * dims[1] * dims[2] else NO)
@@ -122,12 +128,25 @@ def check_vehicles(p: ProviderFacts, s: Shipment, ctx) -> Check:
     return Check('vehicle', UNKNOWN, 'VEHICLE_UNDOCUMENTED' if not p.vehicles else 'VEHICLE_SPEC_UNKNOWN', refs)
 
 
+def check_intercity_route(p: ProviderFacts, cargo, pair, ctx):
+    routes = [r for r in p.routes if (r['origin_city_id'], r['destination_city_id']) == pair
+              and r['data_status'] in ('source_listed', 'provider_supplied') and is_fresh(r, ctx)]
+    exact = [r['route_id'] for r in routes if r['cargo_code'] == cargo]
+    generic = [r['route_id'] for r in routes if r['cargo_code'] is None]
+    if exact:
+        return Check('intercity_route', YES, fact_refs=exact)
+    reason = 'INTERCITY_CARGO_UNDOCUMENTED' if generic else 'INTERCITY_ROUTE_UNDOCUMENTED'
+    return Check('intercity_route', UNKNOWN, reason, generic)
+
+
 def evaluate(p: ProviderFacts, s: Shipment, ctx: Context):
     """Returns (outcome, checks)."""
     if p.record_status != 'active':
         reason = 'PROVIDER_PENDING_REVIEW' if p.record_status == 'pending_review' else 'PROVIDER_INACTIVE'
         return 'EXCLUDED', [Check('record_status', NO, reason)]
-    checks = [check_cargo(p, s, ctx), check_area(p, s, ctx)]
+    pair = ctx.intercity_pair(s)
+    coverage = check_intercity_route(p, s.cargo_category, pair, ctx) if pair else check_area(p, s, ctx)
+    checks = [check_cargo(p, s, ctx), coverage]
     checks += [check_capability(p, c, ctx) for c in s.required_capabilities]
     checks.append(check_vehicles(p, s, ctx))
     overall = tri_and(c.result for c in checks)

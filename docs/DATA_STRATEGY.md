@@ -1,6 +1,6 @@
 # CargoMatch — Data Strategy
 
-Status: **Proposed.** No dataset has been collected yet. Nothing here claims any real provider has any capability.
+The current catalogue contains real, source-listed businesses. Active records based on public provider pages appear in the directory as website-listed. Shipment recommendations use active, provider-supplied profiles. The former fictional catalogue and benchmark data have been retired. References to them below describe earlier phases.
 
 ---
 
@@ -69,7 +69,7 @@ These are curated by us and labelled as CargoMatch reference guidance (source `S
 
 ## 3. Provider record schema (import format)
 
-One JSON file per provider in `data/processed/providers/` or `data/synthetic/providers/`:
+One JSON file per real provider in `data/processed/providers/`:
 ```json
 {
   "provider_id": "PRV-R-0001",

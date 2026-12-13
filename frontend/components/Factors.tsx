@@ -4,7 +4,7 @@ import {TriBadge} from "./ui";
 
 /** System-computed match factors (not provider claims, not AI). */
 export function FactorBars({factors}: {factors: Record<string, Factor>}) {
-  return <dl className="space-y-1.5">{Object.entries(factors).map(([k, f]) => <div key={k} className="grid grid-cols-[10rem_1fr_3rem] items-center gap-2 text-sm">
+  return <dl className="space-y-2">{Object.entries(factors).map(([k, f]) => <div key={k} className="grid grid-cols-[minmax(0,1.3fr)_minmax(2rem,1fr)_2.75rem] items-center gap-2 text-sm">
     <dt className="text-slate-600">{factorLabel(k)}</dt>
     <dd aria-label={`${factorLabel(k)} ${pct(f.value)}`} className="h-2 rounded-full bg-slate-100">
       {f.value !== null && <div className="h-2 rounded-full bg-brand" style={{width: `${Math.round(f.value * 100)}%`}} />}</dd>

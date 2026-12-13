@@ -1,0 +1,62 @@
+{
+  "provider_id": "PRV-R-0009",
+  "name": "Bonolo Shipping",
+  "description": "Custom packaging and shipment services",
+  "record_status": "active",
+  "data_status": "source_listed",
+  "source_ids": [
+    "SRC-R-10"
+  ],
+  "contact": {
+    "website": "https://www.bonoloshipping.com/"
+  },
+  "service_areas": [],
+  "cargo_support": [],
+  "capabilities": [
+    {
+      "code": "CRATING",
+      "available": "yes",
+      "source_id": "SRC-R-10",
+      "observed_at": "2026-12-12"
+    },
+    {
+      "code": "PROTECTIVE_PACKING",
+      "available": "yes",
+      "source_id": "SRC-R-10",
+      "observed_at": "2026-12-12"
+    }
+  ],
+  "vehicles": [],
+  "documents": [
+    {
+      "document_id": "DOC-R-0009-01",
+      "title": "Packaging and Delivery Services Chennai",
+      "document_type": "service_description",
+      "text": "Custom packaging and shipment services. The Chennai page lists custom crates for heavy or oversized equipment and describes local and international parcel services.\n\nWooden crates and custom containers are listed for heavy or oversized equipment.\n\nCustom packaging lists foam and other protective materials.\n\nDetails to confirm: Confirm whether local delivery accepts the crated item and whether cushioning, collection, and transport are included together.",
+      "chunk_tags": [
+        {
+          "passage": 0,
+          "capabilities": [],
+          "cargo": []
+        },
+        {
+          "passage": 1,
+          "capabilities": [
+            "CRATING"
+          ],
+          "cargo": []
+        },
+        {
+          "passage": 2,
+          "capabilities": [
+            "PROTECTIVE_PACKING"
+          ],
+          "cargo": []
+        }
+      ],
+      "source_id": "SRC-R-10",
+      "observed_at": "2026-12-12"
+    }
+  ],
+  "last_updated_at": "2026-12-12T00:00:00Z"
+}

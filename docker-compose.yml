@@ -1,3 +1,13 @@
+x-backend-environment: &backend_env
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+  NEO4J_PASSWORD: ${NEO4J_PASSWORD}
+  ADMIN_TOKEN: ${ADMIN_TOKEN}
+  GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+  GEMINI_MODEL: ${GEMINI_MODEL:-}
+  LLM_TIMEOUT_S: ${LLM_TIMEOUT_S:-20}
+  FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:3000}
+  CARGOMATCH_EMBEDDER: ${CARGOMATCH_EMBEDDER:-sentence-transformers}
+
 services:
   postgres:
     image: pgvector/pgvector:pg16
@@ -36,20 +46,24 @@ services:
   api:
     volumes: ["./data:/app/data:ro"]
     build: ./backend
-    environment: &backend_env
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      NEO4J_PASSWORD: ${NEO4J_PASSWORD}
-      ADMIN_TOKEN: ${ADMIN_TOKEN}
-      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      GEMINI_MODEL: ${GEMINI_MODEL:-}
-      LLM_TIMEOUT_S: ${LLM_TIMEOUT_S:-20}
-      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:3000}
-      CARGOMATCH_EMBEDDER: ${CARGOMATCH_EMBEDDER:-sentence-transformers}
+    environment:
+      <<: *backend_env
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      GOOGLE_REDIRECT_URI: ${GOOGLE_REDIRECT_URI:-http://localhost:8000/api/v1/auth/google/callback}
+      DISPATCH_OSRM_URL: ${DISPATCH_OSRM_URL:-}
+      DISPATCH_INTERCITY_ENABLED: ${DISPATCH_INTERCITY_ENABLED:-false}
+      GOOGLE_ROUTES_API_KEY: ${GOOGLE_ROUTES_API_KEY:-}
+      DRIVER_PORTAL_ORIGIN: ${DRIVER_PORTAL_ORIGIN:-}
+      VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+      VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+      VAPID_SUBJECT: ${VAPID_SUBJECT:-}
     depends_on: &deps
       postgres: {condition: service_healthy}
       neo4j: {condition: service_healthy}
       redis: {condition: service_healthy}
-    command: [sh, -c, "alembic upgrade head && python -m app.graph.bootstrap && uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+    networks: [default, dispatch]
+    command: [sh, -c, "alembic upgrade head && python -m app.graph.bootstrap && uvicorn app.main:app --host 0.0.0.0 --port 8000 --no-access-log"]
     ports: ["127.0.0.1:8000:8000"]
     healthcheck:
       test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=15)"]
@@ -71,12 +85,50 @@ services:
       context: ./frontend
       args:
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+        NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: ${NEXT_PUBLIC_GOOGLE_MAPS_API_KEY:-}
+        NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID: ${NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID:-}
     ports: ["127.0.0.1:3000:3000"]
     healthcheck:
       test: [CMD, node, -e, "fetch('http://localhost:3000').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
       interval: 10s
       timeout: 10s
       retries: 20
+  dispatch-router:
+    profiles: [dispatch]
+    image: ghcr.io/project-osrm/osrm-backend:26.10-assertions-debian@sha256:2bab2890bae1b63b67c49db263d5306cbc15df668675da9f34fd0974d55a226c
+    command: [osrm-routed, --algorithm, mld, --threads, "2", /graph/chennai.osrm]
+    volumes:
+      - type: bind
+        source: ${DISPATCH_GRAPH_DIR:-./.dispatch-routing/graph}
+        target: /graph
+        read_only: true
+        bind:
+          create_host_path: false
+    networks: [dispatch]
+    logging: {driver: none}
+    healthcheck:
+      test: [CMD, bash, -c, "exec 3<>/dev/tcp/127.0.0.1/5000"]
+      interval: 3s
+      timeout: 2s
+      retries: 20
+  driver-portal:
+    profiles: [driver-https]
+    image: caddy:2.11.2-alpine
+    environment:
+      DRIVER_PILOT_HOST: ${DRIVER_PILOT_HOST:-localhost}
+    ports:
+      - "${DRIVER_PILOT_BIND:-127.0.0.1}:${DRIVER_PILOT_PORT:-3443}:443"
+      - "127.0.0.1:3444:8080"
+    volumes:
+      - ./deploy/driver-portal.Caddyfile:/etc/caddy/Caddyfile:ro
+      - driver_tls:/data
+    depends_on:
+      api: {condition: service_healthy}
+      frontend: {condition: service_healthy}
+networks:
+  dispatch:
+    internal: true
 volumes:
   pgdata:
   graphdata:
+  driver_tls:

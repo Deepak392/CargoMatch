@@ -89,17 +89,18 @@ def explain(engine, run_id, provider_ids, mode='explain', question=None, llm_fac
 
 def public(record, run) -> dict:
     order = {e['provider_id']: e.get('rank') for e in run['eligible']}
+    report = record['validation_report']
+    validation = {key: report[key] for key in ('claims_in', 'claims_kept', 'cited_in', 'cited_valid') if key in report}
+    validation['issues'] = [{'code': issue['code'].split(':', 1)[0]} for issue in report['issues']]
     return {'explanation_id': record['explanation_id'], 'run_id': record['run_id'], 'status': record['status'],
             'label': 'AI-generated explanation, checked against evidence' if record['status'] != 'fallback'
             else 'System summary (AI explanation unavailable)',
-            'mode': record['mode'], 'question': record['question'], 'model': record['model'],
-            'prompt_version': record['prompt_version'],
+            'mode': record['mode'], 'question': record['question'],
             'providers': [{'provider_id': p, 'rank': order.get(p)} for p in record['provider_ids']],
             'summary': record['output']['summary'], 'claims': record['output']['claims'],
             'missing_information': record['output']['missing_information'],
             'evidence': record['evidence_package']['items'],
-            'validation': {k: v for k, v in record['validation_report'].items() if k != 'status'},
+            'validation': validation,
             'degraded': record['evidence_package'].get('degraded', []),
-            'notes': ['Provider order comes from the ranking engine; this text cannot change it.',
-                      'Synthetic providers are fictional.'],
+            'notes': ['Provider order is determined by the ranking engine.'],
             'latency_ms': record['latency_ms'], 'created_at': str(record['created_at'])}

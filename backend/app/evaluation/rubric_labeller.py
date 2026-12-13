@@ -74,5 +74,5 @@ def grade(rec: dict, s: dict, zone_of: dict, as_of: date) -> int:
 def label_all(root: Path, shipments: dict, as_of: date) -> dict:
     ref = json.loads((root / 'reference/taxonomy.json').read_text(encoding='utf-8'))
     zone_of = {loc['locality_id']: loc['zone_id'] for loc in ref['locality']}
-    records = [json.loads(p.read_text(encoding='utf-8')) for p in sorted((root / 'synthetic/providers').glob('*.json'))]
+    records = [json.loads(p.read_text(encoding='utf-8')) for p in sorted((root / 'processed/providers').glob('*.json'))]
     return {qid: {r['provider_id']: grade(r, s, zone_of, as_of) for r in records} for qid, s in shipments.items()}

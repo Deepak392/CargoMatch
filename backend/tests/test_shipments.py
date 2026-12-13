@@ -66,4 +66,29 @@ def test_fuzzy_locality_requires_confirmation():
     assert r['shipment']['destination_locality_id'] is None and any('taramani' in c for c in r['clarifications'])
 
 def test_parser_version():
-    assert parse(ParseRequest(),REF)['parser_version']=='rules-1.1'
+    assert parse(ParseRequest(),REF)['parser_version']=='rules-1.2'
+
+
+def test_intercity_aliases():
+    text = 'Move 2 servers from Bangalore to Delhi NCR. 50 kg total. 60 x 45 x 20 cm.'
+    result = parse(ParseRequest(text=text), REF)
+    assert result['status'] == 'validated'
+    assert result['shipment']['pickup_locality_id'] == 'bengaluru'
+    assert result['shipment']['destination_locality_id'] == 'new_delhi'
+
+
+@pytest.mark.parametrize('text,cargo,required,total', [
+    ('Move 2 framed paintings from Nungambakkam to Adyar. 18 kg total. 90 x 12 x 65 cm. '
+     'Custom crates and upright transport required. Pickup photos preferred.',
+     'FRAMED_ARTWORK', ['CRATING', 'UPRIGHT_TRANSPORT'], 18),
+    ('Move 1 veena from Mylapore to Velachery. 12 kg total. 145 x 48 x 30 cm. '
+     'Shock protection required. Pickup photos preferred.',
+     'PORTABLE_INSTRUMENT', ['SHOCK_PROTECTION'], 12),
+])
+def test_specialised_demo_shipment(text, cargo, required, total):
+    result = parse(ParseRequest(text=text), REF)
+    assert result['status'] == 'validated', result['clarifications']
+    assert result['shipment']['cargo_category'] == cargo
+    assert result['shipment']['total_weight_kg'] == total
+    assert result['shipment']['required_capabilities'] == required
+    assert result['shipment']['preferred_capabilities'] == ['CONDITION_PHOTOS']

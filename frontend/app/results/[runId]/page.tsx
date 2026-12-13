@@ -4,9 +4,10 @@ import {useParams, useRouter} from "next/navigation";
 import {useCallback, useEffect, useState} from "react";
 import {getRun, getShipment, type OtherEntry, type RankedEntry, type Run, type SavedShipment} from "../../../lib/api/client";
 import {codeLabel, reasonLabel, toggleSelection} from "../../../lib/format";
-import {Badge, btnGhost, btnPrimary, Card, DataStatusBadge, Empty, ErrorView, Loading, SyntheticBanner} from "../../../components/ui";
+import {Badge, btnGhost, btnPrimary, Card, DataStatusBadge, Empty, ErrorView, Loading} from "../../../components/ui";
 import {CheckList, FactorBars} from "../../../components/Factors";
 import ExplanationPanel from "../../../components/ExplanationPanel";
+import RouteProviders from "../../../components/RouteProviders";
 
 export default function Results() {
   const {runId} = useParams<{runId: string}>();
@@ -24,6 +25,8 @@ export default function Results() {
   if (error) return <ErrorView error={error} retry={load} />;
   if (!run) return <Loading label="Loading results…" />;
   const s = ship?.result.shipment;
+  const suggestions = run.unconfirmed.filter(entry => entry.suggestion_rank != null);
+  const otherLeads = run.unconfirmed.filter(entry => entry.suggestion_rank == null);
   const toggle = (id: string) => setSelected(sel => toggleSelection(sel, id));
   return <div className="space-y-6">
     <div className="flex flex-wrap items-start justify-between gap-4">
@@ -33,29 +36,42 @@ export default function Results() {
         <p className="mt-1 text-xs text-slate-500">Run {run.run_id.slice(0, 8)} · {run.strategy} · {run.config_version} · data as of {run.as_of}</p></div>
       <Link className={btnGhost} href="/ship">New search</Link>
     </div>
-    {run.mode === "synthetic" && <SyntheticBanner />}
-    {run.degraded.length > 0 && <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900 ring-1 ring-amber-200">
+    {run.degraded.length > 0 && <p className="cm-notice" data-tone="amber">
       Reduced ranking: {run.degraded.map(codeLabel).join(", ")} unavailable for this search; its weight was shared across the other factors.</p>}
 
     <section aria-labelledby="eligible-h" className="space-y-4">
       <h2 id="eligible-h" className="text-xl font-bold">Eligible ({run.eligible.length})</h2>
-      {run.eligible.length === 0 && <Empty title="No provider meets every hard requirement.">{run.empty_state}</Empty>}
+      {run.eligible.length === 0 && !suggestions.length && <Empty title="No provider meets every hard requirement.">
+        <p>{run.empty_state}</p>
+          {!run.intercity_route && <Link className="mt-2 inline-block font-semibold text-brand underline" href="/providers">Browse the provider directory</Link>}
+      </Empty>}
+      {run.eligible.length === 0 && suggestions.length > 0 && <p className="text-sm text-slate-600">
+        Review the potential matches below and confirm the remaining shipment details with the provider.
+      </p>}
       {run.eligible.map(e => <RankedCard key={e.provider_id} e={e} runId={run.run_id} selected={selected.includes(e.provider_id)} onToggle={() => toggle(e.provider_id)} canSelect={selected.length < 3} />)}
       <p className="text-xs text-slate-500">{run.notes.join(" ")}</p>
     </section>
 
-    {run.unconfirmed.length > 0 && <section aria-labelledby="unc-h" className="space-y-3">
-      <h2 id="unc-h" className="text-xl font-bold">Unconfirmed ({run.unconfirmed.length})</h2>
-      <p className="text-sm text-slate-600">These providers might suit you, but at least one requirement is not documented. They are not ranked.</p>
-      <div className="grid gap-3 md:grid-cols-2">{run.unconfirmed.map(u => <OtherCard key={u.provider_id} u={u} runId={run.run_id} tone="amber" />)}</div>
+    {suggestions.length > 0 && <section aria-labelledby="potential-h" className="space-y-3">
+      <h2 id="potential-h" className="text-xl font-bold">Potential matches ({suggestions.length})</h2>
+      <div className="grid gap-3 md:grid-cols-2">{suggestions.map(u => <OtherCard key={u.provider_id} u={u} runId={run.run_id} tone="amber"
+        selection={{checked: selected.includes(u.provider_id), disabled: !selected.includes(u.provider_id) && selected.length >= 3,
+          toggle: () => toggle(u.provider_id)}} />)}</div>
     </section>}
 
-    {run.excluded.length > 0 && <details className="rounded-xl border bg-white p-4">
+    {run.intercity_route && s && <RouteProviders key={run.run_id} route={run.intercity_route} cargo={s.cargo_category} />}
+
+    {otherLeads.length > 0 && <details className="cm-card">
+      <summary className="cursor-pointer font-semibold">Other providers with undocumented requirements ({otherLeads.length})</summary>
+      <div className="mt-3 grid gap-3 md:grid-cols-2">{otherLeads.map(u => <OtherCard key={u.provider_id} u={u} runId={run.run_id} tone="amber" />)}</div>
+    </details>}
+
+    {run.excluded.length > 0 && <details className="cm-card">
       <summary className="cursor-pointer font-semibold">Excluded ({run.excluded.length}) — failed a hard requirement</summary>
       <div className="mt-3 grid gap-3 md:grid-cols-2">{run.excluded.map(u => <OtherCard key={u.provider_id} u={u} runId={run.run_id} tone="red" />)}</div>
     </details>}
 
-    {selected.length > 0 && <div className="sticky bottom-4 flex items-center justify-between gap-3 rounded-xl bg-ink p-4 text-white shadow-lg">
+    {selected.length > 0 && <div className="compare-toolbar sticky bottom-4 z-10 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-ink p-4 text-white shadow-lg">
       <span>{selected.length} selected {selected.length < 2 && "· pick at least 2 to compare"}</span>
       <span className="flex gap-2"><button className="rounded-lg px-3 py-2 ring-1 ring-white/40" onClick={() => setSelected([])}>Clear</button>
         <button className={btnPrimary} disabled={selected.length < 2} onClick={() => router.push(`/compare?run=${run.run_id}&p=${selected.join(",")}`)}>Compare</button></span>
@@ -64,7 +80,7 @@ export default function Results() {
 }
 
 function RankedCard({e, runId, selected, onToggle, canSelect}: {e: RankedEntry; runId: string; selected: boolean; onToggle: () => void; canSelect: boolean}) {
-  return <Card className={selected ? "ring-2 ring-brand" : ""}>
+  return <Card className={selected ? "cm-card-selected" : ""}>
     <div className="flex flex-wrap items-start justify-between gap-3" data-testid="ranked-provider">
       <div className="flex items-start gap-4">
         <span className="grid h-10 w-10 place-items-center rounded-full bg-ink text-lg font-bold text-white" aria-label={`Rank ${e.rank}`}>{e.rank}</span>
@@ -86,13 +102,28 @@ function RankedCard({e, runId, selected, onToggle, canSelect}: {e: RankedEntry; 
   </Card>;
 }
 
-function OtherCard({u, runId, tone}: {u: OtherEntry; runId: string; tone: "amber" | "red"}) {
-  return <div className="rounded-xl border bg-white p-4">
-    <div className="flex items-center justify-between gap-2"><span className="font-semibold">{u.name}</span><DataStatusBadge status={u.data_status} /></div>
-    <ul className="mt-2 space-y-1 text-sm">{u.reasons.map(r => <li key={r} className="flex gap-2"><Badge tone={tone}>{tone === "red" ? "No" : "?"}</Badge>{reasonLabel(r)}</li>)}</ul>
-    <div className="mt-3 flex gap-3 text-sm">
-      <Link className="text-brand underline" href={`/providers/${u.provider_id}?run=${runId}`}>Details</Link>
-      {tone === "amber" && <Link className="text-brand underline" href={`/request?run=${runId}&provider=${u.provider_id}`}>Request contact anyway</Link>}
+function OtherCard({u, runId, tone, selection}: {u: OtherEntry; runId: string; tone: "amber" | "red";
+  selection?: {checked: boolean; disabled: boolean; toggle: () => void};
+}) {
+  return <Card className={selection?.checked ? "cm-card-selected" : ""}>
+    <div className="flex flex-wrap items-start justify-between gap-2">
+      <div>
+        <h3 className="font-semibold">{u.name}</h3>
+        <div className="mt-1 flex flex-wrap gap-2"><DataStatusBadge status={u.data_status} />
+          {selection && <Badge tone="amber">Needs confirmation</Badge>}</div>
+      </div>
+      {selection && <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={selection.checked}
+        disabled={selection.disabled} onChange={selection.toggle} /> Compare</label>}
     </div>
-  </div>;
+    {selection && u.checks.some(check => check.result === "yes") && <div className="mt-3">
+      <h4 className="mb-1 text-sm font-semibold">Documented for this shipment</h4>
+      <CheckList checks={u.checks.filter(check => check.result === "yes")} />
+    </div>}
+    <ul className="mt-2 space-y-1 text-sm">{u.reasons.map(r => <li key={r} className="flex gap-2"><Badge tone={tone}>{tone === "red" ? "No" : "?"}</Badge>{reasonLabel(r)}</li>)}</ul>
+    <div className="mt-3 flex flex-wrap gap-3 text-sm">
+      <Link className="text-brand underline" href={`/providers/${u.provider_id}?run=${runId}`}>Provider details</Link>
+      {tone === "amber" && <Link className="text-brand underline" href={`/request?run=${runId}&provider=${u.provider_id}`}>Request contact</Link>}
+    </div>
+    {selection && <div className="mt-4"><ExplanationPanel runId={runId} providerIds={[u.provider_id]} /></div>}
+  </Card>;
 }

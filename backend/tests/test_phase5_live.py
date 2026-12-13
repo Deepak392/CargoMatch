@@ -10,48 +10,44 @@ live = pytest.mark.skipif(os.getenv('CARGOMATCH_LIVE_TESTS') != '1', reason='req
 neo4j = pytest.mark.skipif(os.getenv('CARGOMATCH_NEO4J_TESTS') != '1', reason='requires running Neo4j')
 
 
-@pytest.fixture
-def hashing(monkeypatch):
-    from app.retrieval import embedding
-    embedding.get_embedder.cache_clear()
-    monkeypatch.setenv('CARGOMATCH_EMBEDDER', 'hashing')
-    yield embedding.get_embedder()
-    embedding.get_embedder.cache_clear()
-
-
 @live
-def test_chunk_sync_embed_and_filtered_search(hashing):
+def test_chunk_sync_embed_and_filtered_search():
     from sqlalchemy import text
     from app.db.session import engine
     from app.retrieval import store
+    from app.retrieval.embedding import get_embedder
+    embedder = get_embedder()
     with engine.begin() as c:
         store.sync_chunks(c)
         again = store.sync_chunks(c)
-        store.embed_pending(c, hashing)
-        assert store.embed_pending(c, hashing)['embedded'] == 0          # idempotent
+        store.embed_pending(c, embedder)
+        assert store.embed_pending(c, embedder)['embedded'] == 0
         assert again['inserted'] == again['updated'] == again['deleted'] == 0
         n_docs = c.execute(text('SELECT count(*) FROM service_document')).scalar_one()
         assert c.execute(text('SELECT count(DISTINCT document_id) FROM document_chunk')).scalar_one() == n_docs
-        q = hashing.encode(['anti-static packing for sensitive electronics'])[0]
-        hits = store.search(c, q, hashing.name, k=5, provider_ids=['PRV-S-0031'])
-        assert hits and all(h['provider_id'] == 'PRV-S-0031' for h in hits)
+        q = embedder.encode(['anti-static packing for sensitive electronics'])[0]
+        hits = store.search(c, q, embedder.name, k=5, provider_ids=['PRV-R-0005'])
+        assert hits and all(h['provider_id'] == 'PRV-R-0005' for h in hits)
         assert [h['similarity'] for h in hits] == sorted((h['similarity'] for h in hits), reverse=True)
-        tagged = store.search(c, q, hashing.name, k=50, capability='ANTISTATIC_PACKING')
+        tagged = store.search(c, q, embedder.name, k=50, capability='ANTISTATIC_PACKING')
         assert tagged and all('ANTISTATIC_PACKING' in h['capabilities'] for h in tagged)
         assert all({'source_id', 'data_status', 'observed_at', 'document_id'} <= set(h) for h in hits)
 
 
 @live
-def test_evidence_and_recommendation_api(hashing):
+def test_evidence_and_recommendation_api():
     from fastapi.testclient import TestClient
     from app.main import app
     client = TestClient(app)
     text_ = 'Move 2 servers from Guindy to Adyar. Each weighs 25 kg. 60 x 45 x 20 cm. Shock protection required.'
     sid = client.post('/api/v1/shipments', json={'text': text_}).json()['shipment_id']
-    run = client.post('/api/v1/providers/recommendations', json={'shipment_id': sid, 'mode': 'synthetic',
-                                                                 'as_of': '2026-12-01'}).json()
+    run = client.post('/api/v1/providers/recommendations', json={'shipment_id': sid}).json()
     top = [e['provider_id'] for e in run['eligible'][:2]]
-    assert top
+    if not top:
+        assert run['empty_state']
+        pending = client.post('/api/v1/evidence/retrieve', json={'shipment_id': sid, 'provider_ids': ['PRV-R-0005']})
+        assert pending.status_code == 404
+        return
     ev = client.post('/api/v1/evidence/retrieve', json={'shipment_id': sid, 'provider_ids': top, 'k': 3})
     assert ev.status_code == 200
     body = ev.json()
@@ -96,6 +92,8 @@ def test_hybrid_not_degraded_when_graph_available():
     client = TestClient(app)
     sid = client.post('/api/v1/shipments', json={'text': 'Move 2 servers from Guindy to Adyar. Each weighs 25 kg. '
                                                          '60 x 45 x 20 cm. Shock protection required.'}).json()['shipment_id']
-    run = client.post('/api/v1/providers/recommendations', json={'shipment_id': sid, 'mode': 'synthetic'}).json()
+    run = client.post('/api/v1/providers/recommendations', json={'shipment_id': sid}).json()
+    if not run['eligible']:
+        pytest.skip('requires a published provider eligible for this shipment')
     assert run['degraded'] == []
     assert all(e['factors']['graph_corroboration']['value'] is not None for e in run['eligible'])

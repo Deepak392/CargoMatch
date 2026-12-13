@@ -28,6 +28,9 @@ def _fact_text(pid, f):
         return f"{pid} cargo category {f['code']} supported = {f['value']}"
     if f['kind'] == 'area':
         return f"{pid} serves {f['value']} '{f['code']}'"
+    if f['kind'] == 'route':
+        cargo = f"Cargo category {f['cargo_code']} is listed." if f['cargo_code'] else 'Cargo-specific coverage is undocumented.'
+        return f"{pid} lists {f['origin']} to {f['destination']}. {cargo} Recorded scope: {f['scope']}"
     if f['kind'] == 'vehicle':
         return (f"{pid} vehicle {f['code']} ({f.get('category')}): enclosed = {f.get('enclosed')}, "
                 f"payload_kg = {f.get('payload_kg')}")
@@ -63,7 +66,7 @@ def build_package(run: dict, shipment: dict, evidence: dict, provider_ids: list[
         else:
             add(pid, 'match', f"{pid} is {outcome.upper()}: " + '; '.join(e.get('reasons', [])), outcome=outcome)
         facts = by_pid.get(pid, {}).get('facts', [])
-        rank_kind = {'capability': 0, 'cargo': 1, 'area': 2, 'vehicle': 3}
+        rank_kind = {'capability': 0, 'cargo': 1, 'route': 2, 'area': 3, 'vehicle': 4}
         for f in sorted(facts, key=lambda f: (rank_kind.get(f['kind'], 9), str(f.get('code')))):
             add(pid, 'fact', _fact_text(pid, f), fact_kind=f['kind'], code=f.get('code'), value=f.get('value'),
                 source_id=f.get('source_id'), data_status=f.get('data_status'), observed_at=f.get('observed_at'))

@@ -4,7 +4,7 @@ import {useRouter, useSearchParams} from "next/navigation";
 import {Suspense, useCallback, useEffect, useState} from "react";
 import {createRequest, getRun, type Run} from "../../lib/api/client";
 import {reasonLabel} from "../../lib/format";
-import {btnPrimary, Card, DataStatusBadge, Empty, ErrorView, input, Loading, SyntheticBanner} from "../../components/ui";
+import {btnPrimary, Card, DataStatusBadge, Empty, ErrorView, input, Loading} from "../../components/ui";
 
 function RequestForm() {
   const params = useSearchParams();
@@ -41,11 +41,10 @@ function RequestForm() {
   return <div className="mx-auto max-w-2xl space-y-6">
     <Link href={`/results/${runId}`} className="text-sm text-brand underline">← Back to results</Link>
     <h1 className="text-3xl font-bold">Request provider contact</h1>
-    {run.mode === "synthetic" && <SyntheticBanner />}
     <Card>
       <div className="flex items-center justify-between"><span className="text-lg font-bold">{entry.name}</span><DataStatusBadge status={entry.data_status} /></div>
       {eligible && <p className="mt-1 text-sm text-slate-600">Rank {eligible.rank} in this search · {eligible.band}</p>}
-      {unconfirmed && <div className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
+      {unconfirmed && <div className="cm-notice mt-3" data-tone="amber">
         <p className="font-semibold">Unconfirmed provider — these requirements are not documented:</p>
         <ul className="mt-1 list-disc pl-5">{unconfirmed.reasons.map(r => <li key={r}>{reasonLabel(r)}</li>)}</ul></div>}
     </Card>

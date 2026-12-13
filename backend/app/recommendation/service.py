@@ -23,15 +23,17 @@ class ShipmentNotFound(Exception):
 
 def load_providers(conn, mode: str) -> list[ProviderFacts]:
     t = m.provider
-    cond = t.c.data_status == 'synthetic' if mode == 'synthetic' else t.c.data_status != 'synthetic'
-    rows = conn.execute(select(t).where(cond)).mappings().all()
+    if mode != 'real':
+        raise ValueError('Only real providers can be recommended.')
+    rows = conn.execute(select(t).where(m.listed_provider())).mappings().all()
     ids = [r['provider_id'] for r in rows]
     by = {}
-    for name, table in (('cargo', m.cargo), ('capabilities', m.capability), ('areas', m.area), ('vehicles', m.vehicle)):
+    for name, table in (('cargo', m.cargo), ('capabilities', m.capability), ('areas', m.area), ('vehicles', m.vehicle),
+                        ('routes', m.provider_route)):
         for r in conn.execute(select(table).where(table.c.provider_id.in_(ids))).mappings():
             by.setdefault((r['provider_id'], name), []).append(dict(r))
     return [ProviderFacts(r['provider_id'], r['name'], r['record_status'], r['data_status'], r['base_locality_id'],
-                          **{k: tuple(by.get((r['provider_id'], k), ())) for k in ('cargo', 'capabilities', 'areas', 'vehicles')})
+                          **{k: tuple(by.get((r['provider_id'], k), ())) for k in ('cargo', 'capabilities', 'areas', 'vehicles', 'routes')})
             for r in rows]
 
 
@@ -58,7 +60,7 @@ def graph_signal(provider_ids):
         return None
 
 
-def recommend(engine, shipment_id: str, strategy: str = 'HYBRID', mode: str = 'synthetic', as_of=None,
+def recommend(engine, shipment_id: str, strategy: str = 'HYBRID', mode: str = 'real', as_of=None,
               graph_loader=graph_signal) -> dict:
     timings = {}
     t0 = time.perf_counter()
@@ -66,14 +68,21 @@ def recommend(engine, shipment_id: str, strategy: str = 'HYBRID', mode: str = 's
         s = load_shipment(conn, shipment_id)
         providers = load_providers(conn, mode)
         zones = locality_zones(conn)
+        locality_city = dict(conn.execute(select(m.locality.c.locality_id, m.locality.c.city_id)).all())
+        city_names = dict(conn.execute(select(m.city.c.city_id, m.city.c.name)).all())
     timings['load_ms'] = round((time.perf_counter() - t0) * 1000, 2)
     tg = time.perf_counter()
     active = [p.provider_id for p in providers if p.record_status == 'active']
     graph = graph_loader(active) if strategy == 'HYBRID' and active else None
     timings['graph_ms'] = round((time.perf_counter() - tg) * 1000, 2)
-    ctx = Context(as_of=as_of or datetime.now(timezone.utc).date(), locality_zone=zones, graph=graph)
+    ctx = Context(as_of=as_of or datetime.now(timezone.utc).date(), locality_zone=zones, graph=graph,
+                  locality_city=locality_city)
     t1 = time.perf_counter()
     result = rank(providers, s, ctx, strategy)
+    pair = ctx.intercity_pair(s)
+    if pair:
+        result['intercity_route'] = {'origin_city_id': pair[0], 'destination_city_id': pair[1],
+                                     'origin_name': city_names[pair[0]], 'destination_name': city_names[pair[1]]}
     timings['rank_ms'] = round((time.perf_counter() - t1) * 1000, 2)
     run = {'run_id': str(uuid4()), 'shipment_id': shipment_id, 'mode': mode,
            'created_at': datetime.now(timezone.utc), **result, 'latency_ms': timings}

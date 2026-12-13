@@ -5,7 +5,15 @@ from pydantic import BaseModel, ConfigDict, Field, FiniteFloat
 from typing import Literal
 
 CARGO={'LAPTOP_DESKTOP':r'laptops?|desktops?|computers?|pcs?', 'SERVER':r'servers?', 'MONITOR':r'monitors?|displays?', 'NETWORKING':r'routers?|switches|networking equipment', 'PRECISION_ELECTRONICS':r'precision electronics|precision instruments', 'HAZARDOUS':r'hazardous|chemicals?|explosives?', 'BIOMEDICAL':r'biomedical|medical equipment', 'HOUSEHOLD_MOVE':r'household|furniture', 'COLD_CHAIN':r'cold chain|refrigerated', 'INTERNATIONAL':r'international|overseas'}
+CARGO.update({
+    'FRAMED_ARTWORK': r'(?:framed )?(?:paintings?|artwork)|framed (?:prints?|photographs?)',
+    'PORTABLE_INSTRUMENT': r'(?:portable )?musical instruments?|guitars?|veenas?|violins?|cellos?|mridangams?',
+})
 CAP={'PROTECTIVE_PACKING':r'protective (?:packing|packaging|wrapping)|bubble[- ]?wrap(?:ped|ping)?', 'ANTISTATIC_PACKING':r'anti[- ]?static (?:packing|packaging|bags?)|esd (?:packing|packaging|bags?)', 'CRATING':r'crating|wooden crates?|custom crates?', 'SHOCK_PROTECTION':r'shock[- ]protection|shock[- ](?:absorbing|absorption|proof)|protect(?:ion|ed)? (?:from|against) (?:physical )?shocks?|vibration protection', 'ENCLOSED_TRANSPORT':r'enclosed (?:vehicle|transport|truck|van)|closed[- ]body (?:vehicle|truck|van)', 'TRAINED_HANDLERS':r'trained (?:handlers|staff|crew|movers)', 'RACK_EQUIPMENT_HANDLING':r'rack equipment handling|de-?racking|re-?racking', 'LOADING_ASSISTANCE':r'loading (?:assistance|help|support)|help with loading', 'SECURE_CUSTODY':r'secure custody|chain[- ]of[- ]custody|sealed (?:consignment|shipment)'}
+CAP.update({
+    'UPRIGHT_TRANSPORT': r'upright (?:transport|position|orientation)|(?:kept|keep|transported|travel) upright',
+    'CONDITION_PHOTOS': r'condition (?:photos?|photographs?)|pickup (?:photos?|photographs?)|pre[- ]packing (?:photos?|photographs?)',
+})
 # Phase 3.1: rewrite compound nouns so "computer servers" is one cargo, not two.
 COMPOUND=[(r'\bcomputer (servers?|monitors?)\b',r'\1'),(r'\bnetwork(?:ing)? switch(?:es)?\b','switches'),(r'\bnetwork(?:ing)? routers?\b','routers'),(r'\b(laptop|desktop) computers?\b',r'\1s')]
 NUMBER={w:i for i,w in enumerate('one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(),1)}
@@ -13,7 +21,7 @@ HARD=r'must|mandatory|required|requires?|requirement|need(?:s|ed)?|essential|nec
 SOFT=r'preferred|prefer|ideally|nice to have|if possible|would like'
 NEG=r"not|no|without|optional|don't|do not"
 # Words that signal a handling requirement; if a clause has one but no recognised capability, ask rather than drop it.
-CUE=r'shock\w*|vibration|static|esd|crat\w*|enclos\w*|custody|sealed|packing|packaging|wrap\w*|handlers?|loading|rack\w*'
+CUE=r'shock\w*|vibration|static|esd|crat\w*|enclos\w*|custody|sealed|packing|packaging|wrap\w*|handlers?|loading|rack\w*|upright|condition photos?'
 WEEKDAY=r'monday|tuesday|wednesday|thursday|friday|saturday|sunday'
 TIME=r'\b(?:on\s+)?((?:day after tomorrow|today|tomorrow|tonight|next week|this week|'+WEEKDAY+r'|\d{4}-\d{2}-\d{2})(?:\s+(?:morning|afternoon|evening|night))?|morning|afternoon|evening)\b'
 
@@ -30,8 +38,8 @@ class Fields(BaseModel):
     declared_value_band:Literal['low','medium','high']|None=None
     declared_value_inr:FiniteFloat|None=Field(None,ge=0)
     time_window_text:str|None=Field(None,max_length=200)
-    required_capabilities:list[str]=Field(default_factory=list,max_length=9)
-    preferred_capabilities:list[str]=Field(default_factory=list,max_length=9)
+    required_capabilities:list[str]=Field(default_factory=list,max_length=len(CAP))
+    preferred_capabilities:list[str]=Field(default_factory=list,max_length=len(CAP))
 class ParseRequest(BaseModel):
     model_config=ConfigDict(extra='forbid')
     text:str=Field('',max_length=4000)
@@ -123,7 +131,7 @@ def parse(req,ref):
     f=fields.model_dump(); cats={r['code']:r['in_scope'] for r in ref['cargo_category']}; caps={r['code'] for r in ref['handling_capability']}; locs={r['locality_id'] for r in ref['locality']}
     if f['cargo_category'] not in cats: issues['cargo_category']='Select a supported cargo category.'
     for k in ('pickup_locality_id','destination_locality_id'):
-        if f[k] not in locs: issues.setdefault(k,'Select a Chennai locality.')
+        if f[k] not in locs: issues.setdefault(k,'Select a supported city or locality.')
     if f['pickup_locality_id'] and f['pickup_locality_id']==f['destination_locality_id']: issues['destination_locality_id']='Confirm distinct pickup and destination.'
     if f['quantity'] is None: issues['quantity']='How many items?'
     if f['unit_weight_kg'] is not None and f['quantity'] is not None:
@@ -134,4 +142,4 @@ def parse(req,ref):
     if not f['dimensions_cm'] or any(x<=0 for x in f['dimensions_cm']): issues['dimensions_cm']='Provide packed dimensions (length, width, height).'
     if (set(f['required_capabilities'])|set(f['preferred_capabilities']))-caps or set(f['required_capabilities'])&set(f['preferred_capabilities']): issues['required_capabilities']='Confirm valid, non-overlapping handling codes.'
     status='out_of_scope' if unsupported or cats.get(f['cargo_category']) is False else 'clarification_required' if issues or intent!='recommendation' else 'validated'
-    return {'intent':intent,'status':status,'shipment':f,'clarifications':list(issues.values()),'warnings':warnings,'out_of_scope_codes':unsupported,'guidance':[r for r in ref['cargo_handling_guidance'] if r['cargo_code']==f['cargo_category']], 'parser_version':'rules-1.1'}
+    return {'intent':intent,'status':status,'shipment':f,'clarifications':list(issues.values()),'warnings':warnings,'out_of_scope_codes':unsupported,'guidance':[r for r in ref['cargo_handling_guidance'] if r['cargo_code']==f['cargo_category']], 'parser_version':'rules-1.2'}

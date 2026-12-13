@@ -47,11 +47,13 @@ def client(monkeypatch):
         yield c
 
 
-def run(c):
+def run(c, min_eligible=1):
     sid = c.post('/api/v1/shipments', json={'text': 'Move 2 servers from Guindy to Adyar. Each weighs 25 kg. '
                                                     '60 x 45 x 20 cm. Shock protection required.'}).json()['shipment_id']
-    return c.post('/api/v1/providers/recommendations', json={'shipment_id': sid, 'mode': 'synthetic',
-                                                             'as_of': '2026-12-01'}).json()
+    result = c.post('/api/v1/providers/recommendations', json={'shipment_id': sid}).json()
+    if len(result['eligible']) < min_eligible:
+        pytest.skip('requires a published provider eligible for this shipment')
+    return result
 
 
 ADMIN = {'Authorization': 'Bearer test-admin-token'}
@@ -66,6 +68,9 @@ def test_request_lifecycle(client):
     assert created.status_code == 201
     ref = created.json()['reference']
     assert created.json()['status'] == 'SUBMITTED' and created.json()['contact'] == {'name': 'D…', 'email': 'd…@example.com'}
+    lookup = f'/api/v1/admin/requests/{ref.lower()}'
+    assert client.get(lookup).status_code == 401
+    assert client.get(lookup, headers=ADMIN).json() == created.json()
     status = lambda s, note=None, h=ADMIN: client.post(f'/api/v1/requests/{ref}/status', json={'status': s, 'note': note}, headers=h)
     assert status('UNDER_REVIEW', h={}).status_code == 401
     assert status('UNDER_REVIEW', h={'Authorization': 'Bearer wrong'}).status_code == 401
@@ -82,7 +87,8 @@ def test_request_lifecycle(client):
 def test_request_rules(client):
     r = run(client)
     post = lambda body: client.post('/api/v1/requests', json={'run_id': r['run_id'], **body})
-    assert post({'provider_id': r['excluded'][0]['provider_id']}).json()['error']['code'] == 'PROVIDER_EXCLUDED'
+    if r['excluded']:
+        assert post({'provider_id': r['excluded'][0]['provider_id']}).json()['error']['code'] == 'PROVIDER_EXCLUDED'
     assert post({'provider_id': 'PRV-S-9999'}).json()['error']['code'] == 'PROVIDER_NOT_IN_RUN'
     if r['unconfirmed']:
         u = r['unconfirmed'][0]['provider_id']

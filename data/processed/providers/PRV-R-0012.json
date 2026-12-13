@@ -1,0 +1,88 @@
+{
+  "provider_id": "PRV-R-0012",
+  "name": "Agarwal Packers and Movers Ltd.",
+  "description": "Office relocation and packing and moving services from Mumbai and Delhi.",
+  "record_status": "active",
+  "data_status": "source_listed",
+  "source_ids": [
+    "SRC-R-30",
+    "SRC-R-31"
+  ],
+  "contact": {
+    "website": "https://www.agarwalpackers.com/"
+  },
+  "documents": [],
+  "last_updated_at": "2026-12-12T00:00:00Z",
+  "routes": [
+    {
+      "origin_city_id": "mumbai",
+      "destination_city_id": "chennai",
+      "source_id": "SRC-R-30",
+      "observed_at": "2026-12-12",
+      "scope": "Intercity packing and moving. Confirm specialist cargo handling and exact addresses directly."
+    },
+    {
+      "origin_city_id": "mumbai",
+      "destination_city_id": "hyderabad",
+      "source_id": "SRC-R-30",
+      "observed_at": "2026-12-12",
+      "scope": "Intercity packing and moving. Confirm specialist cargo handling and exact addresses directly."
+    },
+    {
+      "origin_city_id": "mumbai",
+      "destination_city_id": "bengaluru",
+      "source_id": "SRC-R-30",
+      "observed_at": "2026-12-12",
+      "scope": "Intercity packing and moving. Confirm specialist cargo handling and exact addresses directly."
+    },
+    {
+      "origin_city_id": "mumbai",
+      "destination_city_id": "pune",
+      "source_id": "SRC-R-30",
+      "observed_at": "2026-12-12",
+      "scope": "Intercity packing and moving. Confirm specialist cargo handling and exact addresses directly."
+    },
+    {
+      "origin_city_id": "mumbai",
+      "destination_city_id": "new_delhi",
+      "source_id": "SRC-R-30",
+      "observed_at": "2026-12-12",
+      "scope": "Intercity packing and moving. Confirm specialist cargo handling and exact addresses directly."
+    },
+    {
+      "origin_city_id": "new_delhi",
+      "destination_city_id": "chennai",
+      "source_id": "SRC-R-31",
+      "observed_at": "2026-12-12",
+      "scope": "Intercity packing and moving. Confirm specialist cargo handling and exact addresses directly."
+    },
+    {
+      "origin_city_id": "new_delhi",
+      "destination_city_id": "hyderabad",
+      "source_id": "SRC-R-31",
+      "observed_at": "2026-12-12",
+      "scope": "Intercity packing and moving. Confirm specialist cargo handling and exact addresses directly."
+    },
+    {
+      "origin_city_id": "new_delhi",
+      "destination_city_id": "bengaluru",
+      "source_id": "SRC-R-31",
+      "observed_at": "2026-12-12",
+      "scope": "Intercity packing and moving. Confirm specialist cargo handling and exact addresses directly."
+    },
+    {
+      "origin_city_id": "new_delhi",
+      "destination_city_id": "pune",
+      "source_id": "SRC-R-31",
+      "observed_at": "2026-12-12",
+      "scope": "Intercity packing and moving. Confirm specialist cargo handling and exact addresses directly."
+    },
+    {
+      "origin_city_id": "new_delhi",
+      "destination_city_id": "mumbai",
+      "source_id": "SRC-R-31",
+      "observed_at": "2026-12-12",
+      "scope": "Intercity packing and moving. Confirm specialist cargo handling and exact addresses directly."
+    }
+  ]
+}

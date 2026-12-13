@@ -46,7 +46,7 @@ def evaluate(engine, embedder) -> dict:
     return {'embedding_model': embedder.name, 'chunks': len(rows), 'capability_queries': len(caps),
             'provider_filtered': {'queries': len(per_provider), **{k: mean(per_provider, k) for k in ('R@1', 'R@3', 'MRR')}},
             'global': {'queries': len(global_), **{k: mean(global_, k) for k in ('R@10', 'P@5', 'MRR')}},
-            'labels': 'curator chunk_tags of synthetic documents (not independent annotation)',
+            'labels': 'curator chunk tags (not independent annotation)',
             'warning': 'lexical hashing baseline, not the semantic model' if embedder.name.startswith('hashing') else None}
 
 

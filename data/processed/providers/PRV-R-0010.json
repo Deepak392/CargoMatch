@@ -1,0 +1,52 @@
+{
+  "provider_id": "PRV-R-0010",
+  "name": "Fast Pack & Move",
+  "description": "Intercity packing and moving from Hyderabad.",
+  "record_status": "active",
+  "data_status": "source_listed",
+  "source_ids": [
+    "SRC-R-28"
+  ],
+  "contact": {
+    "website": "https://www.fastpackandmove.com/"
+  },
+  "documents": [],
+  "last_updated_at": "2026-12-12T00:00:00Z",
+  "routes": [
+    {
+      "origin_city_id": "hyderabad",
+      "destination_city_id": "chennai",
+      "source_id": "SRC-R-28",
+      "observed_at": "2026-12-12",
+      "scope": "Intercity packing and moving from Hyderabad. Confirm cargo and access requirements when requesting a quote."
+    },
+    {
+      "origin_city_id": "hyderabad",
+      "destination_city_id": "bengaluru",
+      "source_id": "SRC-R-28",
+      "observed_at": "2026-12-12",
+      "scope": "Intercity packing and moving from Hyderabad. Confirm cargo and access requirements when requesting a quote."
+    },
+    {
+      "origin_city_id": "hyderabad",
+      "destination_city_id": "pune",
+      "source_id": "SRC-R-28",
+      "observed_at": "2026-12-12",
+      "scope": "Intercity packing and moving from Hyderabad. Confirm cargo and access requirements when requesting a quote."
+    },
+    {
+      "origin_city_id": "hyderabad",
+      "destination_city_id": "mumbai",
+      "source_id": "SRC-R-28",
+      "observed_at": "2026-12-12",
+      "scope": "Intercity packing and moving from Hyderabad. Confirm cargo and access requirements when requesting a quote."
+    },
+    {
+      "origin_city_id": "hyderabad",
+      "destination_city_id": "new_delhi",
+      "source_id": "SRC-R-28",
+      "observed_at": "2026-12-12",
+      "scope": "Intercity packing and moving from Hyderabad. Confirm cargo and access requirements when requesting a quote."
+    }
+  ]
+}

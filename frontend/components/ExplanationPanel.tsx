@@ -31,11 +31,10 @@ export default function ExplanationPanel({runId, providerIds, mode = "explain", 
   const evidence = Object.fromEntries(data.evidence.map(i => [i.id, i]));
   const grouped = claimsByProvider(data.claims);
   const ai = data.status !== "fallback";
-  return <div className="rounded-xl border border-slate-200 bg-slate-50 p-4" data-testid="explanation">
+  return <div className="evidence-panel" data-testid="explanation">
     <div className="flex flex-wrap items-center gap-2">
       <Badge tone={ai ? "teal" : "slate"}>{data.label}</Badge>
       {data.status === "partially_grounded" && <Badge tone="amber" title="Some generated statements were removed because the evidence did not support them">Some statements removed</Badge>}
-      {data.model && <span className="text-xs text-slate-500">{data.model}</span>}
     </div>
     {data.summary.replace(/\.$/, "") !== data.label && <p className="mt-3">{data.summary}</p>}
     {data.question && <p className="mt-2 text-sm text-slate-600">Question: “{data.question}”</p>}
@@ -45,14 +44,14 @@ export default function ExplanationPanel({runId, providerIds, mode = "explain", 
         <div className="flex items-start justify-between gap-3"><span>{c.text}</span><Badge tone={KIND[c.kind].tone}>{KIND[c.kind].label}</Badge></div>
         {c.evidence_ids.length > 0 && <div className="mt-2 flex flex-wrap gap-1">{c.evidence_ids.map(id =>
           <button key={id} onClick={() => setOpen(open === id ? null : id)} aria-expanded={open === id}
-            className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs ring-1 ring-slate-300 hover:bg-slate-200">{id}</button>)}</div>}
+            className="evidence-chip">{id}</button>)}</div>}
         {c.evidence_ids.includes(open ?? "") && evidence[open!] && <EvidenceView item={evidence[open!]} />}
       </li>)}</ul>
     </div>)}
     {data.missing_information.length > 0 && <div className="mt-4"><h4 className="text-sm font-semibold">Not documented</h4>
       <ul className="list-disc pl-5 text-sm text-slate-700">{data.missing_information.map(m => <li key={m}>{m}</li>)}</ul></div>}
     <p className="mt-4 text-xs text-slate-500">{data.notes.join(" ")}</p>
-    <form className="mt-4 flex gap-2" onSubmit={e => { e.preventDefault(); if (question.trim()) load(question.trim()); }}>
+    <form className="mt-4 flex flex-col gap-2 sm:flex-row" onSubmit={e => { e.preventDefault(); if (question.trim()) load(question.trim()); }}>
       <input className={input} maxLength={500} placeholder="Ask about the evidence, e.g. “Is anti-static packing documented?”" value={question} onChange={e => setQuestion(e.target.value)} aria-label="Follow-up question" />
       <button className={btnPrimary} disabled={busy || !question.trim()}>{busy ? "…" : "Ask"}</button>
     </form>

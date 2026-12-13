@@ -217,7 +217,7 @@ def test_factory_unconfigured_raises(monkeypatch):
         get_llm()
 
 
-def test_only_llm_package_imports_vendor_sdk():
+def test_only_llm_package_imports_gemini_sdk():
     import ast
     from pathlib import Path
     app_dir = Path(__file__).resolve().parents[1] / 'app'
@@ -225,9 +225,14 @@ def test_only_llm_package_imports_vendor_sdk():
         if py.parent.name == 'llm':
             continue
         for node in ast.walk(ast.parse(py.read_text())):
-            mods = [a.name for a in node.names] if isinstance(node, ast.Import) else \
-                [node.module or ''] if isinstance(node, ast.ImportFrom) else []
-            assert not any(m.startswith('google') for m in mods), py
+            if isinstance(node, ast.Import):
+                imports = [alias.name for alias in node.names]
+            elif isinstance(node, ast.ImportFrom):
+                imports = [node.module, *(f'{node.module}.{alias.name}' for alias in node.names)]
+            else:
+                continue
+            assert not any(name and (name == 'google.genai' or name.startswith('google.genai.'))
+                           for name in imports), py
 
 
 def test_schema_sent_to_gemini_has_no_additional_properties():

@@ -9,14 +9,23 @@ def test_repeat_import_and_api():
     from fastapi.testclient import TestClient
     root=Path(os.getenv('CARGOMATCH_DATA_ROOT','/app/data'))
     ingest(root); result=ingest(root)
-    assert result=={'changed':0,'deleted':0,'providers':90}  # 30 v1 + 60 v2 synthetic providers
+    assert result == {'changed': 0, 'deleted': 0, 'providers': 12}
     client=TestClient(app)
     assert client.get('/api/v1/reference/cargo').status_code==200
-    response=client.get('/api/v1/providers?mode=synthetic&limit=100')
-    assert response.status_code==200 and len(response.json())==84  # 90 minus 3 inactive, 3 pending review
-    assert all(p['data_status']=='synthetic' for p in response.json())
-    assert client.get('/api/v1/providers/PRV-S-0030').status_code==404
-    assert client.get('/api/v1/providers/PRV-S-0001').json()['vehicle']
+    response = client.get('/api/v1/providers')
+    assert response.status_code == 200 and len(response.json()) == 12
+    assert all(row['data_status'] == 'source_listed' for row in response.json())
+    assert client.get('/api/v1/providers?mode=synthetic').status_code == 422
+    detail = client.get('/api/v1/providers/PRV-R-0001')
+    assert detail.status_code == 200 and detail.json()['data_status'] == 'source_listed'
+    assert detail.json()['sources'][0]['url'].startswith('https://')
+    assert len(detail.json()['routes']) == 30
+    outbound = client.get('/api/v1/providers', params={'origin': 'chennai', 'destination': 'bengaluru'})
+    inbound = client.get('/api/v1/providers', params={'origin': 'bengaluru', 'destination': 'chennai'})
+    assert {p['provider_id'] for p in outbound.json()} == {'PRV-R-0001', 'PRV-R-0003', 'PRV-R-0005'}
+    assert {p['provider_id'] for p in inbound.json()} == {'PRV-R-0001', 'PRV-R-0005'}
+    assert client.get('/api/v1/providers', params={'origin': 'chennai', 'destination': 'chennai'}).status_code == 422
+    assert client.get('/api/v1/providers/PRV-S-0001').status_code == 404
 
 
 def test_shipment_api_contract():
@@ -47,13 +56,16 @@ def test_recommendation_api_contract():
     client=TestClient(app)
     text='Move 2 servers from Egmore to T Nagar. Each weighs 25 kg. 30 x 40 x 50 cm. Enclosed transport required.'
     sid=client.post('/api/v1/shipments',json={'text':text}).json()['shipment_id']
-    body={'shipment_id':sid,'mode':'synthetic','as_of':'2026-12-01'}
+    body={'shipment_id':sid,'as_of':'2026-12-12'}
     first=client.post('/api/v1/providers/recommendations',json=body)
     assert first.status_code==201
     run=first.json()
-    excluded={e['provider_id']:e['reasons'] for e in run['excluded']}
-    assert excluded['PRV-S-0001']==['ENCLOSED_VEHICLE_UNAVAILABLE']
-    assert all(e['provider_id']!='PRV-S-0001' for e in run['eligible'])
+    assert run['mode'] == 'real'
+    assert run['counts']['eligible'] + run['counts']['unconfirmed'] + run['counts']['excluded'] > 0
+    assert any(entry['data_status'] == 'source_listed' for key in ('eligible', 'unconfirmed', 'excluded') for entry in run[key])
+    assert client.post('/api/v1/providers/recommendations', json={**body, 'mode': 'synthetic'}).status_code == 422
+    evidence = client.post('/api/v1/evidence/retrieve', json={'shipment_id': sid, 'provider_ids': ['PRV-R-0001']})
+    assert evidence.status_code == 200
     again=client.post('/api/v1/providers/recommendations',json=body).json()
     strip=lambda r:{k:v for k,v in r.items() if k not in ('run_id','created_at','latency_ms')}
     assert strip(again)==strip(run)

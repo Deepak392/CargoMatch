@@ -1,7 +1,4 @@
-"""Phase 5 unit tests: chunking, embedder contract, graph corroboration signal, HYBRID ranking, dataset v2,
-rubric-label cross-check, and static checks of the graph sync statements. No Neo4j or model download needed."""
-import importlib.util
-import json
+"""Unit tests for passage indexing, embeddings, graph corroboration and ranking."""
 import math
 from datetime import date
 from pathlib import Path
@@ -130,47 +127,3 @@ def test_sync_statements_reference_known_data_and_are_parameterised():
     for cypher, key in STATEMENTS:
         assert ('$rows' in cypher) == (key is not None)
         assert "'" not in cypher.replace("'zone'", '').replace("'locality'", '')  # no inlined values
-
-
-# ---------- synthetic dataset v2 ----------
-GEN = Path(__file__).resolve().parents[2] / 'scripts' / 'generate_data_v2.py'
-
-
-@pytest.mark.skipif(not GEN.exists(), reason='generator not mounted in this container')
-def test_v2_files_match_generator():
-    spec = importlib.util.spec_from_file_location('gen_v2', GEN)
-    gen = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(gen)
-    import random
-    ref = json.loads((ROOT / 'reference/taxonomy.json').read_text())
-    by_zone = {}
-    for loc in ref['locality']:
-        by_zone.setdefault(loc['zone_id'], []).append(loc['locality_id'])
-    rng = random.Random(gen.SEED)
-    for i in range(31, 91):
-        rec, _ = gen.build(i, rng, {z: sorted(v) for z, v in by_zone.items()})
-        assert json.loads((ROOT / f'synthetic/providers/PRV-S-{i:04d}.json').read_text()) == rec
-
-
-def test_v2_records_are_unmistakably_synthetic():
-    for i in range(31, 91):
-        r = json.loads((ROOT / f'synthetic/providers/PRV-S-{i:04d}.json').read_text())
-        assert r['name'].startswith('Synthetic Carrier ') and r['data_status'] == 'synthetic'
-        assert 'fictional' in r['documents'][0]['text'] and not r.get('contact')
-
-
-# ---------- relevance labels cross-check ----------
-def test_rubric_labels_agree_with_engine_eligibility():
-    """Two independent implementations (rubric_labeller vs eligibility) must agree on who is relevant at all."""
-    from app.recommendation.evaluate import AS_OF as EVAL_DATE, queries
-    judg = json.loads((ROOT / 'evaluation/relevance_judgments_v1.json').read_text())['judgments']
-    providers, zones, _ = load(ROOT)
-    ctx = Context(EVAL_DATE, zones)
-    for qid, _, s in queries(ROOT):
-        eligible = {e['provider_id'] for e in rank(providers, s, ctx)['eligible']}
-        assert eligible == {p for p, g in judg[qid].items() if g > 0}, qid
-
-
-def test_labels_file_states_its_provenance():
-    meta = json.loads((ROOT / 'evaluation/relevance_judgments_v1.json').read_text())
-    assert meta['labeller'].startswith('Claude') and 'not judgement-independent' in meta['independent_of_ranker']

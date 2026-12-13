@@ -27,9 +27,11 @@ def client(monkeypatch):
 
 def make_run(c):
     sid = c.post('/api/v1/shipments', json={'text': TEXT}).json()['shipment_id']
-    run = c.post('/api/v1/providers/recommendations', json={'shipment_id': sid, 'mode': 'synthetic',
-                                                            'as_of': '2026-12-01'}).json()
-    return run, [e['provider_id'] for e in run['eligible'][:2]]
+    run = c.post('/api/v1/providers/recommendations', json={'shipment_id': sid}).json()
+    top = [e['provider_id'] for e in run['eligible'][:2]]
+    if len(top) < 2:
+        pytest.skip('requires two published providers eligible for this shipment')
+    return run, top
 
 
 def use_llm(monkeypatch, responder):
@@ -59,7 +61,7 @@ def test_grounded_explanation_persisted_and_ranking_unchanged(client, monkeypatc
     fake = use_llm(monkeypatch, respond)
     r = client.post('/api/v1/graphrag/explain', json={'run_id': run['run_id'], 'provider_ids': top})
     b = r.json()
-    assert r.status_code == 201 and b['status'] == 'grounded' and b['model'] == 'fake-llm'
+    assert r.status_code == 201 and b['status'] == 'grounded' and 'model' not in b
     assert b['claims'][0]['evidence'][0]['source_id']
     assert 'ONLY the evidence' in fake.calls[0]['system']
     again = client.get(f"/api/v1/explanations/{b['explanation_id']}").json()
@@ -121,5 +123,5 @@ def test_errors(client):
 def test_real_gemini_output_passes_validator(client):
     run, top = make_run(client)
     b = client.post('/api/v1/graphrag/explain', json={'run_id': run['run_id'], 'provider_ids': top}).json()
-    print(json.dumps({k: b[k] for k in ('status', 'model', 'latency_ms', 'validation')}, indent=1))
+    print(json.dumps({k: b[k] for k in ('status', 'latency_ms', 'validation')}, indent=1))
     assert b['status'] in ('grounded', 'partially_grounded'), b['validation']
