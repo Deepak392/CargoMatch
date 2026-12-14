@@ -20,6 +20,7 @@ from app.api.routes.admin_auth import router as admin_auth_router
 from app.api.routes.catalogue_admin import router as catalogue_admin_router
 from app.api.routes.dispatch import router as dispatch_router
 from app.api.routes.dispatch import driver_router, tracking_router
+from app.api.routes.tracking_demo import router as tracking_demo_router
 from app.core.accounts import SESSION_COOKIE
 from app.core.config import settings
 from app.core.security import ADMIN_COOKIE
@@ -69,6 +70,7 @@ def create_app():
     app.include_router(dispatch_router)
     app.include_router(driver_router)
     app.include_router(tracking_router)
+    app.include_router(tracking_demo_router)
     @app.get("/api/v1/info")
     def info():
         return {"name":"CargoMatch", "phase":7, "prototype":True}

@@ -26,7 +26,7 @@
 
 	@read_api {
 		method GET HEAD
-		path /health /api/v1/reference/* /api/v1/providers /api/v1/providers/PRV-R-*
+		path /health /api/v1/reference/* /api/v1/providers /api/v1/providers/PRV-R-* /api/v1/tracking-demo/places
 	}
 	handle @read_api {
 		import guest_api
@@ -49,6 +49,17 @@
 			max_size 32KB
 		}
 		import account_api
+	}
+
+	@trip_estimate {
+		method POST
+		path /api/v1/tracking-demo/estimate
+	}
+	handle @trip_estimate {
+		request_body {
+			max_size 2KB
+		}
+		import guest_api
 	}
 
 	@provider_evidence {

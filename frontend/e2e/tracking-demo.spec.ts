@@ -31,3 +31,29 @@ test("sample tracking advances to delivery without sending driver updates", asyn
   expect(tileRequests).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
 });
+
+test("a Chennai estimate changes the mapped route and keeps the phone number in the browser", async ({page}) => {
+  await page.goto("/requests/tracking-demo");
+  await page.getByLabel("Pickup location").selectOption("guindy");
+  await page.getByLabel("Drop-off location").selectOption("adyar");
+  await page.getByLabel("Handling").selectOption("protective");
+  const phone = page.getByLabel("Phone number");
+  await phone.fill("123");
+  const calculate = page.getByRole("button", {name: "Calculate ETA and fare"});
+  await calculate.click();
+  await expect(page.getByRole("alert").filter({hasText: "valid 10-digit Indian mobile number"})).toBeVisible();
+
+  await phone.fill("9876543210");
+  const estimateResponse = page.waitForResponse(response => response.url().endsWith("/tracking-demo/estimate"));
+  await calculate.click();
+  const response = await estimateResponse;
+  expect(response.ok()).toBe(true);
+  expect(response.request().postDataJSON()).toEqual({pickup_id: "guindy", dropoff_id: "adyar", handling: "protective"});
+  await expect(phone).toHaveValue("");
+  const estimate = page.getByRole("region", {name: "Trip estimate"});
+  await expect(estimate.getByText("Drop-off ETA from now")).toBeVisible();
+  await expect(estimate.getByText("Protective packing", {exact: true})).toBeVisible();
+  await expect(page.getByRole("region", {name: "Shipment map"}).getByText("Guindy → Adyar", {exact: true})).toBeVisible();
+  await expect(page.getByRole("region", {name: "Shipment map"}).getByText("Pickup ETA", {exact: true})).toBeVisible();
+  await expect(page.getByLabel("Route map of the sample shipment").locator("path[stroke-dasharray]")).toBeVisible();
+});

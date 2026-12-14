@@ -27,6 +27,20 @@ async function call<T>(path: string, init?: RequestInit & {timeoutMs?: number; s
 const post = <T,>(path: string, data: unknown, timeoutMs?: number, credentials?: RequestCredentials) =>
   call<T>(path, {method: "POST", body: JSON.stringify(data), timeoutMs, credentials});
 
+export type TrackingDemoPlace = {id: string; name: string};
+export type TrackingDemoEstimate = {
+  pickup: {name: string; point: TrackingPoint};
+  dropoff: {name: string; point: TrackingPoint};
+  driver: {base: string; point: TrackingPoint; candidate_count: number};
+  route: {approach: TrackingPoint[]; delivery: TrackingPoint[]};
+  pickup_seconds: number; delivery_seconds: number; loading_minutes: number; delivery_meters: number;
+  price: {base: number; distance: number; drive_time: number; protective_handling: number; total: number;
+    per_km: number; per_driving_minute: number};
+};
+export const getTrackingDemoPlaces = () => call<TrackingDemoPlace[]>("api/v1/tracking-demo/places");
+export const estimateTrackingDemo = (pickup_id: string, dropoff_id: string, handling: "standard" | "protective") =>
+  post<TrackingDemoEstimate>("api/v1/tracking-demo/estimate", {pickup_id, dropoff_id, handling});
+
 export function getPushSettings() {
   return call<{public_key: string | null; registered: string[]}>("/api/v1/dashboard/push", {credentials: "include"});
 }

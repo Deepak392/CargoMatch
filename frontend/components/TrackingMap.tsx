@@ -7,7 +7,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 
 export type Point = {lat: number; lng: number};
 type MapProps = {origin: Point; pickup: Point; delivery: Point; driver: Point | null; sample?: boolean;
-  route?: {approach: Point[]; delivery: Point[]}};
+  route?: {approach: Point[]; delivery: Point[]}; routeLabel?: string};
 const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
 const mapId = process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID || "DEMO_MAP_ID";
 export const trackingPinColors = {driver: "#1d4ed8", pickup: "#18714f", delivery: "#a34c10"};
@@ -200,6 +200,7 @@ export default function TrackingMap(props: MapProps) {
   const googleKey = props.sample || googleUnavailable ? undefined : apiKey;
   return <>
     {googleKey ? <GoogleMap {...props} keyValue={googleKey} fallback={fallback} /> : <RouteMap {...props} />}
-    <p className="px-4 pt-2 text-xs text-slate-600">{googleKey ? "Map data Google Maps" : props.sample ? "Sample road route · Guindy to Adyar" : "Position view · Pickup, delivery, and latest driver location"}</p>
+    <p className="px-4 pt-2 text-xs text-slate-600">{googleKey ? "Map data Google Maps" : props.sample
+      ? props.routeLabel ?? "Sample road route · Chennai" : "Position view · Pickup, delivery, and latest driver location"}</p>
   </>;
 }
