@@ -3,8 +3,9 @@ import secrets
 
 from fastapi import APIRouter, Depends, Header, Request, Response
 from redis.exceptions import RedisError
+from sqlalchemy.exc import SQLAlchemyError
 
-from app.core.accounts import TOKEN, redis_client, require_site_origin
+from app.core.accounts import TOKEN, require_site_origin, revoke_account_state, save_account_state
 from app.core.config import settings
 from app.core.security import (ADMIN_COOKIE, ADMIN_SESSION_TTL, admin_session_key, admin_session_proof,
                                admin_sessions_unavailable, has_admin_session, require_admin_token)
@@ -28,12 +29,9 @@ def sign_in(request: Request, response: Response, authorization: str | None = He
     previous = request.cookies.get(ADMIN_COOKIE, '')
     token = secrets.token_urlsafe(32)
     try:
-        with redis_client() as redis, redis.pipeline() as transaction:
-            if TOKEN.fullmatch(previous):
-                transaction.delete(admin_session_key(previous))
-            transaction.setex(admin_session_key(token), ADMIN_SESSION_TTL, admin_session_proof(token))
-            transaction.execute()
-    except RedisError as exc:
+        save_account_state(admin_session_key(token), admin_session_proof(token), ADMIN_SESSION_TTL,
+                           replace_key=admin_session_key(previous) if TOKEN.fullmatch(previous) else None)
+    except (RedisError, SQLAlchemyError) as exc:
         raise admin_sessions_unavailable() from exc
     response.set_cookie(ADMIN_COOKIE, token, max_age=ADMIN_SESSION_TTL, **cookie_options())
 
@@ -43,8 +41,7 @@ def sign_out(request: Request, response: Response):
     token = request.cookies.get(ADMIN_COOKIE, '')
     if TOKEN.fullmatch(token):
         try:
-            with redis_client() as redis:
-                redis.delete(admin_session_key(token))
-        except RedisError as exc:
+            revoke_account_state(admin_session_key(token))
+        except (RedisError, SQLAlchemyError) as exc:
             raise admin_sessions_unavailable() from exc
     response.delete_cookie(ADMIN_COOKIE, **cookie_options())

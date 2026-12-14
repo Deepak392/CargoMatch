@@ -8,7 +8,7 @@ COPY frontend/app ./app
 COPY frontend/components ./components
 COPY frontend/lib ./lib
 COPY frontend/public ./public
-ENV NEXT_PUBLIC_API_URL=/ NEXT_PUBLIC_PUBLIC_DEMO=1 NEXT_TELEMETRY_DISABLED=1
+ENV NEXT_PUBLIC_API_URL=/ NEXT_PUBLIC_PUBLIC_DEMO=1 NEXT_PUBLIC_HOSTED_ADMIN=1 NEXT_TELEMETRY_DISABLED=1
 RUN printf 'export default { output: "standalone" };\n' > next.config.mjs && npm run build
 
 FROM caddy:2.11.2-alpine AS gateway
@@ -34,7 +34,7 @@ RUN install -m 0755 /usr/local/bin/caddy /tmp/caddy \
     && mv -f /tmp/caddy /usr/local/bin/caddy \
     && useradd --create-home cargo && chown -R cargo:cargo /app/web
 USER cargo
-ENV PYTHONUNBUFFERED=1 NEXT_TELEMETRY_DISABLED=1 CARGOMATCH_EMBEDDER=hashing NEO4J_URI="" \
+ENV PYTHONUNBUFFERED=1 NEXT_TELEMETRY_DISABLED=1 CARGOMATCH_EMBEDDER=hashing NEO4J_URI="" CARGOMATCH_HOSTED_ADMIN=1 \
     CARGOMATCH_API_UPSTREAM=127.0.0.1:8000 CARGOMATCH_WEB_UPSTREAM=127.0.0.1:3000
 EXPOSE 8080
 CMD ["bash", "/app/deploy/start-cloud-demo.sh"]

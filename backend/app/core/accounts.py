@@ -42,6 +42,16 @@ def save_account_state(key, value, ttl, replace_key=None):
         transaction.execute()
 
 
+def read_account_state(key):
+    if settings.cloud_demo_database_url:
+        with engine.connect() as c:
+            return c.execute(select(account_state.c.value).where(
+                account_state.c.key == key, account_state.c.expires_at > datetime.now(timezone.utc)
+            )).scalar_one_or_none()
+    with redis_client() as redis:
+        return redis.get(key)
+
+
 def consume_account_state(key):
     if settings.cloud_demo_database_url:
         with engine.begin() as c:

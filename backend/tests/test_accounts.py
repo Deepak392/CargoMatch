@@ -1,5 +1,6 @@
 """Account access and the Google callback with the external exchange mocked."""
 import os
+import secrets
 from urllib.parse import parse_qs, urlparse
 from uuid import uuid4
 
@@ -78,7 +79,8 @@ def test_google_exchange_error_has_a_retryable_outcome(monkeypatch, google_error
 def test_account_activity_is_private_and_sign_out_revokes_session(monkeypatch):
     monkeypatch.setattr(settings, 'google_client_id', 'test-client')
     monkeypatch.setattr(settings, 'google_client_secret', 'test-secret')
-    monkeypatch.setattr(settings, 'admin_token', 'test-admin')
+    admin_token = secrets.token_urlsafe(32)
+    monkeypatch.setattr(settings, 'admin_token', admin_token)
     owners = [f'account-test-{uuid4()}' for _ in range(2)]
     monkeypatch.setattr(accounts, 'verify_google', lambda code, attempt: {
         'google_subject': code, 'email': f'{code}@example.com', 'name': 'Test account',
@@ -132,7 +134,7 @@ def test_account_activity_is_private_and_sign_out_revokes_session(monkeypatch):
             assert second.get(f'/api/v1/requests/{ref}').status_code == 404
             assert guest.get(f'/api/v1/requests/{ref}').status_code == 404
             assert first.get(f'/api/v1/requests/{ref}').status_code == 200
-            assert guest.get(f'/api/v1/admin/requests/{ref}', headers={'Authorization': 'Bearer test-admin'}).status_code == 200
+            assert guest.get(f'/api/v1/admin/requests/{ref}', headers={'Authorization': 'Bearer ' + admin_token}).status_code == 200
             assert first.post('/api/v1/auth/sign-out', headers={'Origin': 'https://elsewhere.example'}).status_code == 403
             token = first.cookies.get(accounts.SESSION_COOKIE)
             assert first.post('/api/v1/auth/sign-out', headers=ORIGIN).status_code == 204

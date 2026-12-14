@@ -10,7 +10,7 @@ export FRONTEND_ORIGIN
 export GOOGLE_REDIRECT_URI
 
 alembic upgrade head
-python -m app.ingestion.load seed
+python -m app.ingestion.load seed --preserve-operator-edits
 python -m app.retrieval.index chunks
 python -m app.retrieval.index embed
 

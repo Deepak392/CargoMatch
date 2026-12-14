@@ -4,16 +4,21 @@ import hmac
 
 from fastapi import Header, HTTPException, Request
 from redis.exceptions import RedisError
+from sqlalchemy.exc import SQLAlchemyError
 
-from app.core.accounts import TOKEN, redis_client, require_site_origin
+from app.core.accounts import TOKEN, read_account_state, require_site_origin
 from app.core.config import settings
 
 ADMIN_COOKIE = 'cm_admin_session'
 ADMIN_SESSION_TTL = 3600
 
 
+def admin_configured():
+    return bool(settings.admin_token and (not settings.cloud_demo_database_url or TOKEN.fullmatch(settings.admin_token)))
+
+
 def require_admin_configured():
-    if not settings.admin_token:
+    if not admin_configured():
         raise HTTPException(503, detail={'code': 'ADMIN_DISABLED', 'message': 'Admin operations are disabled (ADMIN_TOKEN not set).'})
 
 
@@ -39,12 +44,11 @@ def admin_sessions_unavailable():
 
 def has_admin_session(request):
     token = request.cookies.get(ADMIN_COOKIE, '')
-    if not settings.admin_token or not TOKEN.fullmatch(token):
+    if not admin_configured() or not TOKEN.fullmatch(token):
         return False
     try:
-        with redis_client() as redis:
-            proof = redis.get(admin_session_key(token))
-    except RedisError as exc:
+        proof = read_account_state(admin_session_key(token))
+    except (RedisError, SQLAlchemyError) as exc:
         raise admin_sessions_unavailable() from exc
     return bool(proof and hmac.compare_digest(proof, admin_session_proof(token)))
 

@@ -62,6 +62,41 @@
 		import guest_api
 	}
 
+	@admin_sign_in {
+		expression `"{$CARGOMATCH_HOSTED_ADMIN:0}" == "1"`
+		method POST
+		path /api/v1/admin/auth/sign-in
+	}
+	handle @admin_sign_in {
+		header Cache-Control "private, no-store"
+		request_body {
+			max_size 4KB
+		}
+		reverse_proxy {$CARGOMATCH_API_UPSTREAM:api:8000}
+	}
+
+	@admin_api {
+		expression `"{$CARGOMATCH_HOSTED_ADMIN:0}" == "1"`
+		method GET HEAD POST
+		path /api/v1/admin/auth/session /api/v1/admin/auth/sign-out /api/v1/admin/catalogue /api/v1/admin/catalogue/* /api/v1/admin/dispatch /api/v1/admin/dispatch/* /api/v1/admin/requests /api/v1/admin/requests/* /api/v1/requests/*/status
+	}
+	handle @admin_api {
+		request_body {
+			max_size 32KB
+		}
+		import account_api
+	}
+
+	@admin_pages {
+		expression `"{$CARGOMATCH_HOSTED_ADMIN:0}" == "1"`
+		method GET HEAD
+		path /admin /admin/login /admin/catalogue /admin/dispatch /admin/requests
+	}
+	handle @admin_pages {
+		header Cache-Control "private, no-store"
+		reverse_proxy {$CARGOMATCH_WEB_UPSTREAM:frontend:3000}
+	}
+
 	@public_pages {
 		method GET HEAD
 		path / /how-it-works /coverage /providers /providers/PRV-R-* /about /ship /results/* /compare /requests/tracking-demo /status /dashboard

@@ -72,12 +72,17 @@ def rows(p):
         l,w,h=x.cargo_dims_cm or (None,None,None)
         yield m.vehicle,dict(**fact(x),vehicle_id=x.vehicle_id,vehicle_category=x.category,enclosed=x.enclosed,air_suspension=x.air_suspension,payload_kg=x.payload_kg,cargo_len_cm=l,cargo_wid_cm=w,cargo_hgt_cm=h)
     for x in p.documents: yield m.document,dict(**fact(x),document_id=x.document_id,title=x.title,document_type=x.document_type,text=x.text,chunk_tags=x.chunk_tags,content_hash=hashlib.sha256(x.text.encode()).hexdigest())
-def upsert(conn,t,row):
-    keys=[c.name for c in t.primary_key]; q=select(t).where(*(t.c[k]==row[k] for k in keys)); old=conn.execute(q).mappings().first()
+def upsert(conn,t,row,*,preserve_operator_edits=False):
+    keys=[c.name for c in t.primary_key]; q=select(t).where(*(t.c[k]==row[k] for k in keys))
+    if preserve_operator_edits and t is m.provider:
+        q = q.with_for_update()
+    old=conn.execute(q).mappings().first()
+    if preserve_operator_edits and t is m.provider and old is not None and old['last_updated_at'] > row['last_updated_at']:
+        row = {**row, **{field: old[field] for field in ('description', 'record_status', 'last_updated_at')}}
     if old is not None and all(old[k]==v for k,v in row.items()): return 0
     stmt=insert(t).values(**row); changes={k:stmt.excluded[k] for k in row if k not in keys}
     conn.execute(stmt.on_conflict_do_update(index_elements=keys,set_=changes) if changes else stmt.on_conflict_do_nothing(index_elements=keys)); return 1
-def ingest(root,mode='real',limit=None):
+def ingest(root,mode='real',limit=None,*,preserve_operator_edits=False):
     from app.db.session import engine
     started=datetime.now(UTC); jid=str(uuid4()); stats={'changed':0,'deleted':0,'providers':0}
     try:
@@ -98,9 +103,14 @@ def ingest(root,mode='real',limit=None):
                     if t is not m.provider:
                         keys=[c.name for c in t.primary_key]; keep={tuple(r[k] for k in keys) for r in incoming}
                         for old in conn.execute(select(t).where(t.c.provider_id==p.provider_id)).mappings():
+                            if preserve_operator_edits and (
+                                (t is m.provider_source and old['source_id'].startswith('SRC-OPS-')) or
+                                (t is m.vehicle and old['vehicle_id'].startswith('VEH-OPS-'))
+                            ):
+                                continue
                             if tuple(old[k] for k in keys) not in keep:
                                 conn.execute(delete(t).where(*(t.c[k]==old[k] for k in keys))); stats['deleted']+=1
-                    for row in incoming: stats['changed']+=upsert(conn,t,row)
+                    for row in incoming: stats['changed']+=upsert(conn,t,row,preserve_operator_edits=preserve_operator_edits)
                 stats['providers']+=1
             conn.execute(m.job.insert().values(job_id=jid,job_type=mode,status='succeeded',attempts=1,stats=stats,created_at=started,finished_at=datetime.now(UTC)))
     except Exception as exc:
@@ -109,10 +119,12 @@ def ingest(root,mode='real',limit=None):
     return stats
 
 def main():
-    p=argparse.ArgumentParser(); p.add_argument('action',choices=['validate','seed','check']); p.add_argument('--root',type=Path,default=Path('/app/data')); p.add_argument('--mode',choices=['real'],default='real'); p.add_argument('--limit',type=int); a=p.parse_args()
+    p=argparse.ArgumentParser(); p.add_argument('action',choices=['validate','seed','check']); p.add_argument('--root',type=Path,default=Path('/app/data')); p.add_argument('--mode',choices=['real'],default='real'); p.add_argument('--limit',type=int)
+    p.add_argument('--preserve-operator-edits', action='store_true')
+    a=p.parse_args()
     if a.limit is not None and a.limit<1: p.error('limit must be positive')
     if a.action=='validate': print(json.dumps({'valid':len(validate(a.root,a.mode,a.limit)[1])}))
-    elif a.action=='seed': print(json.dumps(ingest(a.root,a.mode,a.limit)))
+    elif a.action=='seed': print(json.dumps(ingest(a.root,a.mode,a.limit,preserve_operator_edits=a.preserve_operator_edits)))
     else:
         from app.db.session import engine
         with engine.connect() as c:
