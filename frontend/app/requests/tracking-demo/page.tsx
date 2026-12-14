@@ -29,8 +29,15 @@ const endFrame = 36;
 const stages = ["On the way to pickup", "At pickup", "In transit", "Delivered"];
 const inr = new Intl.NumberFormat("en-IN", {style: "currency", currency: "INR", maximumFractionDigits: 0});
 
-const etaLabel = (seconds: number) => seconds === 0 ? "At pickup" : seconds >= 60
-  ? `About ${Math.ceil(seconds / 60)} min` : "Less than 1 min";
+function etaLabel(seconds: number) {
+  if (seconds === 0) return "At pickup";
+  if (seconds < 60) return "Less than 1 min";
+  const minutes = Math.ceil(seconds / 60);
+  const hours = Math.floor(minutes / 60);
+  if (!hours) return `About ${minutes} min`;
+  const remainder = minutes % 60;
+  return `About ${hours} hr${remainder ? ` ${remainder} min` : ""}`;
+}
 
 function locationAlong(points: Point[], fraction: number): Point {
   const lengths = points.slice(1).map((point, i) =>
@@ -56,7 +63,7 @@ export default function TrackingDemo() {
     <header className="page-intro">
       <Link href={publicDemo ? "/" : "/requests"} className="text-link inline-block">{publicDemo ? "← CargoMatch home" : "← Track a request"}</Link>
       <h1 className="mt-3">Track your shipment</h1>
-      <p>Estimate a trip between supported Chennai neighbourhoods or play the Guindy-to-Adyar sample.</p>
+      <p>Estimate a local or intercity trip between Chennai and Bengaluru, or play the Guindy-to-Adyar sample.</p>
     </header>
     <TrackingQuoteForm onEstimate={estimate => setQuote(previous => ({estimate, version: (previous?.version ?? 0) + 1}))} />
     <TripPlayback key={quote?.version ?? 0} estimate={quote?.estimate} />
@@ -72,6 +79,9 @@ function TripPlayback({estimate}: {estimate?: TrackingDemoEstimate}) {
   const deliveryPoint = estimate?.dropoff.point ?? delivery;
   const pickupName = estimate?.pickup.name ?? "Guindy";
   const deliveryName = estimate?.dropoff.name ?? "Adyar";
+  const intercity = estimate && estimate.pickup.city !== estimate.dropoff.city;
+  const pickupLabel = intercity ? `${pickupName}, ${estimate.pickup.city}` : pickupName;
+  const deliveryLabel = intercity ? `${deliveryName}, ${estimate.dropoff.city}` : deliveryName;
   const pickupSeconds = estimate?.pickup_seconds ?? 278;
   const deliverySeconds = estimate?.delivery_seconds ?? 540;
   const pickupFrame = !estimate ? 13 : pickupSeconds === 0 ? 0 :
@@ -94,11 +104,11 @@ function TripPlayback({estimate}: {estimate?: TrackingDemoEstimate}) {
       <section aria-labelledby="tracking-map-heading" className="overflow-hidden rounded-xl border border-slate-200 bg-white">
         <div className="flex flex-wrap items-center justify-between gap-2 p-4">
           <h2 id="tracking-map-heading" className="text-xl font-bold">Shipment map</h2>
-          <Badge tone="teal">{estimate ? `${pickupName} → ${deliveryName}` : "Sample trip · Chennai"}</Badge>
+          <Badge tone="teal">{estimate ? `${pickupLabel} → ${deliveryLabel}` : "Sample trip · Chennai"}</Badge>
         </div>
         <div className="relative">
           <TrackingMap origin={start} pickup={pickupPoint} delivery={deliveryPoint} driver={driver} route={tripRoute}
-            routeLabel={`Sample road route · ${pickupName} to ${deliveryName}`} sample />
+            routeLabel={`Sample road route · ${pickupLabel} to ${deliveryLabel}`} sample />
           {estimate && <div className="pointer-events-none absolute right-3 top-3 z-10 rounded-lg bg-white px-3 py-2 shadow-sm ring-1 ring-slate-200">
             <p className="text-xs font-medium text-slate-600">{["Pickup ETA", "Loading at pickup", "Drop-off ETA", "Trip status"][stage]}</p>
             <p className="text-sm font-bold text-ink">{stage === 1 ? `${estimate.loading_minutes} min allowance` : done ? "Delivered" : etaLabel(remaining)}</p>
@@ -136,7 +146,7 @@ function TripPlayback({estimate}: {estimate?: TrackingDemoEstimate}) {
           }}>{done ? "Replay demo" : playing ? "Pause demo" : frame ? "Resume demo" : "Start demo"}</button>
           {frame > 0 && !done && <button className={btnGhost} onClick={() => {setPlaying(false); setFrame(0);}}>Reset</button>}
         </div>
-        <p className="text-sm text-slate-600">This demo uses public Chennai roads and simulated movement.</p>
+        <p className="text-sm text-slate-600">This demo uses public road data and simulated movement.</p>
       </Card>
   </div>;
 }

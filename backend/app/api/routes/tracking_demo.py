@@ -1,4 +1,4 @@
-"""Road-based estimates from a fixed Chennai demo driver pool."""
+"""Road-based estimates from simulated drivers near each pickup city."""
 
 import json
 import os
@@ -13,7 +13,10 @@ from pydantic import BaseModel, ConfigDict
 from app.dispatch.optimizer import Candidate, optimize
 
 router = APIRouter(prefix='/api/v1/tracking-demo', tags=['tracking-demo'])
-DRIVER_BASES = ('alandur', 'anna_nagar', 'mylapore', 'velachery')
+DRIVER_BASES = {
+    'Chennai': ('alandur', 'anna_nagar', 'mylapore', 'velachery'),
+    'Bengaluru': ('electronic_city', 'jayanagar', 'whitefield', 'yeshwanthpur'),
+}
 BASE_FARE = 199
 PER_KM = 18
 PER_DRIVING_MINUTE = 2
@@ -29,8 +32,14 @@ class EstimateRequest(BaseModel):
 
 @lru_cache(maxsize=1)
 def road_data():
-    root = Path(os.getenv('CARGOMATCH_DATA_ROOT', '/app/data'))
-    return json.loads((root / 'reference' / 'tracking-demo-routes.json').read_text(encoding='utf-8'))
+    reference = Path(os.getenv('CARGOMATCH_DATA_ROOT', '/app/data')) / 'reference'
+    places_by_id, routes = {}, {}
+    for city, filename in (('Chennai', 'tracking-demo-routes.json'),
+                           ('Bengaluru', 'tracking-demo-intercity-routes.json')):
+        data = json.loads((reference / filename).read_text(encoding='utf-8'))
+        places_by_id.update({key: {**place, 'city': city} for key, place in data['places'].items()})
+        routes.update(data['routes'])
+    return {'places': places_by_id, 'routes': routes}
 
 
 def point(coordinates):
@@ -40,24 +49,28 @@ def point(coordinates):
 
 @router.get('/places')
 def places():
-    return [{'id': key, 'name': place['name']} for key, place in road_data()['places'].items()]
+    return [{'id': key, 'name': place['name'], 'city': place['city']} for key, place in road_data()['places'].items()]
 
 
 @router.post('/estimate')
 def estimate(request: EstimateRequest):
-    places_by_id = road_data()['places']
+    data = road_data()
+    places_by_id, routes = data['places'], data['routes']
     pickup, dropoff = request.pickup_id, request.dropoff_id
+    delivery = routes.get(f'{pickup}:{dropoff}')
     if pickup not in places_by_id or dropoff not in places_by_id or pickup == dropoff:
         raise HTTPException(422, detail={'code': 'INVALID_DEMO_ROUTE',
-                                         'message': 'Choose two different Chennai locations from the list.'})
+                                         'message': 'Choose two different locations from the list.'})
+    if delivery is None:
+        raise HTTPException(422, detail={'code': 'INVALID_DEMO_ROUTE',
+                                         'message': 'There is no demo road route for these locations.'})
 
-    routes = road_data()['routes']
-    delivery = routes[f'{pickup}:{dropoff}']
+    pickup_place, dropoff_place = places_by_id[pickup], places_by_id[dropoff]
     loading_minutes = 10 if request.handling == 'protective' else 5
     now = datetime.now(timezone.utc)
     approaches = {}
     candidates = []
-    for driver_base in DRIVER_BASES:
+    for driver_base in DRIVER_BASES[pickup_place['city']]:
         approach = (routes[f'{driver_base}:{pickup}'] if driver_base != pickup else
                     {'seconds': 0, 'meters': 0, 'points': [places_by_id[pickup]['point']]})
         approaches[driver_base] = approach
@@ -75,8 +88,8 @@ def estimate(request: EstimateRequest):
         'protective_handling': PROTECTIVE_HANDLING_FEE if request.handling == 'protective' else 0,
     }
     return {
-        'pickup': {'name': places_by_id[pickup]['name'], 'point': point(places_by_id[pickup]['point'])},
-        'dropoff': {'name': places_by_id[dropoff]['name'], 'point': point(places_by_id[dropoff]['point'])},
+        'pickup': {**pickup_place, 'point': point(pickup_place['point'])},
+        'dropoff': {**dropoff_place, 'point': point(dropoff_place['point'])},
         'driver': {'base': places_by_id[match.driver_id]['name'], 'point': point(places_by_id[match.driver_id]['point']),
                    'candidate_count': len(candidates)},
         'route': {'approach': [point(p) for p in approach['points']],

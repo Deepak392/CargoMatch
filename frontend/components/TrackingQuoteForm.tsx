@@ -11,6 +11,7 @@ export default function TrackingQuoteForm({onEstimate}: {onEstimate: (estimate: 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [phoneInvalid, setPhoneInvalid] = useState(false);
+  const cities = [...new Set(places.map(place => place.city))];
 
   useEffect(() => {
     let active = true;
@@ -52,8 +53,8 @@ export default function TrackingQuoteForm({onEstimate}: {onEstimate: (estimate: 
 
   return <Card className="space-y-4">
     <div>
-      <h2 className="text-xl font-bold">Estimate a Chennai trip</h2>
-      <p className="mt-1 text-sm text-slate-600">Choose two Chennai neighbourhoods to see a road route, demo driver match, and estimated fare.</p>
+      <h2 className="text-xl font-bold">Estimate a shipment trip</h2>
+      <p className="mt-1 text-sm text-slate-600">Choose neighbourhoods within Chennai or Bengaluru, or across both cities, to see the road route, demo driver match, and fare.</p>
     </div>
     {placeError && <p role="alert" className="text-sm text-slate-700">The location list could not load. <button type="button" className="text-link"
       onClick={() => {setPlaceError(false); setAttempt(count => count + 1);}}>Retry locations</button></p>}
@@ -64,7 +65,9 @@ export default function TrackingQuoteForm({onEstimate}: {onEstimate: (estimate: 
             <span>{label}</span>
             <select name={name} className={input} defaultValue="" required disabled={!places.length || busy}>
               <option value="">{places.length ? "Select a neighbourhood" : "Loading locations…"}</option>
-              {places.map(place => <option key={place.id} value={place.id}>{place.name}</option>)}
+              {cities.map(city => <optgroup key={city} label={city}>
+                {places.filter(place => place.city === city).map(place => <option key={place.id} value={place.id}>{place.name}</option>)}
+              </optgroup>)}
             </select>
           </label>)}
         <label className="space-y-1 text-sm font-medium">

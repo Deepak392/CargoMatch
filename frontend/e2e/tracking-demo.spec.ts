@@ -57,3 +57,37 @@ test("a Chennai estimate changes the mapped route and keeps the phone number in 
   await expect(page.getByRole("region", {name: "Shipment map"}).getByText("Pickup ETA", {exact: true})).toBeVisible();
   await expect(page.getByLabel("Route map of the sample shipment").locator("path[stroke-dasharray]")).toBeVisible();
 });
+
+test("intercity estimates update the map and match drivers in the pickup city in both directions", async ({page}) => {
+  await page.route("https://tiles.openfreemap.org/**", route => route.abort());
+  await page.goto("/requests/tracking-demo");
+  const plan = async (pickup: string, dropoff: string) => {
+    await page.getByLabel("Pickup location").selectOption(pickup);
+    await page.getByLabel("Drop-off location").selectOption(dropoff);
+    await page.getByLabel("Phone number").fill("9876543210");
+    const result = page.waitForResponse(response => response.url().endsWith("/tracking-demo/estimate"));
+    await page.getByRole("button", {name: "Calculate ETA and fare"}).click();
+    const response = await result;
+    expect(response.ok()).toBe(true);
+    return response.json();
+  };
+
+  const outbound = await plan("guindy", "electronic_city");
+  expect(outbound.driver.base).toBe("Alandur");
+  expect(outbound.delivery_meters).toBeGreaterThan(300000);
+  const map = page.getByRole("region", {name: "Shipment map"});
+  await expect(map.getByText("Guindy, Chennai → Electronic City, Bengaluru", {exact: true})).toBeVisible();
+  await expect(page.getByRole("region", {name: "Trip estimate"}).getByText(/About \d+ hr/)).toBeVisible();
+
+  const reverse = await plan("electronic_city", "guindy");
+  expect(reverse.driver.base).toBe("Electronic City");
+  expect(reverse.pickup_seconds).toBe(0);
+  expect(reverse.route.delivery).not.toEqual(outbound.route.delivery);
+  await expect(map.getByText("Electronic City, Bengaluru → Guindy, Chennai", {exact: true})).toBeVisible();
+  await page.clock.install();
+  await page.getByRole("button", {name: "Start demo"}).click();
+  await page.clock.runFor(4 * 850);
+  await expect(map.getByText("Drop-off ETA", {exact: true})).toBeVisible();
+  await page.clock.runFor(32 * 850);
+  await expect(page.getByRole("heading", {name: "Delivered", exact: true})).toBeVisible();
+});

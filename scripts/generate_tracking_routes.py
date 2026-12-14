@@ -1,4 +1,4 @@
-"""Generate the Chennai estimator data using the project's local OSRM graph."""
+"""Generate the local or intercity estimator data using the matching OSRM graph."""
 
 import argparse
 import json
@@ -25,6 +25,17 @@ PLACES = {
     'thiruvanmiyur': ('Thiruvanmiyur', 12.9853, 80.2594),
     'velachery': ('Velachery', 12.9767, 80.2207),
 }
+BENGALURU_PLACES = {
+    'electronic_city': ('Electronic City', 12.8457, 77.6602),
+    'jayanagar': ('Jayanagar', 12.9299, 77.5853),
+    'koramangala': ('Koramangala', 12.9344, 77.6128),
+    'majestic': ('Majestic', 12.9773, 77.5713),
+    'whitefield': ('Whitefield', 12.9698, 77.7499),
+    'yeshwanthpur': ('Yeshwanthpur', 13.0285, 77.5435),
+}
+REFERENCE_DIR = Path('data/reference')
+CHENNAI_DATA = REFERENCE_DIR / 'tracking-demo-routes.json'
+INTERCITY_DATA = REFERENCE_DIR / 'tracking-demo-intercity-routes.json'
 
 
 def request(base_url, service, coordinates, **options):
@@ -40,27 +51,34 @@ def request(base_url, service, coordinates, **options):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--osrm-url', default='http://127.0.0.1:15050')
-    parser.add_argument('--output', type=Path, default=Path('data/reference/tracking-demo-routes.json'))
+    parser.add_argument('--intercity', action='store_true', help='Use the Chennai–Bengaluru graph')
+    parser.add_argument('--output', type=Path)
     args = parser.parse_args()
+    destination_file = args.output or (INTERCITY_DATA if args.intercity else CHENNAI_DATA)
     places = {}
-    for key, (name, lat, lon) in PLACES.items():
+    for key, (name, lat, lon) in (BENGALURU_PLACES if args.intercity else PLACES).items():
         location = request(args.osrm_url, 'nearest', [(lon, lat)], number=1)['waypoints'][0]['location']
         places[key] = {'name': name, 'point': location}
+    chennai = json.loads(CHENNAI_DATA.read_text(encoding='utf-8'))['places'] if args.intercity else {}
+    points = {**chennai, **places}
     routes = {}
-    for origin, destination in permutations(places, 2):
-        result = request(args.osrm_url, 'route', [places[origin]['point'], places[destination]['point']],
+    for origin, destination in permutations(points, 2):
+        if origin in chennai and destination in chennai:
+            continue
+        result = request(args.osrm_url, 'route', [points[origin]['point'], points[destination]['point']],
                          overview='simplified', geometries='geojson')['routes'][0]
         routes[f'{origin}:{destination}'] = {
             'seconds': ceil(result['duration']), 'meters': round(result['distance']),
             'points': result['geometry']['coordinates'],
         }
-    with args.output.open('w', encoding='utf-8', newline='\n') as output:
-        output.write('{\n  "source": "Chennai OSRM road graph, OpenStreetMap contributors",\n')
+    graph = 'Chennai–Bengaluru' if args.intercity else 'Chennai'
+    with destination_file.open('w', encoding='utf-8', newline='\n') as output:
+        output.write(f'{{\n  "source": "{graph} OSRM road graph, OpenStreetMap contributors",\n')
         output.write(f'  "places": {json.dumps(places, separators=(",", ":"))},\n  "routes": {{\n')
         output.write(',\n'.join(f'    {json.dumps(key)}: {json.dumps(route, separators=(",", ":"))}'
                                 for key, route in routes.items()))
         output.write('\n  }\n}\n')
-    print(f'Generated {len(routes)} directed routes across {len(places)} Chennai locations')
+    print(f'Generated {len(routes)} directed routes across {len(points)} locations')
 
 
 if __name__ == '__main__':

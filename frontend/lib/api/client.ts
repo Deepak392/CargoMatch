@@ -27,10 +27,10 @@ async function call<T>(path: string, init?: RequestInit & {timeoutMs?: number; s
 const post = <T,>(path: string, data: unknown, timeoutMs?: number, credentials?: RequestCredentials) =>
   call<T>(path, {method: "POST", body: JSON.stringify(data), timeoutMs, credentials});
 
-export type TrackingDemoPlace = {id: string; name: string};
+export type TrackingDemoPlace = {id: string; name: string; city: string};
 export type TrackingDemoEstimate = {
-  pickup: {name: string; point: TrackingPoint};
-  dropoff: {name: string; point: TrackingPoint};
+  pickup: {name: string; city: string; point: TrackingPoint};
+  dropoff: {name: string; city: string; point: TrackingPoint};
   driver: {base: string; point: TrackingPoint; candidate_count: number};
   route: {approach: TrackingPoint[]; delivery: TrackingPoint[]};
   pickup_seconds: number; delivery_seconds: number; loading_minutes: number; delivery_meters: number;
