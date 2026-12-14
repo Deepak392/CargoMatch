@@ -1,8 +1,9 @@
 "use client";
 
 import {useCallback, useEffect, useRef, useState} from "react";
-import type {CircleMarker, Map as LeafletMap} from "leaflet";
+import type {CircleMarker, Map as LeafletMap, MaplibreGL} from "leaflet";
 import "leaflet/dist/leaflet.css";
+import "maplibre-gl/dist/maplibre-gl.css";
 
 export type Point = {lat: number; lng: number};
 type MapProps = {origin: Point; pickup: Point; delivery: Point; driver: Point | null; sample?: boolean;
@@ -10,6 +11,10 @@ type MapProps = {origin: Point; pickup: Point; delivery: Point; driver: Point | 
 const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
 const mapId = process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID || "DEMO_MAP_ID";
 export const trackingPinColors = {driver: "#1d4ed8", pickup: "#18714f", delivery: "#a34c10"};
+const osmCredit = '<a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>';
+const routeCredit = `Road data © ${osmCredit}`;
+const streetCredit = '<a href="https://openfreemap.org/">OpenFreeMap</a> · ' +
+  `<a href="https://openmaptiles.org/">© OpenMapTiles</a> · © ${osmCredit}`;
 let googleLoading: Promise<void> | undefined;
 
 function loadGoogle(key: string) {
@@ -81,12 +86,66 @@ function GoogleMap({origin, pickup, delivery, driver, sample, keyValue, fallback
   return <div ref={host} className="tracking-demo-map" aria-label={sample ? "Google map of the sample shipment" : "Google map of your shipment"} />;
 }
 
+function addStreetBasemap(map: LeafletMap, onUnavailable: () => void) {
+  let disposed = false;
+  let layer: MaplibreGL | undefined;
+  let credited = false;
+  const timeout = window.setTimeout(unavailable, 12000);
+
+  function dispose() {
+    if (disposed) return;
+    disposed = true;
+    window.clearTimeout(timeout);
+    layer?.remove();
+    if (credited) {
+      map.attributionControl.removeAttribution(streetCredit);
+      map.attributionControl.addAttribution(routeCredit);
+    }
+  }
+
+  function unavailable() {
+    if (disposed) return;
+    dispose();
+    onUnavailable();
+  }
+
+  void import("@maplibre/maplibre-gl-leaflet").then(({maplibreGL}) => {
+    if (disposed) return;
+    layer = maplibreGL({style: "https://tiles.openfreemap.org/styles/liberty", attributionControl: false,
+      interactive: false});
+    const removeLayer = layer.onRemove;
+    // The adapter can attach its element before WebGL initialization throws.
+    layer.onRemove = function (owner) {
+      if (this.getMaplibreMap()) removeLayer.call(this, owner);
+      else this.getContainer()?.remove();
+      return this;
+    };
+    layer.addTo(map);
+    const streetMap = layer.getMaplibreMap();
+    const container = layer.getContainer();
+    container.style.visibility = "hidden";
+    streetMap.once("load", () => {
+      if (disposed) return;
+      window.clearTimeout(timeout);
+      container.style.visibility = "visible";
+      map.attributionControl.removeAttribution(routeCredit);
+      map.attributionControl.addAttribution(streetCredit);
+      credited = true;
+    });
+    streetMap.on("error", () => { if (!credited) queueMicrotask(unavailable); });
+    streetMap.on("webglcontextlost", () => queueMicrotask(unavailable));
+  }).catch(unavailable);
+
+  return dispose;
+}
+
 function RouteMap({origin, pickup, delivery, driver, sample, route}: MapProps) {
   const host = useRef<HTMLDivElement>(null);
   const map = useRef<LeafletMap | null>(null);
   const marker = useRef<CircleMarker | null>(null);
   const current = useRef(driver);
   const [unavailable, setUnavailable] = useState(false);
+  const [basemapUnavailable, setBasemapUnavailable] = useState(false);
   useEffect(() => {
     current.current = driver;
     if (!map.current || !marker.current) return;
@@ -97,6 +156,7 @@ function RouteMap({origin, pickup, delivery, driver, sample, route}: MapProps) {
   }, [driver]);
   useEffect(() => {
     let disposed = false;
+    let removeStreetBasemap: (() => void) | undefined;
     void import("leaflet").then(L => {
       if (!host.current || disposed) return;
       const instance = L.map(host.current, {scrollWheelZoom: false});
@@ -108,7 +168,7 @@ function RouteMap({origin, pickup, delivery, driver, sample, route}: MapProps) {
         approach.addTo(instance);
         deliveryLeg.addTo(instance);
         bounds.extend(approach.getBounds()).extend(deliveryLeg.getBounds());
-        instance.attributionControl.addAttribution('Road data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>');
+        instance.attributionControl.addAttribution(routeCredit);
       }
       instance.fitBounds(bounds, {padding: [42, 42], maxZoom: 15});
       const pin = (point: Point, color: string, label: string) =>
@@ -117,9 +177,11 @@ function RouteMap({origin, pickup, delivery, driver, sample, route}: MapProps) {
       pin(delivery, trackingPinColors.delivery, "Delivery").addTo(instance);
       marker.current = pin(current.current ?? origin, trackingPinColors.driver, sample ? "Sample driver" : "Driver");
       if (current.current) marker.current.addTo(instance).bringToFront();
+      if (sample) removeStreetBasemap = addStreetBasemap(instance, () => setBasemapUnavailable(true));
     }).catch(() => { if (!disposed) setUnavailable(true); });
     return () => {
       disposed = true;
+      removeStreetBasemap?.();
       map.current?.remove();
       map.current = null;
       marker.current = null;
@@ -128,6 +190,7 @@ function RouteMap({origin, pickup, delivery, driver, sample, route}: MapProps) {
   return <>
     <div ref={host} className="tracking-demo-map tracking-route-map" aria-label={sample ? "Route map of the sample shipment" : "Position map of your shipment"} />
     {unavailable && <p className="px-4 pt-2 text-sm text-slate-600" role="status">The map could not load. You can still follow the estimates and trip status.</p>}
+    {basemapUnavailable && !unavailable && <p className="px-4 pt-2 text-sm text-slate-600" role="status">Street map unavailable. Showing the sample route.</p>}
   </>;
 }
 

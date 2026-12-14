@@ -890,6 +890,11 @@ ul.cm-notice { list-style-type: disc; padding-inline-start: 2rem; }
   background-size: 16px 16px;
 }
 
+.tracking-route-map .leaflet-gl-layer {
+  position: absolute;
+  pointer-events: none;
+}
+
 .tracking-map-pin,
 .tracking-legend {
   display: inline-block;
